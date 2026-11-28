@@ -182,6 +182,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		registerTofuDrop(TofuBlocks.SOULTOFU.get(), TofuItems.TOFU_SOUL.get());
 		registerTofuDrop(TofuBlocks.MISO_TOFU.get(), TofuItems.TOFU_MISO.get());
 		registerTofuDrop(TofuBlocks.DRIED_TOFU.get(), TofuItems.TOFU_DRIED.get());
+		registerTofuDrop(TofuBlocks.GLOW_TOFU.get(), TofuItems.TOFU_GLOW.get());
 
 		registerTofuDrop(TofuBlocks.EGG_TOFU.get(), TofuItems.TOFU_EGG.get());
 		dropSelf(TofuBlocks.TOFU_STAIR_EGG.get());
@@ -224,6 +225,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		dropSelf(TofuBlocks.TOFU_STAIR_SOULBRICK.get());
 		dropSelf(TofuBlocks.TOFU_STAIR_MISO.get());
 		dropSelf(TofuBlocks.TOFU_STAIR_DRIED.get());
+		dropSelf(TofuBlocks.TOFU_STAIR_GLOW.get());
 
 		registerSlab(TofuBlocks.TOFU_SLAB_KINU.get());
 		registerSlab(TofuBlocks.TOFU_SLAB_MOMEN.get());
@@ -238,6 +240,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		registerSlab(TofuBlocks.TOFU_SLAB_SOULBRICK.get());
 		registerSlab(TofuBlocks.TOFU_SLAB_MISO.get());
 		registerSlab(TofuBlocks.TOFU_SLAB_DRIED.get());
+		registerSlab(TofuBlocks.TOFU_SLAB_GLOW.get());
 
 		dropSelf(TofuBlocks.TOFU_FENCE_KINU.get());
 		dropSelf(TofuBlocks.TOFU_FENCE_MOMEN.get());
@@ -251,6 +254,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		dropSelf(TofuBlocks.TOFU_FENCE_DRIED.get());
 		dropSelf(TofuBlocks.TOFU_FENCE_EGG.get());
 		dropSelf(TofuBlocks.TOFU_FENCE_SESAME.get());
+		dropSelf(TofuBlocks.TOFU_FENCE_GLOW.get());
 
 		this.add(TofuBlocks.TOFU_DOOR_KINU.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
 		this.add(TofuBlocks.TOFU_DOOR_MOMEN.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
@@ -264,6 +268,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		this.add(TofuBlocks.TOFU_DOOR_DRIED.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
 		this.add(TofuBlocks.TOFU_DOOR_EGG.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
 		this.add(TofuBlocks.TOFU_DOOR_SESAME.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
+		this.add(TofuBlocks.TOFU_DOOR_GLOW.get(), (block) -> createSinglePropConditionTable(block, DoorBlock.HALF, DoubleBlockHalf.LOWER));
 
 		dropSelf(TofuBlocks.TOFU_TRAPDOOR_KINU.get());
 		dropSelf(TofuBlocks.TOFU_TRAPDOOR_MOMEN.get());
@@ -277,6 +282,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		dropSelf(TofuBlocks.TOFU_TRAPDOOR_DRIED.get());
 		dropSelf(TofuBlocks.TOFU_TRAPDOOR_EGG.get());
 		dropSelf(TofuBlocks.TOFU_TRAPDOOR_SESAME.get());
+		dropSelf(TofuBlocks.TOFU_TRAPDOOR_GLOW.get());
 
 		dropSelf(TofuBlocks.TOFU_TORCH_KINU.get());
 		dropSelf(TofuBlocks.TOFU_TORCH_MOMEN.get());
