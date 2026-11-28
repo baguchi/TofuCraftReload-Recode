@@ -736,6 +736,8 @@ public class TofuBlocks {
 				return new HangingSignItem(LEEK_HANGING_SIGN.get(), LEEK_WALL_HANGING_SIGN.get(), properties.stacksTo(16).cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS));
 			} else if (block.get() == SPROUT_HANGING_SIGN.get()) {
 				return new HangingSignItem(SPROUT_HANGING_SIGN.get(), SPROUT_WALL_HANGING_SIGN.get(), properties.stacksTo(16).cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS));
+			} else if (block.get() == TOFUBED.get()) {
+				return new BlockItem(TOFUBED.get(), properties.stacksTo(1));
 			} else if (block.get() == TF_STORAGE.get() || block.get() == TF_OVEN.get()) {
 				return new BlockItem(block.get(), properties.component(TofuDataComponents.TF_ENERGY_DATA, new TFEnergyData(0, 5000)));
 			} else if (block.get() == TF_COLLECTOR.get()) {
