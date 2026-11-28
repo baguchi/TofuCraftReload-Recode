@@ -810,10 +810,16 @@ public class TofuGandlem extends Monster implements RangedAttackMob, TofuBossMob
 					}
 
 					if (this.strafingTime > -1) {
-						if (d0 > (double) (this.getFollowDistance() * this.getFollowDistance() * 0.6F)) {
+						if (d0 > (double) (this.getFollowDistance() * this.getFollowDistance() * 0.4F)) {
 							this.strafingBackwards = false;
-						} else if (d0 < (double) (this.getFollowDistance() * this.getFollowDistance() * 0.4F)) {
+						} else if (d0 < (double) (this.getFollowDistance() * this.getFollowDistance() * 0.2F)) {
 							this.strafingBackwards = true;
+						}
+
+						if (this.gandlem.getY() - livingentity.getY(0.5F) > 2.0F) {
+							this.gandlem.setYya(-1F);
+						} else if (livingentity.getY(0.5F) - this.gandlem.getY() > 2.0F) {
+							this.gandlem.setYya(1F);
 						}
 
 						this.gandlem.getMoveControl().strafe(this.strafingBackwards ? -0.6F : 0.5F, this.strafingClockwise ? 0.5F : -0.5F);
