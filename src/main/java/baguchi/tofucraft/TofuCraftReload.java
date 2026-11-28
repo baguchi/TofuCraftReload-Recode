@@ -50,12 +50,16 @@ import baguchi.tofucraft.registry.TofunianProfessions;
 import com.google.common.collect.Maps;
 import com.google.common.reflect.Reflection;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -70,13 +74,16 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import org.apache.commons.compress.utils.Lists;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -142,6 +149,7 @@ public class TofuCraftReload {
 		}
 		NeoForge.EVENT_BUS.register(new CraftingEvents());
 		modContainer.registerConfig(ModConfig.Type.LOCAL, TofuConfig.COMMON_SPEC);
+		modBus.addListener(TofuCraftReload::modifyComponent);
 		modBus.addListener(TofuCraftReload::registerBETypes);
 	}
 
@@ -164,6 +172,27 @@ public class TofuCraftReload {
 				TofuBlocks.SPROUT_SHELF.get());
 
 		event.modify(BlockEntityTypes.BRUSHABLE_BLOCK, TofuBlocks.SUSPICIOUS_TOFU_TERRAIN.get());
+	}
+
+	private static void modifyComponent(ModifyDefaultComponentsEvent event) {
+		event.modifyMatching((item, components) -> {
+			Tool tool = components.get(DataComponents.TOOL);
+			if (tool != null) {
+				List<Tool.Rule> rule = tool.rules();
+				return rule.stream().anyMatch(rule1 -> {
+					return rule1.blocks().contains(Blocks.COBWEB.builtInRegistryHolder());
+				});
+			}
+			return false;
+		}, (components, context, item) -> {
+			Tool tool = components.get(DataComponents.TOOL);
+			if (tool != null) {
+				List<Tool.Rule> rule = Lists.newArrayList();
+				rule.addAll(tool.rules());
+				rule.add(Tool.Rule.minesAndDrops(HolderSet.direct(TofuBlocks.NATTO_COBWEB), 15.0F));
+				components.set(DataComponents.TOOL, new Tool(rule, tool.defaultMiningSpeed(), tool.damagePerBlock(), tool.canDestroyBlocksInCreative()));
+			}
+		});
 	}
 
 	private void setup(FMLCommonSetupEvent event) {

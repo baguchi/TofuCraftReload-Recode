@@ -25,8 +25,6 @@ public class TofuBlockTags extends BlockTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider p_256380_) {
 		new TofuBlockItemTags(tagId -> TofuBlockItemTags.wrapForBlocks(this.tag(tagId.block()))).run();
-		tag(BlockTags.SWORD_EFFICIENT).add(TofuBlocks.NATTO_COBWEB.get());
-		tag(BlockTags.SHEARS_EXTREME_BREAKING_SPEED).add(TofuBlocks.NATTO_COBWEB.get());
 		tag(BlockTags.MINEABLE_WITH_SHOVEL).add(TofuBlocks.KINUTOFU.get(), TofuBlocks.MOMENTOFU.get(), TofuBlocks.HELLTOFU.get(), TofuBlocks.SOULTOFU.get()
 						, TofuBlocks.GRILLED_TOFU.get(), TofuBlocks.ZUNDA_TOFU.get()
 						, TofuBlocks.TOFU_STAIR_KINU.get(), TofuBlocks.TOFU_STAIR_MOMEN.get(), TofuBlocks.TOFU_STAIR_ZUNDA.get(), TofuBlocks.TOFU_STAIR_HELL.get(), TofuBlocks.TOFU_STAIR_SOUL.get()
@@ -81,7 +79,8 @@ public class TofuBlockTags extends BlockTagsProvider {
 						, TofuBlocks.TOFUNIAN_STATUE.get()
 						, TofuBlocks.TOFU_POT.get()
 						, TofuBlocks.TF_CRAFTING_TABLE.get(), TofuBlocks.WAXED_ISHITOFU.get(), TofuBlocks.ZUNDA_ALLOY_TOFU_BLOCK.get())
-				.add(TofuBlocks.FOODPLATE.get());
+				.add(TofuBlocks.FOODPLATE.get())
+				.add(TofuBlocks.SPROUTSJAR.get());
 		tag(BlockTags.MINEABLE_WITH_AXE).add(TofuBlocks.SALTPAN.get()
 						, TofuBlocks.SPROUT_STEM.get(), TofuBlocks.YELLOW_SPROUT_STEM.get()
 						, TofuBlocks.TOFU_STEM.get(), TofuBlocks.TOFU_STEM_PLANKS.get(), TofuBlocks.TOFU_STEM_PLANKS_STAIR.get(), TofuBlocks.TOFU_STEM_PLANKS_SLAB.get(), TofuBlocks.TOFU_STEM_FENCE.get(), TofuBlocks.TOFU_STEM_FENCE_GATE.get(), TofuBlocks.TOFU_STEM_DOOR.get(), TofuBlocks.TOFU_STEM_TRAPDOOR.get()

@@ -325,7 +325,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		this.add(
 				TofuBlocks.NATTO_COBWEB.get(),
 				block -> this.createSilkTouchOrShearsDispatchTable(
-						block, (LootPoolEntryContainer.Builder<?>) this.applyExplosionCondition(block, LootItem.lootTableItem(TofuItems.NATTO.get()))
+						block, this.applyExplosionCondition(block, LootItem.lootTableItem(TofuItems.NATTO.get()))
 				)
 		);
 		dropSelf(TofuBlocks.SPROUT_STEM.get());
@@ -575,7 +575,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 
 	protected LootTable.Builder createDoublePlantWithLeekDrops(Block block, Block p_248735_) {
 		HolderGetter<Block> registrylookup = this.blocks;
-		LootPoolEntryContainer.Builder<?> builder = (LootPoolEntryContainer.Builder<?>) LootItem.lootTableItem(p_248735_)
+		LootPoolEntryContainer.Builder<?> builder = LootItem.lootTableItem(p_248735_)
 				.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
 				.when(this.hasShears());
 		LootPoolEntryContainer.Builder<?> builder2 = builder.otherwise(
