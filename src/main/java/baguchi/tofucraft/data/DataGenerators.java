@@ -64,6 +64,7 @@ public class DataGenerators {
 		generator.addProvider(true, new TofuDamageTypeTags(packOutput, lookupProvider));
 		generator.addProvider(true, new TofuEnchantTags(packOutput, lookupProvider));
 		generator.addProvider(true, new TofuCustomTags.BannerPatternTagGenerator(packOutput, lookupProvider));
+		generator.addProvider(true, new TofuCustomTags.TimelineTagGenerator(packOutput, lookupProvider));
 		generator.addProvider(true, new TofuCustomTags.PoiTypeTagGenerator(packOutput, lookupProvider));
 		generator.addProvider(true, new TofuCustomTags.ConfiguredFeatureTagGenerator(packOutput, lookupProvider));
 		generator.addProvider(true, new TofuCustomTags.VillagerTradeTagGenerator(packOutput, lookupProvider));

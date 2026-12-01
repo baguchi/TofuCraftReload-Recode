@@ -15,6 +15,7 @@ import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.timeline.Timeline;
 
 public class TofuTags {
 	public static class Biomes {
@@ -27,6 +28,14 @@ public class TofuTags {
 
 		private static TagKey<Biome> tag(String name) {
 			return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, name));
+		}
+	}
+
+	public static class Timelines {
+		public static final TagKey<Timeline> IN_TOFU_WORLD = create("in_tofu_world");
+
+		private static TagKey<Timeline> create(String name) {
+			return TagKey.create(Registries.TIMELINE, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, name));
 		}
 	}
 

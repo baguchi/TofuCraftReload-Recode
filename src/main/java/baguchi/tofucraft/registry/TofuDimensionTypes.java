@@ -7,7 +7,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TimelineTags;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.BackgroundMusic;
@@ -41,6 +40,7 @@ public class TofuDimensionTypes {
 				.set(EnvironmentAttributes.CLOUD_HEIGHT, 192.33F)
 				.set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(TofuMusics.TOFU_WORLD))
 				.set(EnvironmentAttributes.BED_RULE, BedRule.CAN_SLEEP_WHEN_DARK)
+				.set(EnvironmentAttributes.STRAW_BED_RULE, BedRule.DESTROY_ON_LEAVE)
 				.set(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS, false)
 				.set(EnvironmentAttributes.NETHER_PORTAL_SPAWNS_PIGLINS, true)
 				.set(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, TofuCraftReload.prefix("tofu_world"))
@@ -61,7 +61,7 @@ public class TofuDimensionTypes {
 				DimensionType.Skybox.OVERWORLD,
 				CardinalLighting.Type.DEFAULT,
 				environmentattributemap,
-				holdergetter.getOrThrow(TimelineTags.IN_OVERWORLD),
+				holdergetter.getOrThrow(TofuTags.Timelines.IN_TOFU_WORLD),
 				Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
 		));
 	}
