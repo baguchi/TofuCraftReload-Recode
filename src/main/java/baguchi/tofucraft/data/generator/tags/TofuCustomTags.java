@@ -5,6 +5,7 @@ import baguchi.tofucraft.data.resources.TofuVillagerTrades;
 import baguchi.tofucraft.registry.TofuBannerPatterns;
 import baguchi.tofucraft.registry.TofuPoiTypes;
 import baguchi.tofucraft.registry.TofuTags;
+import baguchi.tofucraft.registry.TofuTimelines;
 import baguchi.tofucraft.world.gen.features.TofuWorldFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -59,7 +60,7 @@ public class TofuCustomTags {
 
 		@Override
 		protected void addTags(HolderLookup.Provider provider) {
-			this.tag(TofuTags.Timelines.IN_TOFU_WORLD).addTag(TimelineTags.UNIVERSAL).add(Timelines.OVERWORLD_DAY, Timelines.MOON);
+			this.tag(TofuTags.Timelines.IN_TOFU_WORLD).addTag(TimelineTags.UNIVERSAL).add(TofuTimelines.TOFU_WORLD_DAY, Timelines.MOON);
 		}
 	}
 

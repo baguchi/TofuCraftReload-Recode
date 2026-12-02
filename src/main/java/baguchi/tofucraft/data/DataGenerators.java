@@ -30,7 +30,9 @@ import baguchi.tofucraft.registry.TofuDimensionTypes;
 import baguchi.tofucraft.registry.TofuEnchantments;
 import baguchi.tofucraft.registry.TofuLevelStems;
 import baguchi.tofucraft.registry.TofuStructures;
+import baguchi.tofucraft.registry.TofuTimelines;
 import baguchi.tofucraft.registry.TofuTrimMaterials;
+import baguchi.tofucraft.registry.TofuWorldClocks;
 import baguchi.tofucraft.world.TofuMaterialRules;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -94,6 +96,8 @@ public class DataGenerators {
 				.add(Registries.DAMAGE_TYPE, TofuDamageTypes::bootstrap)
 				.add(Registries.ENCHANTMENT, TofuEnchantments::bootstrap)
 				.add(Registries.BANNER_PATTERN, TofuBannerPatterns::bootstrap)
+				.add(Registries.WORLD_CLOCK, TofuWorldClocks::bootstrap)
+				.add(Registries.TIMELINE, TofuTimelines::bootstrap)
 				.add(TofunianVariants.TOFUNIAN_VARIANT_REGISTRY_KEY, TofunianVariants::bootstrap)
 				.add(TofunianClothVariants.TOFUNIAN_CLOTH_VARIANT_REGISTRY_KEY, TofunianClothVariants::bootstrap)
 				.add(Registries.VILLAGER_TRADE, TofuVillagerTrades::bootstrap)

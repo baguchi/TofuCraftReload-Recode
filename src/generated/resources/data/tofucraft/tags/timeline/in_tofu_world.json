@@ -1,7 +1,7 @@
 {
   "values": [
     "#minecraft:universal",
-    "minecraft:day",
+    "tofucraft:tofu_world_day",
     "minecraft:moon"
   ]
 }
