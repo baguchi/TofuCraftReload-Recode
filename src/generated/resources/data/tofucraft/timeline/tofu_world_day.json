@@ -230,11 +230,11 @@
         },
         {
           "ticks": 13140,
-          "value": "#7aff7a"
+          "value": "#7a7aff"
         },
         {
           "ticks": 22860,
-          "value": "#7aff7a"
+          "value": "#7a7aff"
         }
       ],
       "modifier": "multiply"

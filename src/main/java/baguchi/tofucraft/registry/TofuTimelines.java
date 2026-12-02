@@ -20,7 +20,7 @@ import net.minecraft.world.timeline.Timeline;
 
 public interface TofuTimelines {
 	ResourceKey<Timeline> TOFU_WORLD_DAY = key("tofu_world_day");
-	int NIGHT_SKY_LIGHT_COLOR = ARGB.colorFromFloat(1.0F, 0.48F, 1.0F, 0.48F);
+	int NIGHT_SKY_LIGHT_COLOR = ARGB.colorFromFloat(1.0F, 0.48F, 0.48F, 1.0F);
 
 	int NIGHT_FOG_COLOR_MULTIPLIER = ARGB.colorFromFloat(1.0F, 0.06F, 0.09F, 0.096F);
 	int NIGHT_CLOUD_COLOR_MULTIPLIER = ARGB.colorFromFloat(1.0F, 0.1F, 0.15F, 0.1F);
