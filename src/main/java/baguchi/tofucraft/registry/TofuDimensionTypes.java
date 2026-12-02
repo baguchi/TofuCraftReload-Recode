@@ -14,7 +14,6 @@ import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.clock.WorldClock;
-import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.dimension.DimensionType;
@@ -62,7 +61,7 @@ public class TofuDimensionTypes {
 				CardinalLighting.Type.DEFAULT,
 				environmentattributemap,
 				holdergetter.getOrThrow(TofuTags.Timelines.IN_TOFU_WORLD),
-				Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
+				Optional.of(clocks.getOrThrow(TofuWorldClocks.TOFU_WORLD))
 		));
 	}
 }

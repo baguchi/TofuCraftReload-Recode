@@ -33,7 +33,7 @@
     "neoforge:custom_skybox": "tofucraft:tofu_world"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "tofucraft:tofu_world",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_skylight": true,
