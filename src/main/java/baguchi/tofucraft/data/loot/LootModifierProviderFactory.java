@@ -1,23 +1,18 @@
-package baguchi.tofucraft.data;
+package baguchi.tofucraft.data.loot;
 
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.loot.SeedDropModifier;
 import baguchi.tofucraft.loot.ZundaModifier;
 import baguchi.tofucraft.registry.TofuLootTables;
-import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
-import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -57,8 +52,7 @@ public class LootModifierProviderFactory {
 			private void addTable(ResourceKey<LootTable> table, ResourceKey<LootTable> rewriteTable, float chance) {
 				add(TofuCraftReload.prefix(table), new AddTableLootModifier(
 						Optional.of(Holder.direct(AllOfCondition.allOf(LootTableIdCondition.builder(table.identifier())
-								, LootItemRandomChanceCondition.randomChance(chance),
-								InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(this.registries.lookupOrThrow(Registries.ITEM), Items.SHEARS)))
+								, LootItemRandomChanceCondition.randomChance(chance)
 						).build())), IGlobalLootModifier.DEFAULT_PRIORITY, rewriteTable));
 			}
 

@@ -10,15 +10,6 @@
       {
         "type": "minecraft:random_chance",
         "chance": 1.0
-      },
-      {
-        "type": "minecraft:inverted",
-        "term": {
-          "type": "minecraft:match_tool",
-          "predicate": {
-            "items": "minecraft:shears"
-          }
-        }
       }
     ]
   },
