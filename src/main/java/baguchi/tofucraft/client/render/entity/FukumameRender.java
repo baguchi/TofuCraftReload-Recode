@@ -1,4 +1,4 @@
-package baguchi.tofucraft.client.render;
+package baguchi.tofucraft.client.render.entity;
 
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.entity.projectile.FukumameEntity;

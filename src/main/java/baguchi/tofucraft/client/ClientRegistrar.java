@@ -17,57 +17,17 @@ import baguchi.tofucraft.client.model.TofunianBabyModel;
 import baguchi.tofucraft.client.model.TofunianModel;
 import baguchi.tofucraft.client.model.TravelerTofunianModel;
 import baguchi.tofucraft.client.model.ZundaBusterModel;
-import baguchi.tofucraft.client.particle.ParticleSimpleStink;
-import baguchi.tofucraft.client.particle.ParticleStink;
-import baguchi.tofucraft.client.particle.ParticleZundaCloud;
-import baguchi.tofucraft.client.particle.SoymilkDripParticle;
-import baguchi.tofucraft.client.particle.SoymilkSplashParticle;
-import baguchi.tofucraft.client.particle.TofuPortalParticle;
-import baguchi.tofucraft.client.particle.ZundaExplosionParticle;
-import baguchi.tofucraft.client.particle.ZundaExplosionSeedParticle;
-import baguchi.tofucraft.client.render.FukumameRender;
-import baguchi.tofucraft.client.render.NattoBallRender;
-import baguchi.tofucraft.client.render.NattoStringRender;
-import baguchi.tofucraft.client.render.NetherFukumameRender;
-import baguchi.tofucraft.client.render.SoulFukumameRender;
-import baguchi.tofucraft.client.render.ZundaArrowRender;
-import baguchi.tofucraft.client.render.ZundaBusterRenderer;
-import baguchi.tofucraft.client.render.blockentity.FoodPlateRender;
-import baguchi.tofucraft.client.render.blockentity.TofuChestRenderer;
-import baguchi.tofucraft.client.render.blockentity.TofunianStatueRender;
-import baguchi.tofucraft.client.render.dimension.TofuWorldSpecialEffect;
-import baguchi.tofucraft.client.render.entity.FallingTofuRenderer;
-import baguchi.tofucraft.client.render.entity.FukumameThrowerRenderer;
-import baguchi.tofucraft.client.render.entity.OageCubeRenderer;
-import baguchi.tofucraft.client.render.entity.ShuDofuSpiderRender;
-import baguchi.tofucraft.client.render.entity.SoyballRenderer;
-import baguchi.tofucraft.client.render.entity.TofuCowRender;
-import baguchi.tofucraft.client.render.entity.TofuCreeperRender;
-import baguchi.tofucraft.client.render.entity.TofuFishRender;
-import baguchi.tofucraft.client.render.entity.TofuGandlemRender;
-import baguchi.tofucraft.client.render.entity.TofuGolemRender;
-import baguchi.tofucraft.client.render.entity.TofuPigRender;
-import baguchi.tofucraft.client.render.entity.TofuSlimeRender;
-import baguchi.tofucraft.client.render.entity.TofuSpiderRender;
-import baguchi.tofucraft.client.render.entity.TofunianRender;
-import baguchi.tofucraft.client.render.entity.TravelerTofunianRender;
-import baguchi.tofucraft.client.render.entity.ZundamiteRender;
-import baguchi.tofucraft.client.render.entity.effect.NattoCobWebRender;
+import baguchi.tofucraft.client.render.entity.layer.ZundaLayer;
+import baguchi.tofucraft.client.render.entity.layer.ZundaSlimeOuterLayer;
 import baguchi.tofucraft.client.render.item.extension.StickFoodItemRender;
-import baguchi.tofucraft.client.render.item.properties.TFProperty;
-import baguchi.tofucraft.client.render.layer.ZundaLayer;
-import baguchi.tofucraft.client.render.layer.ZundaSlimeOuterLayer;
 import baguchi.tofucraft.client.screen.ReceivingTofuLevelScreen;
 import baguchi.tofucraft.mixin.client.HudAccessor;
 import baguchi.tofucraft.registry.TofuAnimations;
 import baguchi.tofucraft.registry.TofuAttachments;
-import baguchi.tofucraft.registry.TofuBlockEntitys;
 import baguchi.tofucraft.registry.TofuBlocks;
 import baguchi.tofucraft.registry.TofuDimensions;
-import baguchi.tofucraft.registry.TofuEntityTypes;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuItems;
-import baguchi.tofucraft.registry.TofuParticleTypes;
 import baguchi.tofucraft.registry.TofuRecipeBookCategory;
 import baguchi.tofucraft.registry.TofuTags;
 import com.google.common.reflect.TypeToken;
@@ -84,10 +44,8 @@ import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
@@ -323,55 +281,6 @@ public class ClientRegistrar {
 	}
 
 	@SubscribeEvent
-	public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_COW.get(), TofuCowRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_PIG.get(), TofuPigRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFUNIAN.get(), TofunianRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TRAVELER_TOFUNIAN.get(), TravelerTofunianRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_FISH.get(), TofuFishRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_GOLEM.get(), TofuGolemRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_SLIME.get(), TofuSlimeRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.OAGE_CUBE.get(), OageCubeRenderer::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_CREEPER.get(), TofuCreeperRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_SPIDER.get(), TofuSpiderRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_GANDLEM.get(), TofuGandlemRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.SHUDOFUSPIDER.get(), ShuDofuSpiderRender::new);
-
-		event.registerEntityRenderer(TofuEntityTypes.FUKUMAME.get(), FukumameRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.NETHER_FUKUMAME.get(), NetherFukumameRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.SOUL_FUKUMAME.get(), SoulFukumameRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.ZUNDA_ARROW.get(), ZundaArrowRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.SOYBALL.get(), SoyballRenderer::new);
-		event.registerEntityRenderer(TofuEntityTypes.UNSTABLE_ZUNDAMA.get(), ThrownItemRenderer::new);
-		event.registerEntityRenderer(TofuEntityTypes.ZUNDA_BUSTER.get(), ZundaBusterRenderer::new);
-
-		event.registerEntityRenderer(TofuEntityTypes.NATTO_STRNIG.get(), (context) -> new NattoStringRender<>(context, 1.0F, true));
-		event.registerEntityRenderer(TofuEntityTypes.NATTO_COBWEB.get(), NattoCobWebRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.NATTO_BALL.get(), NattoBallRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.SHUDOFU_BOMB.get(), (context) -> new ThrownItemRenderer<>(context, 1.0F, true));
-		event.registerEntityRenderer(TofuEntityTypes.FALLING_TOFU.get(), FallingTofuRenderer::new);
-		event.registerEntityRenderer(TofuEntityTypes.FUKUMAME_THROWER.get(), FukumameThrowerRenderer::new);
-		event.registerEntityRenderer(TofuEntityTypes.ZUNDAMITE.get(), ZundamiteRender::new);
-		event.registerEntityRenderer(TofuEntityTypes.LEEK_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.LEEK_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.LEEK_GREEN_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.LEEK_GREEN_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_STEM_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.TOFU_STEM_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.SPROUT_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.SPROUT_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.LEEK_CHEST_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.LEEK_CHEST_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.LEEK_GREEN_CHEST_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.LEEK_GREEN_CHEST_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.TOFU_STEM_CHEST_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.TOFU_STEM_CHEST_BOAT));
-		event.registerEntityRenderer(TofuEntityTypes.SPROUT_CHEST_BOAT.get(), p_375462_ -> new BoatRenderer(p_375462_, TofuModelLayers.SPROUT_CHEST_BOAT));
-
-		event.registerBlockEntityRenderer(TofuBlockEntitys.TOFUCHEST.get(), TofuChestRenderer::new);
-		event.registerBlockEntityRenderer(TofuBlockEntitys.FOODPLATE.get(), context -> new FoodPlateRender(context));
-		event.registerBlockEntityRenderer(TofuBlockEntitys.TOFUNIAN_STATUE.get(), TofunianStatueRender::new);
-	}
-
-	@SubscribeEvent
-	public static void registerItemModelProperty(RegisterConditionalItemModelPropertyEvent event) {
-		event.register(TofuCraftReload.prefix("has_tf"), TFProperty.MAP_CODEC);
-	}
-
-	@SubscribeEvent
 	public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event) {
 		event.registerLayerDefinition(TofuModelLayers.TOFUNIAN, TofunianModel::createBodyLayer);
 		event.registerLayerDefinition(TofuModelLayers.TOFUNIAN_BABY, TofunianBabyModel::createBodyBabyLayer);
@@ -435,15 +344,15 @@ public class ClientRegistrar {
 
 	@SubscribeEvent
 	public static void registerOverlay(RegisterGuiLayersEvent event) {
-		event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "tofu_portal_overlay"), (guiGraphics, partialTicks) -> {
+		event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "tofu_portal_overlay"), (guiGraphics) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Window window = minecraft.getWindow();
 			LocalPlayer player = minecraft.player;
 			if (player != null) {
-				renderTofuPortalOverlay(guiGraphics, minecraft, window, player.getData(TofuAttachments.TOFU_LIVING.get()), partialTicks);
+				renderTofuPortalOverlay(guiGraphics, minecraft, window, player.getData(TofuAttachments.TOFU_LIVING.get()), guiGraphics.deltaTracker());
 			}
 		});
-		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "recover_hearts"), (guiGraphics, partialTicks) -> {
+		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "recover_hearts"), (guiGraphics) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Window window = minecraft.getWindow();
 			Gui gui = minecraft.gui;
@@ -452,7 +361,7 @@ public class ClientRegistrar {
 				renderRecoverHearts(guiGraphics, minecraft, window, gui, player);
 			}
 		});
-		event.registerAboveAll(Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block_info"), (guiGraphics, partialTicks) -> {
+		event.registerAboveAll(Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block_info"), (guiGraphics) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Window window = minecraft.getWindow();
 			Gui gui = minecraft.gui;
@@ -568,7 +477,7 @@ public class ClientRegistrar {
 	private static void renderHeart(
 			GuiGraphicsExtractor p_283024_, Identifier p_281393_, int p_283636_, int p_283279_
 	) {
-		p_283024_.blitSprite(RenderPipelines.GUI_TEXTURED, p_281393_, p_283636_, p_283279_, 9, 9);
+		p_283024_.blitSprite(GuiPipeline.TEXTURED, p_281393_, p_283636_, p_283279_, 9, 9);
 	}
 
 	private static void renderTofuPortalOverlay(GuiGraphicsExtractor guiGraphics, Minecraft minecraft, Window window, TofuLivingAttachment handler, DeltaTracker partialTicks) {
@@ -586,28 +495,6 @@ public class ClientRegistrar {
 					guiGraphics.guiHeight(),
 					i);
 		}
-	}
-
-	@SubscribeEvent
-	public static void registerFactories(RegisterParticleProvidersEvent event) {
-		event.registerSpriteSet(TofuParticleTypes.TOFU_PORTAL.get(), TofuPortalParticle.Provider::new);
-		event.registerSpriteSet(TofuParticleTypes.TOFU_PORTAL.get(), TofuPortalParticle.Provider::new);
-		event.registerSpriteSet(TofuParticleTypes.DRIP_SOYMILK_HANG.get(), SoymilkDripParticle.SoymilkHangProvider::new);
-		event.registerSpriteSet(TofuParticleTypes.DRIP_SOYMILK_FALL.get(), SoymilkDripParticle.SoymilkFallProvider::new);
-		event.registerSpriteSet(TofuParticleTypes.SOYMILK_SPLASH.get(), SoymilkSplashParticle.Provider::new);
-		event.registerSpriteSet(TofuParticleTypes.DRIP_SOYSAUCE_HANG.get(), SoymilkDripParticle.SoysauceHangProvider::new);
-		event.registerSpriteSet(TofuParticleTypes.DRIP_SOYSAUCE_FALL.get(), SoymilkDripParticle.SoysauceFallProvider::new);
-		event.registerSpriteSet(TofuParticleTypes.SOYSAUCE_SPLASH.get(), SoymilkSplashParticle.SoysauceProvider::new);
-		event.registerSpriteSet(TofuParticleTypes.ZUNDA_CLOUD.get(), ParticleZundaCloud.CloudFactory::new);
-		event.registerSpriteSet(TofuParticleTypes.STINK.get(), ParticleStink.StinkFactory::new);
-		event.registerSpriteSet(TofuParticleTypes.ZUNDA_EXPLOSION.get(), ZundaExplosionParticle.Provider::new);
-		event.registerSpecial(TofuParticleTypes.ZUNDA_EMIT.get(), new ZundaExplosionSeedParticle.Provider<>());
-		event.registerSpriteSet(TofuParticleTypes.SIMPLE_STINKE.get(), ParticleSimpleStink.Provider::new);
-	}
-
-	@SubscribeEvent
-	public static void registerDimensionEffect(RegisterCustomEnvironmentEffectRendererEvent event) {
-		event.registerSkyboxRenderer(TofuCraftReload.prefix("tofu_world"), new TofuWorldSpecialEffect());
 	}
 
 	@SubscribeEvent

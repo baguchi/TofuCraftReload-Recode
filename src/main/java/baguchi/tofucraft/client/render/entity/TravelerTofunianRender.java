@@ -4,7 +4,7 @@ import baguchi.bagus_lib.client.layer.CustomArmorLayer;
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.client.TofuModelLayers;
 import baguchi.tofucraft.client.model.TravelerTofunianModel;
-import baguchi.tofucraft.client.render.layer.TofunianEyeLayer;
+import baguchi.tofucraft.client.render.entity.layer.TofunianEyeLayer;
 import baguchi.tofucraft.client.render.state.TravelerTofunianRenderState;
 import baguchi.tofucraft.entity.tofunian.TravelerTofunian;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

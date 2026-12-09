@@ -27,7 +27,7 @@ public class TofuFluids {
 	public static final DeferredHolder<Fluid, FlowingFluid> SOYMILK = FLUIDS.register("soymilk", () -> new SoyMilkFluid(Fluid.Properties.of()
 			.bucketItem(TofuItems.SOYMILK_BUCKET.key())
 			.soundEvent(SoundEvents.BUCKET_FILL)
-			.dripParticle(TofuParticleTypes.DRIP_SOYMILK_HANG.get())
+			.dripParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.DRIP_SOYMILK_HANG.get())
 			.explosionResistance(100.0F)
 			.drag(0.8F)
 			.fogType(FogType.NONE)
@@ -87,7 +87,7 @@ public class TofuFluids {
 			.canHydrate(true)));
 	public static final DeferredHolder<Fluid, FlowingFluid> SOYSAUCE = FLUIDS.register("soysauce", () -> new SoysauceFluid(Fluid.Properties.of()
 			.bucketItem(TofuItems.SOYSAUCE_BUCKET.key())
-			.dripParticle(TofuParticleTypes.DRIP_SOYSAUCE_HANG.get())
+			.dripParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.DRIP_SOYSAUCE_HANG.get())
 			.soundEvent(SoundEvents.BUCKET_FILL)
 			.explosionResistance(100.0F)
 			.drag(0.8F)

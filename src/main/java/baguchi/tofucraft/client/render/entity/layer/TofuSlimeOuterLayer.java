@@ -1,4 +1,4 @@
-package baguchi.tofucraft.client.render.layer;
+package baguchi.tofucraft.client.render.entity.layer;
 
 import baguchi.tofucraft.client.render.entity.TofuSlimeRender;
 import com.mojang.blaze3d.vertex.PoseStack;

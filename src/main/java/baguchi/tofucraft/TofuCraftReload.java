@@ -4,8 +4,13 @@ import baguchi.tofucraft.api.entity.TofunianClothVariant;
 import baguchi.tofucraft.api.entity.TofunianVariant;
 import baguchi.tofucraft.api.tfenergy.TofuEnergyMap;
 import baguchi.tofucraft.client.ClientRegistrar;
+import baguchi.tofucraft.client.registry.TofuBlockEntityRenderers;
+import baguchi.tofucraft.client.registry.TofuConditionalItemModelProperties;
+import baguchi.tofucraft.client.registry.TofuCustomSkyboxRender;
+import baguchi.tofucraft.client.registry.TofuEntityRenderers;
 import baguchi.tofucraft.client.registry.TofuItemModels;
 import baguchi.tofucraft.client.registry.TofuMenuScreens;
+import baguchi.tofucraft.client.registry.TofuParticleSpriteSets;
 import baguchi.tofucraft.client.registry.TofuSpecialModels;
 import baguchi.tofucraft.data.resources.registries.TofunianClothVariants;
 import baguchi.tofucraft.data.resources.registries.TofunianVariants;
@@ -145,8 +150,13 @@ public class TofuCraftReload {
 		TofuProfessions.PROFESSIONS.register(modBus);
 		TofunianProfessions.TOFUNIAN_PROFESSION.register(modBus);
 		if (dist == Dist.CLIENT) {
+			TofuConditionalItemModelProperties.CONDITIONS.register(modBus);
 			TofuItemModels.ITEM_MODELS.register(modBus);
 			TofuSpecialModels.SPECIAL_MODELS.register(modBus);
+			TofuBlockEntityRenderers.BLOCK_ENTITIES_RENDER_REGISTRY.register(modBus);
+			TofuEntityRenderers.ENTITIES_RENDER_REGISTRY.register(modBus);
+			TofuParticleSpriteSets.PARTICLE_SPRITE_SETS.register(modBus);
+			TofuCustomSkyboxRender.SKYBOXS.register(modBus);
 			TofuMenuScreens.MENU_SCREENS.register(modBus);
 			modBus.addListener(ClientRegistrar::setup);
 		}

@@ -19,7 +19,7 @@ public class ZundaExplosionSeedParticle extends NoRenderParticle {
 			double d0 = this.x + (this.random.nextDouble() - this.random.nextDouble()) * (double) 4.0F;
 			double d1 = this.y + (this.random.nextDouble() - this.random.nextDouble()) * (double) 4.0F;
 			double d2 = this.z + (this.random.nextDouble() - this.random.nextDouble()) * (double) 4.0F;
-			this.level.addParticle(TofuParticleTypes.ZUNDA_EXPLOSION.get(), d0, d1, d2, (double) ((float) this.age / (float) this.lifetime), (double) 0.0F, (double) 0.0F);
+			this.level.addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_EXPLOSION.get(), d0, d1, d2, (double) ((float) this.age / (float) this.lifetime), (double) 0.0F, (double) 0.0F);
 		}
 
 		++this.age;

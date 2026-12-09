@@ -64,7 +64,7 @@ public class ZundaBuster extends ThrowableProjectile {
 	public void handleEntityEvent(byte id) {
 		if (id == 3) {
 			double d0 = 0.08D;
-			this.level().addParticle(TofuParticleTypes.ZUNDA_EXPLOSION.get(), getX(), getY(), getZ(), (this.random.nextFloat() - 0.5D) * 0.08D, (this.random.nextFloat() - 0.5D) * 0.08D, (this.random.nextFloat() - 0.5D) * 0.08D);
+			this.level().addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_EXPLOSION.get(), getX(), getY(), getZ(), (this.random.nextFloat() - 0.5D) * 0.08D, (this.random.nextFloat() - 0.5D) * 0.08D, (this.random.nextFloat() - 0.5D) * 0.08D);
 		}
 	}
 

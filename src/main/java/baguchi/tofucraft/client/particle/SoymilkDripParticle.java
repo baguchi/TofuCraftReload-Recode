@@ -170,7 +170,7 @@ public class SoymilkDripParticle extends SingleQuadParticle {
 		}
 
 		public Particle createParticle(SimpleParticleType p_106384_, ClientLevel p_106385_, double p_106386_, double p_106387_, double p_106388_, double p_106389_, double p_106390_, double p_106391_, RandomSource randomSource) {
-			SoymilkDripParticle dripparticle = new SoymilkDripParticle.FallAndLandParticle(p_106385_, p_106386_, p_106387_, p_106388_, TofuFluids.SOYMILK.get(), TofuParticleTypes.SOYMILK_SPLASH.get(), this.sprite.get(randomSource));
+			SoymilkDripParticle dripparticle = new SoymilkDripParticle.FallAndLandParticle(p_106385_, p_106386_, p_106387_, p_106388_, TofuFluids.SOYMILK.get(), (net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SOYMILK_SPLASH.get(), this.sprite.get(randomSource));
 			dripparticle.setColor(1.0F, 1.0F, 1.0F);
 			return dripparticle;
 		}
@@ -185,7 +185,7 @@ public class SoymilkDripParticle extends SingleQuadParticle {
 		}
 
 		public Particle createParticle(SimpleParticleType p_106405_, ClientLevel p_106406_, double p_106407_, double p_106408_, double p_106409_, double p_106410_, double p_106411_, double p_106412_, RandomSource randomSource) {
-			SoymilkDripParticle dripparticle = new SoymilkDripParticle.DripHangParticle(p_106406_, p_106407_, p_106408_, p_106409_, TofuFluids.SOYMILK.get(), TofuParticleTypes.DRIP_SOYMILK_FALL.get(), this.sprite.get(randomSource));
+			SoymilkDripParticle dripparticle = new SoymilkDripParticle.DripHangParticle(p_106406_, p_106407_, p_106408_, p_106409_, TofuFluids.SOYMILK.get(), (net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.DRIP_SOYMILK_FALL.get(), this.sprite.get(randomSource));
 			dripparticle.setColor(1.0F, 1.0F, 1.0F);
 			return dripparticle;
 		}
@@ -200,7 +200,7 @@ public class SoymilkDripParticle extends SingleQuadParticle {
 		}
 
 		public Particle createParticle(SimpleParticleType p_106384_, ClientLevel p_106385_, double p_106386_, double p_106387_, double p_106388_, double p_106389_, double p_106390_, double p_106391_, RandomSource randomSource) {
-			SoymilkDripParticle dripparticle = new SoymilkDripParticle.FallAndLandParticle(p_106385_, p_106386_, p_106387_, p_106388_, Fluids.EMPTY, TofuParticleTypes.SOYSAUCE_SPLASH.get(), this.sprite.get(randomSource));
+			SoymilkDripParticle dripparticle = new SoymilkDripParticle.FallAndLandParticle(p_106385_, p_106386_, p_106387_, p_106388_, Fluids.EMPTY, (net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SOYSAUCE_SPLASH.get(), this.sprite.get(randomSource));
 			dripparticle.setColor(32 / 255F, 10 / 255F, 11 / 255F);
 			return dripparticle;
 		}
@@ -215,7 +215,7 @@ public class SoymilkDripParticle extends SingleQuadParticle {
 		}
 
 		public Particle createParticle(SimpleParticleType p_106405_, ClientLevel p_106406_, double p_106407_, double p_106408_, double p_106409_, double p_106410_, double p_106411_, double p_106412_, RandomSource randomSource) {
-			SoymilkDripParticle dripparticle = new SoymilkDripParticle.DripHangParticle(p_106406_, p_106407_, p_106408_, p_106409_, Fluids.EMPTY, TofuParticleTypes.DRIP_SOYSAUCE_FALL.get(), this.sprite.get(randomSource));
+			SoymilkDripParticle dripparticle = new SoymilkDripParticle.DripHangParticle(p_106406_, p_106407_, p_106408_, p_106409_, Fluids.EMPTY, (net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.DRIP_SOYSAUCE_FALL.get(), this.sprite.get(randomSource));
 			dripparticle.setColor(32 / 255F, 10 / 255F, 11 / 255F);
 			return dripparticle;
 		}

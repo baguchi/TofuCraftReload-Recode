@@ -438,7 +438,7 @@ public class Tofunian extends AbstractTofunian implements ReputationEventHandler
 		if (this.level().isClientSide()) {
 			this.actionAnimations(this.getAction(), true);
 			if (this.getAction() == Actions.CRY) {
-				this.level().addParticle(TofuParticleTypes.SOYMILK_SPLASH.get(), this.getX(), this.getEyeY(), this.getZ(), Mth.nextFloat(this.random, -1, 1) * 0.15D, 0.05D, Mth.nextFloat(this.random, -1, 1) * 0.15D);
+				this.level().addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SOYMILK_SPLASH.get(), this.getX(), this.getEyeY(), this.getZ(), Mth.nextFloat(this.random, -1, 1) * 0.15D, 0.05D, Mth.nextFloat(this.random, -1, 1) * 0.15D);
 			}
 		}
 	}

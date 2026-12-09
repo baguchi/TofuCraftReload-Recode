@@ -124,7 +124,7 @@ public class TofuPortalBlock extends Block implements Portal {
 			double d5 = ((double) rand.nextFloat() - 0.5D) * 0.5D;
 			int j = rand.nextInt(2) * 2 - 1;
 
-			worldIn.addParticle(TofuParticleTypes.TOFU_PORTAL.get(), d0, d1, d2, d3, d4, d5);
+			worldIn.addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.TOFU_PORTAL.get(), d0, d1, d2, d3, d4, d5);
 		}
 	}
 

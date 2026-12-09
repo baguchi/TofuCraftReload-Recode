@@ -56,7 +56,7 @@ public class TofunianStatueBlockEntity extends SyncedBlockEntity {
 						level.playSound(null, platePos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS);
 					} else {
 						if (level.getRandom().nextInt(4) == 0) {
-							((ServerLevel) level).sendParticles(TofuParticleTypes.TOFU_PORTAL.get(), platePos.getX() + 0.5F, platePos.getY() + 0.1F, platePos.getZ() + 0.5F, 1, 0D, 0D, 0D, 1.0F);
+							((ServerLevel) level).sendParticles((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.TOFU_PORTAL.get(), platePos.getX() + 0.5F, platePos.getY() + 0.1F, platePos.getZ() + 0.5F, 1, 0D, 0D, 0D, 1.0F);
 						}
 					}
 				} else {

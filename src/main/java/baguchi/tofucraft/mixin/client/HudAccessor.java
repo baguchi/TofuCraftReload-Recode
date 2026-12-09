@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(Hud.class)
 public interface HudAccessor {
-	@Accessor("random")
+	@Accessor("healthExtractionRandom")
 	RandomSource tofucraft$getRandom();
 
 	@Accessor("lastHealthTime")

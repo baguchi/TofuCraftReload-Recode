@@ -470,10 +470,10 @@ public class CommonEvents {
 					3F,
 					false,
 					Level.ExplosionInteraction.MOB,
-					TofuParticleTypes.ZUNDA_EXPLOSION.get(),
-					TofuParticleTypes.ZUNDA_EMIT.get(),
+					(net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_EXPLOSION.get(),
+					(net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_EMIT.get(),
 					WeightedList.<ExplosionParticleInfo>builder()
-							.add(new ExplosionParticleInfo(TofuParticleTypes.ZUNDA_CLOUD.get(), 4.0F, 1.0F))
+							.add(new ExplosionParticleInfo((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_CLOUD.get(), 4.0F, 1.0F))
 							.build(),
 					SoundEvents.GENERIC_EXPLODE
 			);

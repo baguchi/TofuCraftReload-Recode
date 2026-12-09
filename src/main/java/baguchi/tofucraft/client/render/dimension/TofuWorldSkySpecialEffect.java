@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.neoforged.neoforge.client.CustomSkyboxRenderer;
 import org.joml.Matrix4fc;
 
-public class TofuWorldSpecialEffect implements CustomSkyboxRenderer {
+public class TofuWorldSkySpecialEffect implements CustomSkyboxRenderer {
 
 	@Override
 	public boolean renderSky(RenderPass renderPass, LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix) {

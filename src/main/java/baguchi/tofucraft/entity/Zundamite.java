@@ -102,7 +102,7 @@ public class Zundamite extends Monster {
 			double xSpeed = (this.random.nextDouble() - 0.5) * 0.15F;
 			double ySpeed = (this.random.nextDouble() - 0.5) * 0.15F;
 			double zSpeed = (this.random.nextDouble() - 0.5) * 0.15F;
-			this.level().addParticle(TofuParticleTypes.ZUNDA_CLOUD.get(), this.getX(), this.getY(), this.getZ(), xSpeed, ySpeed, zSpeed);
+			this.level().addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_CLOUD.get(), this.getX(), this.getY(), this.getZ(), xSpeed, ySpeed, zSpeed);
 		}
 	}
 

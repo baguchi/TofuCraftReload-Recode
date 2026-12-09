@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 
 
-public class TofuPigRender extends MobRenderer<TofuPig, TofuPigRenderState, PigModel> {
+public class TofuPigRenderer extends MobRenderer<TofuPig, TofuPigRenderState, PigModel> {
 	private static final Identifier PIG_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_pig/tofu_pig.png");
 	private static final Identifier PIG_BABY_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_pig/tofu_pig_baby.png");
 	private static final Identifier PIG_ZUNDA_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_pig/tofu_pig_zunda.png");
@@ -27,7 +27,7 @@ public class TofuPigRender extends MobRenderer<TofuPig, TofuPigRenderState, PigM
 	private static final Identifier PIG_METAL_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_pig/tofu_pig_metal.png");
 	private final AdultAndBabyModelPair<PigModel> models;
 
-	public TofuPigRender(EntityRendererProvider.Context context) {
+	public TofuPigRenderer(EntityRendererProvider.Context context) {
 		super(context, new PigModel(context.bakeLayer(ModelLayers.PIG)), 0.7F);
 		this.models = bakeModels(context);
 		this.addLayer(

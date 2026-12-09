@@ -287,7 +287,7 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 	public void tick() {
 		++this.stinkTime;
 		if (this.stinkTime == 120) {
-			this.level().addParticle(TofuParticleTypes.STINK.get(), this.getX(), this.getY() + 1.0, this.getZ(), 0, 0, 0);
+			this.level().addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.STINK.get(), this.getX(), this.getY() + 1.0, this.getZ(), 0, 0, 0);
 			this.stinkTime = this.random.nextInt(0, 20);
 		}
 		if (this.isAlive() && !this.isMovingOnLand()) {
@@ -419,7 +419,7 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 					float distance = 4;
 					for (int i = 1; i <= count; i++) {
 						double yaw = i * 360f / count;
-						world.sendParticles(TofuParticleTypes.STINK.get(), this.getX() + Math.cos(Math.toRadians(yaw)) * distance, this.getY(), this.getZ() + Math.sin(Math.toRadians(yaw)) * distance, 0, 0, 0, 0, 0);
+						world.sendParticles((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.STINK.get(), this.getX() + Math.cos(Math.toRadians(yaw)) * distance, this.getY(), this.getZ() + Math.sin(Math.toRadians(yaw)) * distance, 0, 0, 0, 0, 0);
 					}
 					float radius = 5;
 					AABB hitBox = new AABB(ShuDofuSpider.this.getX() - radius, ShuDofuSpider.this.getY() - 1, ShuDofuSpider.this.getZ() - radius, ShuDofuSpider.this.getX() + radius, ShuDofuSpider.this.getY() + 2, ShuDofuSpider.this.getZ() + radius);
@@ -442,7 +442,7 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 							double d1 = this.random.nextGaussian() * 0.1;
 							double d2 = this.random.nextGaussian() * 0.1;
 							serverLevel
-									.sendParticles(TofuParticleTypes.SIMPLE_STINKE.get(), this.position().x, this.position().y, this.position().z, 1, d3, d1, d2, 0.15F);
+									.sendParticles((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SIMPLE_STINKE.get(), this.position().x, this.position().y, this.position().z, 1, d3, d1, d2, 0.15F);
 						}
 					}
 					playSound(SoundEvents.WITHER_BREAK_BLOCK, 2.0f, 1.0f);

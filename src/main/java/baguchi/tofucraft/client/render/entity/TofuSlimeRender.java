@@ -1,8 +1,8 @@
 package baguchi.tofucraft.client.render.entity;
 
 import baguchi.tofucraft.TofuCraftReload;
-import baguchi.tofucraft.client.render.layer.TofuSlimeOuterLayer;
-import baguchi.tofucraft.client.render.layer.ZundaTofuSlimeOuterLayer;
+import baguchi.tofucraft.client.render.entity.layer.TofuSlimeOuterLayer;
+import baguchi.tofucraft.client.render.entity.layer.ZundaTofuSlimeOuterLayer;
 import baguchi.tofucraft.client.render.state.TofuSlimeRenderState;
 import baguchi.tofucraft.entity.TofuSlime;
 import com.mojang.blaze3d.vertex.PoseStack;

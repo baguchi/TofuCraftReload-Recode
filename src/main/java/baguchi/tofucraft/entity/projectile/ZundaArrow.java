@@ -57,7 +57,7 @@ public class ZundaArrow extends AbstractArrow {
 	public void tick() {
 		super.tick();
 		if (this.level().isClientSide() && !this.isInGround()) {
-			this.level().addParticle(TofuParticleTypes.ZUNDA_CLOUD.get(), this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
+			this.level().addParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.ZUNDA_CLOUD.get(), this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
 		}
 
 	}

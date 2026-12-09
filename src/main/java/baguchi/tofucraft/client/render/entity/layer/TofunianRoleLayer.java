@@ -1,4 +1,4 @@
-package baguchi.tofucraft.client.render.layer;
+package baguchi.tofucraft.client.render.entity.layer;
 
 import baguchi.tofucraft.client.model.TofunianModel;
 import baguchi.tofucraft.client.render.state.TofunianRenderState;

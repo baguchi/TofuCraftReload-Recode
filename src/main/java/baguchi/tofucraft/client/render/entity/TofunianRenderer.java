@@ -5,9 +5,9 @@ import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.client.TofuModelLayers;
 import baguchi.tofucraft.client.model.TofunianBabyModel;
 import baguchi.tofucraft.client.model.TofunianModel;
-import baguchi.tofucraft.client.render.layer.TofunianClothLayer;
-import baguchi.tofucraft.client.render.layer.TofunianEyeLayer;
-import baguchi.tofucraft.client.render.layer.TofunianRoleLayer;
+import baguchi.tofucraft.client.render.entity.layer.TofunianClothLayer;
+import baguchi.tofucraft.client.render.entity.layer.TofunianEyeLayer;
+import baguchi.tofucraft.client.render.entity.layer.TofunianRoleLayer;
 import baguchi.tofucraft.client.render.state.TofunianRenderState;
 import baguchi.tofucraft.entity.tofunian.Tofunian;
 import baguchi.tofucraft.registry.TofunianProfessions;
@@ -27,7 +27,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoField;
 
 
-public class TofunianRender extends MobRenderer<Tofunian, TofunianRenderState, TofunianModel<TofunianRenderState>> {
+public class TofunianRenderer extends MobRenderer<Tofunian, TofunianRenderState, TofunianModel<TofunianRenderState>> {
 	private static final Identifier LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofunian/tofunian.png");
 	private static final Identifier LOCATION_BABY = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofunian/variant/tofunian_plain_baby.png");
 	public static final Identifier BAGU_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofunian/secret/bagunian.png");
@@ -35,7 +35,7 @@ public class TofunianRender extends MobRenderer<Tofunian, TofunianRenderState, T
 	private final AdultAndBabyModelPair<TofunianModel<TofunianRenderState>> models;
 
 
-	public TofunianRender(EntityRendererProvider.Context context) {
+	public TofunianRenderer(EntityRendererProvider.Context context) {
 		super(context, new TofunianModel<>(context.bakeLayer(TofuModelLayers.TOFUNIAN)), 0.5F);
 		this.addLayer(new TofunianEyeLayer<>(this));
 		this.addLayer(new TofunianClothLayer<>(this));

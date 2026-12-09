@@ -1,4 +1,4 @@
-package baguchi.tofucraft.client.render;
+package baguchi.tofucraft.client.render.entity;
 
 import baguchi.tofucraft.entity.projectile.FukumameEntity;
 import com.mojang.blaze3d.vertex.PoseStack;

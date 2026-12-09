@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 
 
-public class TofuCowRender extends MobRenderer<TofuCow, TofuCowRenderState, CowModel> {
+public class TofuCowRenderer extends MobRenderer<TofuCow, TofuCowRenderState, CowModel> {
 	private static final Identifier TOFU_COW_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_cow/tofu_cow.png");
 	private static final Identifier TOFU_COW_BABY_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_cow/tofu_cow_baby.png");
 	private static final Identifier TOFU_COW_ZUNDA_LOCATION = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/entity/tofu_cow/tofu_cow_zunda.png");
@@ -23,7 +23,7 @@ public class TofuCowRender extends MobRenderer<TofuCow, TofuCowRenderState, CowM
 
 	private final AdultAndBabyModelPair<CowModel> models;
 
-	public TofuCowRender(EntityRendererProvider.Context context) {
+	public TofuCowRenderer(EntityRendererProvider.Context context) {
 		super(context, new CowModel(context.bakeLayer(ModelLayers.MOOSHROOM)), 0.7F);
 		this.models = bakeModels(context);
 	}

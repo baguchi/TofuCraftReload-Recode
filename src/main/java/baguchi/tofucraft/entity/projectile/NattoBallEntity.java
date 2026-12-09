@@ -73,7 +73,7 @@ public class NattoBallEntity extends ThrowableProjectile {
 						double d1 = this.random.nextGaussian() * 0.04 * scale;
 						double d2 = this.random.nextGaussian() * 0.04 * scale;
 						serverLevel
-								.sendParticles(TofuParticleTypes.SIMPLE_STINKE.get(), this.position().x, this.position().y, this.position().z, 1, d3, d1, d2, 0.15F);
+								.sendParticles((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SIMPLE_STINKE.get(), this.position().x, this.position().y, this.position().z, 1, d3, d1, d2, 0.15F);
 					}
 				}
 				this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.0F, 1.0F);
@@ -85,7 +85,7 @@ public class NattoBallEntity extends ThrowableProjectile {
 					areaeffectcloud.setOwner((LivingEntity) entity);
 				}
 
-				areaeffectcloud.setCustomParticle(TofuParticleTypes.SIMPLE_STINKE.get());
+				areaeffectcloud.setCustomParticle((net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.SIMPLE_STINKE.get());
 				areaeffectcloud.setRadius(this.isSmall() ? 1.25F : 3.0F);
 				areaeffectcloud.setDuration(this.isSmall() ? 80 : 200);
 				areaeffectcloud.addEffect(new MobEffectInstance(MobEffects.INSTANT_DAMAGE, 1, 1));

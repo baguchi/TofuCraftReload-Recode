@@ -94,7 +94,6 @@
       "label": "PS"
     }
   ],
-  "default_block": "tofucraft:tofu_terrain",
   "default_fluid": "tofucraft:soymilk",
   "disable_mob_generation": false,
   "legacy_random_source": false,

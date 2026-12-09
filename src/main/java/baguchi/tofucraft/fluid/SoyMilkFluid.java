@@ -34,7 +34,7 @@ public class SoyMilkFluid extends WaterFluid {
 	@Nullable
 	@Override
 	public ParticleOptions getDripParticle() {
-		return TofuParticleTypes.DRIP_SOYMILK_HANG.get();
+		return (net.minecraft.core.particles.ParticleOptions) TofuParticleTypes.DRIP_SOYMILK_HANG.get();
 	}
 
 

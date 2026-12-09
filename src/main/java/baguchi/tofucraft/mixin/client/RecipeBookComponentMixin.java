@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RecipeBookComponent.class)
 public class RecipeBookComponentMixin {
@@ -26,7 +26,7 @@ public class RecipeBookComponentMixin {
 	private @Nullable RecipeDisplayId lastPlacedRecipe;
 
 	@Inject(method = "tryPlaceRecipe", at = @At(value = "HEAD"))
-	public void handlePlaceRecipeWithFakeSlot(RecipeCollection p_366703_, RecipeDisplayId recipe, boolean p_446681_, CallbackInfoReturnable<Boolean> cir) {
+	public void handlePlaceRecipeWithFakeSlot(RecipeCollection recipeCollection, RecipeDisplayId recipe, boolean useMaxItems, CallbackInfo ci) {
 		if (!recipe.equals(this.lastPlacedRecipe)) {
 
 			AbstractContainerMenu abstractcontainermenu = this.minecraft.player.containerMenu;
