@@ -4,6 +4,9 @@ import baguchi.tofucraft.api.entity.TofunianClothVariant;
 import baguchi.tofucraft.api.entity.TofunianVariant;
 import baguchi.tofucraft.api.tfenergy.TofuEnergyMap;
 import baguchi.tofucraft.client.ClientRegistrar;
+import baguchi.tofucraft.client.registry.TofuItemModels;
+import baguchi.tofucraft.client.registry.TofuMenuScreens;
+import baguchi.tofucraft.client.registry.TofuSpecialModels;
 import baguchi.tofucraft.data.resources.registries.TofunianClothVariants;
 import baguchi.tofucraft.data.resources.registries.TofunianVariants;
 import baguchi.tofucraft.event.CraftingEvents;
@@ -29,7 +32,6 @@ import baguchi.tofucraft.registry.TofuEffects;
 import baguchi.tofucraft.registry.TofuEntityDatas;
 import baguchi.tofucraft.registry.TofuEntityTypes;
 import baguchi.tofucraft.registry.TofuFeatures;
-import baguchi.tofucraft.registry.TofuFluidTypes;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuFoliagePlacerType;
 import baguchi.tofucraft.registry.TofuItems;
@@ -67,7 +69,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.util.thread.EffectiveSide;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -120,7 +121,6 @@ public class TofuCraftReload {
 		TofuBlockEntitys.BLOCK_ENTITIES.register(modBus);
 		TofuMenus.MENU_TYPES.register(modBus);
 		TofuEffects.MOB_EFFECTS.register(modBus);
-		TofuFluidTypes.FLUID_TYPES.register(modBus);
 		TofuFluids.FLUIDS.register(modBus);
 		modBus.addListener(TofuFluids::registerFluids);
 		TofuCreativeModeTabs.CREATIVE_MODE_TABS.register(modBus);
@@ -144,7 +144,10 @@ public class TofuCraftReload {
 		TofuAdvancements.CRITERIONS_REGISTER.register(modBus);
 		TofuProfessions.PROFESSIONS.register(modBus);
 		TofunianProfessions.TOFUNIAN_PROFESSION.register(modBus);
-		if (FMLEnvironment.getDist() == Dist.CLIENT) {
+		if (dist == Dist.CLIENT) {
+			TofuItemModels.ITEM_MODELS.register(modBus);
+			TofuSpecialModels.SPECIAL_MODELS.register(modBus);
+			TofuMenuScreens.MENU_SCREENS.register(modBus);
 			modBus.addListener(ClientRegistrar::setup);
 		}
 		NeoForge.EVENT_BUS.register(new CraftingEvents());
@@ -206,7 +209,6 @@ public class TofuCraftReload {
 
 			TofuBlockSetTypes.init();
 			TofuAdvancements.init();
-			TofuItems.registerDispenserItem();
 			TofuBlocks.flamableInit();
 			TofuBiomes.init();
 			TofuEnergyMap.init();

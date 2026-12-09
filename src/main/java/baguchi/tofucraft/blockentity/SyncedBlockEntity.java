@@ -1,7 +1,7 @@
 package baguchi.tofucraft.blockentity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -25,7 +25,7 @@ public class SyncedBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider p_323910_) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider p_323910_) {
 		return saveCustomOnly(p_323910_);
 	}
 

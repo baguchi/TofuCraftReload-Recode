@@ -9,6 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Optional;
+
 public class CombatUtils {
 	public static float isBlockingWithOutCheck(ServerLevel p_401171_, LivingEntity living, DamageSource p_401067_, float p_401377_) {
 		ItemStack itemstack = living.getItemBlockingWith();
@@ -31,9 +33,9 @@ public class CombatUtils {
 						d0 = (float) Math.PI;
 					}
 
-					float f = blocksattacks.resolveBlockedDamage(p_401067_, p_401377_, d0);
+					Optional<Float> optional = blocksattacks.resolveBlockedDamage(p_401067_, p_401377_, d0);
 
-					return f;
+					return optional.orElse(0.0F);
 
 				}
 			}

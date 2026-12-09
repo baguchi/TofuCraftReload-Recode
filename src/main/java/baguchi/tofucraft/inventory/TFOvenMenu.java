@@ -4,7 +4,6 @@ import baguchi.tofucraft.inventory.slot.TFOvenResultSlot;
 import baguchi.tofucraft.registry.TofuMenus;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,7 +64,7 @@ public class TFOvenMenu extends RecipeBookMenu {
 		this.data = p_379737_;
 		this.level = p_38964_.player.level();
 		this.acceptedInputs = this.level.recipeAccess().propertySet(RecipePropertySet.FURNACE_INPUT);
-		this.addSlot(new Slot(p_379971_, 0, 39, 15));
+		this.addSlot(new Slot(p_379971_, 0, 39, 15, Slot.Section.INPUT));
 		this.addSlot(new TFOvenResultSlot(p_38964_.player, p_379971_, 1, 109, 15));
 		this.addStandardInventorySlots(p_38964_, 7, 83);
 		this.addDataSlots(p_379737_);
@@ -135,7 +134,7 @@ public class TFOvenMenu extends RecipeBookMenu {
 	public float getTFForce() {
 		int i = this.data.get(1);
 		int j = this.data.get(2);
-		return j != 0 && i != 0 ? Mth.clamp((float) i / (float) j, 0.0F, 1.0F) : 0.0F;
+		return j != 0 && i != 0 ? Math.clamp((float) i / (float) j, 0.0F, 1.0F) : 0.0F;
 	}
 
 	public float getProgress() {
@@ -144,7 +143,7 @@ public class TFOvenMenu extends RecipeBookMenu {
 			i = 100;
 		}
 
-		return Mth.clamp((float) this.data.get(0) / (float) i, 0.0F, 1.0F);
+		return Math.clamp((float) this.data.get(0) / (float) i, 0.0F, 1.0F);
 	}
 
 	protected boolean canSmelt(ItemStack stack) {

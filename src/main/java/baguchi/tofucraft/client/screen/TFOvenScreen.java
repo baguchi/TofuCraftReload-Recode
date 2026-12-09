@@ -4,12 +4,12 @@ import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.client.recipe.OvenRecipeBookComponent;
 import baguchi.tofucraft.inventory.TFOvenMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -53,17 +53,19 @@ public class TFOvenScreen extends AbstractRecipeBookScreen<TFOvenMenu> implement
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int i = this.leftPos;
 		int j = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		int k = 14;
 		int l = Mth.ceil(this.menu.getTFForce() * 16.0F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 72, j + 35, 176, 39, 24, l, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i + 72, j + 35, 176, 39, 24, l, 256, 256);
 
 
 		int j1 = Mth.ceil(this.menu.getProgress() * 28.0F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 67, j + 15, 176, 14, j1, 17, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i + 67, j + 15, 176, 14, j1, 17, 256, 256);
+
 	}
+
 }

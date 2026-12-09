@@ -643,7 +643,7 @@ public class TofuGandlem extends Monster implements RangedAttackMob, TofuBossMob
 				if (structure != null) {
 					TofuData data = TofuData.get(serverLevel);
 					StructureStart structureStart = serverLevel.structureManager().getStructureAt(this.homePos, structure);
-					if (structureStart.isValid() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
+					if (structureStart != null && structureStart.canBeReferenced() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
 						data.addBeatenDungeons(structureStart.getBoundingBox());
 					}
 				}
@@ -661,12 +661,7 @@ public class TofuGandlem extends Monster implements RangedAttackMob, TofuBossMob
 		}
 	}
 
-
 	@Override
-	protected void checkFallDamage(double p_29370_, boolean p_29371_, BlockState p_29372_, BlockPos p_29373_) {
-	}
-
-
 	protected int decreaseAirSupply(int p_28882_) {
 		return p_28882_;
 	}

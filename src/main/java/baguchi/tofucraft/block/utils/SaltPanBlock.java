@@ -255,7 +255,7 @@ public class SaltPanBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public FluidState getFluidState(BlockState p_204507_1_) {
-		return p_204507_1_.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(p_204507_1_);
+		return p_204507_1_.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(p_204507_1_);
 	}
 
 	public enum Stat implements StringRepresentable {

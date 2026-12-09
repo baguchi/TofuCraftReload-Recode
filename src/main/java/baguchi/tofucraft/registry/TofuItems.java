@@ -3,8 +3,6 @@ package baguchi.tofucraft.registry;
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.api.tfenergy.TFEnergyData;
 import baguchi.tofucraft.data.generator.tags.TofuCustomTags;
-import baguchi.tofucraft.datamap.TofuSignal;
-import baguchi.tofucraft.dispenser.DamageableProjectileDispenseBehavior;
 import baguchi.tofucraft.item.ApricotItem;
 import baguchi.tofucraft.item.BugleItem;
 import baguchi.tofucraft.item.ChiliItem;
@@ -45,16 +43,9 @@ import baguchi.tofucraft.item.tool.ZundaAlloySwordItem;
 import baguchi.tofucraft.item.tool.ZundaArrowItem;
 import baguchi.tofucraft.item.tool.ZundaBowItem;
 import baguchi.tofucraft.item.tool.ZundaMushroomOnAStickItem;
-import baguchi.tofucraft.item.tool.bucket.BucketDispenseBehavior;
 import baguchi.tofucraft.item.tool.bucket.TofuMetalBucketItem;
-import baguchi.tofucraft.utils.RecipeHelper;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -63,12 +54,9 @@ import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.DispensibleContainerItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.Rarity;
@@ -81,14 +69,8 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -474,21 +456,21 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> TF_DEVICE = ITEMS.registerItem("tf_device", Item::new);
 	public static final DeferredHolder<Item, Item> TF_BATTERY = ITEMS.registerItem("tf_battery", (properties) -> new TFBatteryItem((properties.stacksTo(1))));
 
-	public static final DeferredHolder<Item, Item> TOFUNIAN_SPAWN_EGG = ITEMS.registerItem("tofunian_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFUNIAN.get()))));
-	public static final DeferredHolder<Item, Item> TOFU_COW_SPAWN_EGG = ITEMS.registerItem("tofu_cow_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_COW.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TOFU_PIG_SPAWN_EGG = ITEMS.registerItem("tofu_pig_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_PIG.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TOFU_SLIME_SPAWN_EGG = ITEMS.registerItem("tofu_slime_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_SLIME.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> OAGE_CUBE_SPAWN_EGG = ITEMS.registerItem("oage_cube_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.OAGE_CUBE.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TOFU_CREEPER_SPAWN_EGG = ITEMS.registerItem("tofu_creeper_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_CREEPER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFUNIAN_SPAWN_EGG = ITEMS.registerItem("tofunian_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFUNIAN.get()))));
+	public static final DeferredHolder<Item, Item> TOFU_COW_SPAWN_EGG = ITEMS.registerItem("tofu_cow_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_COW.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFU_PIG_SPAWN_EGG = ITEMS.registerItem("tofu_pig_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_PIG.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFU_SLIME_SPAWN_EGG = ITEMS.registerItem("tofu_slime_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_SLIME.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> OAGE_CUBE_SPAWN_EGG = ITEMS.registerItem("oage_cube_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.OAGE_CUBE.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFU_CREEPER_SPAWN_EGG = ITEMS.registerItem("tofu_creeper_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_CREEPER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
 
-	public static final DeferredHolder<Item, Item> TOFUSPIDER_SPAWN_EGG = ITEMS.registerItem("tofu_spider_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_SPIDER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TOFUFISH_SPAWN_EGG = ITEMS.registerItem("tofu_fish_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_FISH.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TRAVELER_TOFUNIAN_SPAWN_EGG = ITEMS.registerItem("traveler_tofunian_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TRAVELER_TOFUNIAN.get()))));
-	public static final DeferredHolder<Item, Item> TOFU_GANDLEM_SPAWN_EGG = ITEMS.registerItem("tofu_gandlem_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_GANDLEM.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> TOFU_GOLEM_SPAWN_EGG = ITEMS.registerItem("tofu_golem_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.TOFU_GOLEM.get()))));
-	public static final DeferredHolder<Item, Item> SHUDOFUSPIDER_SPAWN_EGG = ITEMS.registerItem("shudofuspider_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.SHUDOFUSPIDER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
-	public static final DeferredHolder<Item, Item> FUKUMAME_THROWER_SPAWN_EGG = ITEMS.registerItem("fukumame_thrower_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.FUKUMAME_THROWER.get()))));
-	public static final DeferredHolder<Item, Item> ZUNDAMITE_SPAWN_EGG = ITEMS.registerItem("zundamite_spawn_egg", (properties) -> new SpawnEggItem((properties.spawnEgg(TofuEntityTypes.ZUNDAMITE.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFUSPIDER_SPAWN_EGG = ITEMS.registerItem("tofu_spider_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_SPIDER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFUFISH_SPAWN_EGG = ITEMS.registerItem("tofu_fish_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_FISH.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TRAVELER_TOFUNIAN_SPAWN_EGG = ITEMS.registerItem("traveler_tofunian_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TRAVELER_TOFUNIAN.get()))));
+	public static final DeferredHolder<Item, Item> TOFU_GANDLEM_SPAWN_EGG = ITEMS.registerItem("tofu_gandlem_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_GANDLEM.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> TOFU_GOLEM_SPAWN_EGG = ITEMS.registerItem("tofu_golem_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.TOFU_GOLEM.get()))));
+	public static final DeferredHolder<Item, Item> SHUDOFUSPIDER_SPAWN_EGG = ITEMS.registerItem("shudofuspider_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.SHUDOFUSPIDER.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
+	public static final DeferredHolder<Item, Item> FUKUMAME_THROWER_SPAWN_EGG = ITEMS.registerItem("fukumame_thrower_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.FUKUMAME_THROWER.get()))));
+	public static final DeferredHolder<Item, Item> ZUNDAMITE_SPAWN_EGG = ITEMS.registerItem("zundamite_spawn_egg", (properties) -> new SpawnEggItem((properties.spawns(TofuEntityTypes.ZUNDAMITE.get()).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
 
 	public static final DeferredHolder<Item, Item> NATTO_BALL = ITEMS.registerItem("natto_ball", (properties) -> new NattoCobBallItem((properties.stacksTo(16).component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.tofucraft.natto_ball.desc")))).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
 	public static final DeferredHolder<Item, Item> SHUDOFU_BOMB = ITEMS.registerItem("shudofu_bomb", (properties) -> new ShudofuBombItem((properties.stacksTo(16).component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.tofucraft.shudofu_bomb.desc")))).requiredFeatures(TofuCraftReload.EXPERIMENTAL))));
@@ -522,15 +504,15 @@ public class TofuItems {
 
 	public static final DeferredHolder<Item, Item> TOFUNIAN_BANNER_PATTERN = ITEMS.registerItem("tofunian_banner_pattern", (properties) -> new Item(properties.stacksTo(1).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, (context) -> context.getOrThrow(TofuCustomTags.BannerPatternTagGenerator.TOFUNIAN_BANNER_PATTERN)).rarity(Rarity.RARE).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
 
-	public static final DeferredHolder<Item, Item> LEEK_BOAT = ITEMS.registerItem("leek_boat", (properties) -> new BoatItem(TofuEntityTypes.LEEK_BOAT.get(), properties.stacksTo(1)));
-	public static final DeferredHolder<Item, Item> LEEK_GREEN_BOAT = ITEMS.registerItem("leek_green_boat", (properties) -> new BoatItem(TofuEntityTypes.LEEK_GREEN_BOAT.get(), properties.stacksTo(1)));
-	public static final DeferredHolder<Item, Item> TOFU_STEM_BOAT = ITEMS.registerItem("tofu_stem_boat", (properties) -> new BoatItem(TofuEntityTypes.TOFU_STEM_BOAT.get(), properties.stacksTo(1)));
-	public static final DeferredHolder<Item, Item> SPROUT_BOAT = ITEMS.registerItem("sprout_boat", (properties) -> new BoatItem(TofuEntityTypes.SPROUT_BOAT.get(), properties.stacksTo(1)));
+	public static final DeferredHolder<Item, Item> LEEK_BOAT = ITEMS.registerItem("leek_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.LEEK_BOAT.get()).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> LEEK_GREEN_BOAT = ITEMS.registerItem("leek_green_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.LEEK_GREEN_BOAT.get()).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> TOFU_STEM_BOAT = ITEMS.registerItem("tofu_stem_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.TOFU_STEM_BOAT.get()).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> SPROUT_BOAT = ITEMS.registerItem("sprout_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.SPROUT_BOAT.get()).stacksTo(1)));
 
-	public static final DeferredHolder<Item, Item> LEEK_CHEST_BOAT = ITEMS.registerItem("leek_chest_boat", (properties) -> new BoatItem(TofuEntityTypes.LEEK_CHEST_BOAT.get(), properties.stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
-	public static final DeferredHolder<Item, Item> LEEK_GREEN_CHEST_BOAT = ITEMS.registerItem("leek_green_chest_boat", (properties) -> new BoatItem(TofuEntityTypes.LEEK_GREEN_CHEST_BOAT.get(), properties.stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
-	public static final DeferredHolder<Item, Item> TOFU_STEM_CHEST_BOAT = ITEMS.registerItem("tofu_stem_chest_boat", (properties) -> new BoatItem(TofuEntityTypes.TOFU_STEM_CHEST_BOAT.get(), properties.stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
-	public static final DeferredHolder<Item, Item> SPROUT_CHEST_BOAT = ITEMS.registerItem("sprout_chest_boat", (properties) -> new BoatItem(TofuEntityTypes.SPROUT_CHEST_BOAT.get(), properties.stacksTo(1)));
+	public static final DeferredHolder<Item, Item> LEEK_CHEST_BOAT = ITEMS.registerItem("leek_chest_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.LEEK_CHEST_BOAT.get()).stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
+	public static final DeferredHolder<Item, Item> LEEK_GREEN_CHEST_BOAT = ITEMS.registerItem("leek_green_chest_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.LEEK_GREEN_CHEST_BOAT.get()).stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
+	public static final DeferredHolder<Item, Item> TOFU_STEM_CHEST_BOAT = ITEMS.registerItem("tofu_stem_chest_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.TOFU_STEM_CHEST_BOAT.get()).stacksTo(1).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
+	public static final DeferredHolder<Item, Item> SPROUT_CHEST_BOAT = ITEMS.registerItem("sprout_chest_boat", (properties) -> new BoatItem(properties.spawns(TofuEntityTypes.SPROUT_CHEST_BOAT.get()).stacksTo(1)));
 
 
 	public static final DeferredHolder<Item, Item> MUSIC_DISC_GREEN_BRANCH = ITEMS.registerItem("music_disc_green_branch", (properties) -> new Item(properties.jukeboxPlayable(TofuJukeboxSongs.GREEN_BRANCH).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
@@ -603,145 +585,5 @@ public class TofuItems {
 
 	private static Item.Properties drinkItemProperties(Item.Properties properties) {
 		return properties.stacksTo(16).food(TofuFoods.DRINK, TofuConsumables.SOYMILK).usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE);
-	}
-
-	public static void registerDispenserItem() {
-
-		DispenseItemBehavior dispenseitembehavior1 = new DefaultDispenseItemBehavior() {
-			private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-			public ItemStack execute(BlockSource p_123561_, ItemStack p_123562_) {
-				DispensibleContainerItem dispensiblecontaineritem = (DispensibleContainerItem) p_123562_.getItem();
-				BlockPos blockpos = p_123561_.pos().relative(p_123561_.state().getValue(DispenserBlock.FACING));
-				Level level = p_123561_.level();
-				if (dispensiblecontaineritem.emptyContents((Player) null, level, blockpos, (BlockHitResult) null)) {
-					dispensiblecontaineritem.checkExtraContent((Player) null, level, p_123562_, blockpos);
-					return new ItemStack(Items.BUCKET);
-				} else {
-					return this.defaultDispenseItemBehavior.dispense(p_123561_, p_123562_);
-				}
-			}
-		};
-		DispenserBlock.registerBehavior(SOYMILK_BUCKET.get(), dispenseitembehavior1);
-		DispenserBlock.registerBehavior(SOYMILK_NETHER_BUCKET.get(), dispenseitembehavior1);
-		DispenserBlock.registerBehavior(SOYMILK_SOUL_BUCKET.get(), dispenseitembehavior1);
-		DispenserBlock.registerBehavior(BITTERN_BUCKET.get(), dispenseitembehavior1);
-		DispenseItemBehavior dispenseitembehavior2 = new DefaultDispenseItemBehavior() {
-			private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-			public ItemStack execute(BlockSource p_123561_, ItemStack p_123562_) {
-				BlockPos blockpos = p_123561_.pos().relative(p_123561_.state().getValue(DispenserBlock.FACING));
-				FluidState fluidState = p_123561_.level().getFluidState(blockpos);
-
-				ItemStack result = RecipeHelper.getBitternResult(p_123561_.level(), fluidState.getType(), p_123562_.copyWithCount(1));
-				if (result != null) {
-					p_123561_.level().setBlock(blockpos, Block.byItem(result.getItem()).defaultBlockState(), 11);
-					p_123561_.level().levelEvent(2001, blockpos, Block.getId(p_123561_.level().getBlockState(blockpos)));
-					p_123562_.shrink(1);
-					this.defaultDispenseItemBehavior.dispense(p_123561_, new ItemStack(Items.GLASS_BOTTLE));
-				}
-				return p_123562_;
-			}
-		};
-		DispenserBlock.registerBehavior(BITTERN_BOTTLE.get(), dispenseitembehavior2);
-		DispenseItemBehavior dispenseitembehavior3 = new DefaultDispenseItemBehavior() {
-			private boolean success = false;
-			private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-			public ItemStack execute(BlockSource p_123561_, ItemStack p_123562_) {
-				BlockPos blockpos = p_123561_.pos().relative(p_123561_.state().getValue(DispenserBlock.FACING));
-				BlockState state = p_123561_.level().getBlockState(blockpos);
-				if (state.is(TofuTags.Blocks.PICKABLE_TOFU)) {
-					ItemStack stack = new ItemStack(Item.BY_BLOCK.get(state.getBlock()));
-					p_123561_.level().levelEvent(2001, blockpos, Block.getId(state));
-					p_123561_.level().removeBlock(blockpos, false);
-					this.defaultDispenseItemBehavior.dispense(p_123561_, stack);
-					TofuSignal harden = TofuDataMaps.TOFU_SIGNAL_DATA.get(state.getBlock());
-					int i = harden != null ? harden.level() : 0;
-					p_123562_.hurtAndBreak(1 + i, p_123561_.level(), null, p_348118_ -> {
-					});
-
-					setSuccess(true);
-				}
-				return p_123562_;
-			}
-
-			public boolean isSuccess() {
-				return this.success;
-			}
-
-			public void setSuccess(boolean p_123574_) {
-				this.success = p_123574_;
-			}
-
-			protected void playSound(BlockSource p_123572_) {
-				p_123572_.level().levelEvent(this.isSuccess() ? 1000 : 1001, p_123572_.pos(), 0);
-			}
-		};
-		DispenserBlock.registerBehavior(TOFUSCOOP.get(), dispenseitembehavior3);
-
-		DispenserBlock.registerBehavior(FUKUMAME.get(), new DamageableProjectileDispenseBehavior(FUKUMAME.get()) {
-
-			protected int shootCount() {
-				return 6;
-			}
-		});
-		DispenserBlock.registerBehavior(NETHER_FUKUMAME.get(), new DamageableProjectileDispenseBehavior(NETHER_FUKUMAME.get()) {
-
-			protected int shootCount() {
-				return 6;
-			}
-		});
-		DispenserBlock.registerBehavior(INFERNO_NETHER_FUKUMAME.get(), new DamageableProjectileDispenseBehavior(INFERNO_NETHER_FUKUMAME.get()) {
-			protected int shootCount() {
-				return 6;
-			}
-		});
-		DispenserBlock.registerBehavior(SOUL_FUKUMAME.get(), new DamageableProjectileDispenseBehavior(SOUL_FUKUMAME.get()) {
-
-			protected int shootCount() {
-				return 6;
-			}
-		});
-
-		DispenserBlock.registerBehavior(ZUNDA_ARROW.get(), new ProjectileDispenseBehavior(ZUNDA_ARROW.get()) {
-		});
-
-		DispenseItemBehavior dispenseitembehavior4 = new DefaultDispenseItemBehavior() {
-			private boolean success = false;
-
-			private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-			public ItemStack execute(BlockSource p_123561_, ItemStack p_123562_) {
-				BlockPos blockpos = p_123561_.pos().relative(p_123561_.state().getValue(DispenserBlock.FACING));
-				FluidState fluidState = p_123561_.level().getFluidState(blockpos);
-				ItemStack result = RecipeHelper.getBitternResult(p_123561_.level(), fluidState.getType(), p_123562_.copyWithCount(1));
-				if (result != null) {
-
-					p_123561_.level().setBlock(blockpos, Block.byItem(result.getItem()).defaultBlockState(), 11);
-					p_123561_.level().levelEvent(2001, blockpos, Block.getId(p_123561_.level().getBlockState(blockpos)));
-					p_123562_.shrink(1);
-					this.defaultDispenseItemBehavior.dispense(p_123561_, new ItemStack(Items.GLASS_BOTTLE));
-					setSuccess(true);
-				}
-
-				return p_123562_;
-			}
-
-			public boolean isSuccess() {
-				return this.success;
-			}
-
-			public void setSuccess(boolean p_123574_) {
-				this.success = p_123574_;
-			}
-
-			protected void playSound(BlockSource p_123572_) {
-				p_123572_.level().levelEvent(this.isSuccess() ? 1000 : 1001, p_123572_.pos(), 0);
-			}
-		};
-		DispenserBlock.registerBehavior(CRIMSON_BOTTLE.get(), dispenseitembehavior4);
-		DispenserBlock.registerBehavior(WARPED_BOTTLE.get(), dispenseitembehavior4);
-		DispenserBlock.registerBehavior(TofuItems.TOFU_METAL_BUCKET.get(), new BucketDispenseBehavior());
 	}
 }

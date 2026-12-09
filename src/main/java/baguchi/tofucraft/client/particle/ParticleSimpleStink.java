@@ -7,7 +7,6 @@ import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 public class ParticleSimpleStink extends SingleQuadParticle {
@@ -47,7 +46,7 @@ public class ParticleSimpleStink extends SingleQuadParticle {
 	}
 
 	public float getQuadSize(float p_107567_) {
-		return this.quadSize * Mth.clamp(((float) this.age + p_107567_) / (float) this.lifetime * 32.0F, 0.0F, 1.0F);
+		return this.quadSize * Math.clamp(((float) this.age + p_107567_) / (float) this.lifetime * 32.0F, 0.0F, 1.0F);
 	}
 
 	@Override

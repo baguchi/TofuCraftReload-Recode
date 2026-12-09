@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -53,7 +52,7 @@ public class TofunianStatueBlockEntity extends SyncedBlockEntity {
 						statue.processTick = 0;
 						statue.cooldown = level.getGameTime() + 12000 + level.getRandom().nextInt(12000);
 						statue.happyTime = statue.getCooldown() + 24000;
-						statue.happyScale = Mth.clamp(statue.happyScale + 1F, 0F, 5F);
+						statue.happyScale = Math.clamp(statue.happyScale + 1F, 0F, 5F);
 						level.playSound(null, platePos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS);
 					} else {
 						if (level.getRandom().nextInt(4) == 0) {
@@ -63,7 +62,7 @@ public class TofunianStatueBlockEntity extends SyncedBlockEntity {
 				} else {
 					if (statue.happyTime < level.getGameTime()) {
 						statue.happyTime = 12000 + level.getGameTime();
-						statue.happyScale = Mth.clamp(statue.happyScale - 0.25F, 0F, 5F);
+						statue.happyScale = Math.clamp(statue.happyScale - 0.25F, 0F, 5F);
 					}
 					statue.processTick = 0;
 				}

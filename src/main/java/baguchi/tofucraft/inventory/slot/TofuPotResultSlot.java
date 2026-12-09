@@ -12,7 +12,7 @@ public class TofuPotResultSlot extends Slot {
 	private int removeCount;
 
 	public TofuPotResultSlot(Player p_39542_, Container p_39543_, int p_39544_, int p_39545_, int p_39546_) {
-		super(p_39543_, p_39544_, p_39545_, p_39546_);
+		super(p_39543_, p_39544_, p_39545_, p_39546_, Section.RESULT);
 		this.player = p_39542_;
 	}
 

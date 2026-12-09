@@ -5,7 +5,6 @@ import baguchi.tofucraft.registry.TofuDataMaps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -82,7 +81,7 @@ public class TofuDetectorBlock extends DirectionalBlock {
 		TofuSignal harden = TofuDataMaps.TOFU_SIGNAL_DATA.get(faced.getBlock());
 
 		int i = harden != null ? harden.level() : 0;
-		i = Mth.clamp(i, 0, 15);
+		i = Math.clamp(i, 0, 15);
 		if (p_52411_.getValue(POWER) != i) {
 			p_52412_.setBlock(p_52413_, p_52411_.setValue(POWER, i), 18);
 			Direction direction = p_52411_.getValue(FACING);

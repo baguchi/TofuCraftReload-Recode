@@ -29,14 +29,14 @@ public class TFStorageMenu extends AbstractContainerMenu {
 		this.data = dataIn;
 		this.level = playerInventoryIn.player.level();
 		furnaceInventoryIn.startOpen(playerInventoryIn.player);
-		addSlot(new Slot(this.container, 0, 23, 34 - 8));
-		addSlot(new Slot(this.container, 1, 23, 44));
+		addSlot(new Slot(this.container, 0, 23, 34 - 8, Slot.Section.CONTAINER));
+		addSlot(new Slot(this.container, 1, 23, 44, Slot.Section.CONTAINER));
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++)
-				addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 		}
 		for (int k = 0; k < 9; k++)
-			addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 142));
+			addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 142, Slot.Section.INVENTORY));
 		this.addDataSlots(dataIn);
 	}
 

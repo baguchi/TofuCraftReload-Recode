@@ -36,7 +36,6 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -71,7 +70,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
@@ -305,7 +303,7 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 
 		if (!this.level().isClientSide()) {
 			if (this.isAlive() && this.rangedDamageReceived > 0.0F && this.tickCount % 80 == 0) {
-				this.rangedDamageReceived = Mth.clamp(this.rangedDamageReceived - 4.0F, 0, this.getMaxHealth());
+				this.rangedDamageReceived = Math.clamp(this.rangedDamageReceived - 4.0F, 0, this.getMaxHealth());
 			}
 
 			if (this.isAlive() && !this.isGraspAnim() && this.isAttackAnim() && this.getTarget() != null) {
@@ -470,24 +468,24 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 				var rBlockF = this.level().getBlockState(this.leg2.blockPosition().below());
 				var rBlockB = this.level().getBlockState(this.leg3.blockPosition().below());
 					if (rBlock == air && rBlockF == air && rBlockB == air) {
-						this.rightLegAnimation = Mth.clamp(this.rightLegAnimation + 0.1F, -1, 1);
+						this.rightLegAnimation = Math.clamp(this.rightLegAnimation + 0.1F, -1, 1);
 					} else {
-						this.rightLegAnimation = Mth.clamp(this.rightLegAnimation * 0.5F, -1, 1);
+						this.rightLegAnimation = Math.clamp(this.rightLegAnimation * 0.5F, -1, 1);
 
 					}
 				var lBlock = this.hasEmptyCollisionOnLeg(this.leg4.blockPosition().below());
 				var lBlockF = this.hasEmptyCollisionOnLeg(this.leg5.blockPosition().below());
 				var lBlockB = this.hasEmptyCollisionOnLeg(this.leg6.blockPosition().below());
 					if (lBlock && lBlockF && lBlockB) {
-						this.leftLegAnimation = Mth.clamp(this.leftLegAnimation + 0.1F, -1, 1);
+						this.leftLegAnimation = Math.clamp(this.leftLegAnimation + 0.1F, -1, 1);
 					} else {
-						this.leftLegAnimation = Mth.clamp(this.leftLegAnimation * 0.5F, -1, 1);
+						this.leftLegAnimation = Math.clamp(this.leftLegAnimation * 0.5F, -1, 1);
 
 					}
 
 			} else {
-				this.rightLegAnimation = Mth.clamp(this.rightLegAnimation + 0.1F, -1, 1);
-				this.leftLegAnimation = Mth.clamp(this.leftLegAnimation + 0.1F, -1, 1);
+				this.rightLegAnimation = Math.clamp(this.rightLegAnimation + 0.1F, -1, 1);
+				this.leftLegAnimation = Math.clamp(this.leftLegAnimation + 0.1F, -1, 1);
 			}
 		}
 		super.tick();
@@ -719,7 +717,7 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 	}
 
 	@Override
-	public boolean canDrownInFluidType(FluidType type) {
+	public boolean shouldTakeDrowningDamage() {
 		return false;
 	}
 
@@ -807,11 +805,6 @@ public class ShuDofuSpider extends Monster implements ISmartJump {
 			}
 			return false;
 		}
-	}
-
-	@Override
-	public boolean canBeAffected(MobEffectInstance p_479991_) {
-		return p_479991_.is(MobEffects.POISON) || p_479991_.is(MobEffects.SLOWNESS) || p_479991_.is(MobEffects.INSTANT_DAMAGE) || p_479991_.is(TofuEffects.COUGH) ? false : super.canBeAffected(p_479991_);
 	}
 
 	protected int decreaseAirSupply(int p_28882_) {

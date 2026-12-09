@@ -3,9 +3,11 @@ package baguchi.tofucraft.block;
 import baguchi.tofucraft.registry.TofuBlocks;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -17,6 +19,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -43,14 +46,17 @@ public class ZundamaBlock extends HalfTransparentBlock {
 	}
 
 	@Override
-	public void fallOn(Level p_152426_, BlockState p_152427_, BlockPos p_152428_, Entity p_152429_, double p_397222_) {
-		p_152429_.playSound(SoundEvents.HONEY_BLOCK_SLIDE, 1.0F, 1.0F);
-		if (p_152426_.isClientSide()) {
-			showParticles(p_152429_, 12);
+	public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
+		entity.playSound(SoundEvents.HONEY_BLOCK_SLIDE, 1.0F, 1.0F);
+		if (level.isClientSide()) {
+			showParticles(entity, 12);
 		}
 
-		if (p_152429_.causeFallDamage(p_397222_, 0.15F, p_152426_.damageSources().fall())) {
-			p_152429_.playSound(this.soundType.getFallSound(), this.soundType.getVolume() * 0.5F, this.soundType.getPitch() * 0.75F);
+		if (entity.causeFallDamage(fallDistance, 0.2F, level.damageSources().fall())) {
+			// Neo: use level-sensitive sound set getter
+			BlockSoundSet blockSoundSet = state.getSounds(level, pos, entity);
+			blockSoundSet.fallSound()
+					.ifPresent(fallSound -> entity.playSound((Holder<SoundEvent>) fallSound, blockSoundSet.volume() * 0.5F, blockSoundSet.pitch() * 0.75F));
 		}
 
 	}

@@ -3,7 +3,6 @@ package baguchi.tofucraft.item.tool;
 import baguchi.tofucraft.api.tfenergy.IEnergyInsertable;
 import baguchi.tofucraft.registry.TofuEnchantments;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
@@ -33,7 +32,7 @@ public class TofuSwordItem extends Item implements IEnergyInsertable {
 		int calculated = Math.min(energy, inst.getDamageValue());
 		if (!simulate) {
 			if (inst.getDamageValue() > 0) {
-				inst.setDamageValue(Mth.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
+				inst.setDamageValue(Math.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
 				return calculated * 5;
 			}
 		}

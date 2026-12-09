@@ -181,7 +181,7 @@ public class TofuPortalShape {
 		double d2;
 		if (d0 > 0.0) {
 			double d3 = (double) blockpos.get(p_77740_) + (double) p_77742_.width() / 2.0;
-			d2 = Mth.clamp(Mth.inverseLerp(p_77741_.get(p_77740_) - d3, 0.0, d0), 0.0, 1.0);
+			d2 = Math.clamp(Mth.inverseLerp(p_77741_.get(p_77740_) - d3, 0.0, d0), 0.0, 1.0);
 		} else {
 			d2 = 0.5;
 		}
@@ -189,7 +189,7 @@ public class TofuPortalShape {
 		double d5;
 		if (d1 > 0.0) {
 			Direction.Axis direction$axis = Direction.Axis.Y;
-			d5 = Mth.clamp(Mth.inverseLerp(p_77741_.get(direction$axis) - (double) blockpos.get(direction$axis), 0.0, d1), 0.0, 1.0);
+			d5 = Math.clamp(Mth.inverseLerp(p_77741_.get(direction$axis) - (double) blockpos.get(direction$axis), 0.0, d1), 0.0, 1.0);
 		} else {
 			d5 = 0.0;
 		}

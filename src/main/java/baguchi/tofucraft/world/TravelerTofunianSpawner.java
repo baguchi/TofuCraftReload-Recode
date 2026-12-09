@@ -7,7 +7,6 @@ import baguchi.tofucraft.registry.TofuSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
@@ -58,7 +57,7 @@ public class TravelerTofunianSpawner {
 			if (this.delay <= 0) {
 				this.delay = 24000;
 				float prevChance = this.chance;
-					this.chance = Mth.clamp(this.chance + 0.1F, 0, 1F);
+				this.chance = Math.clamp(this.chance + 0.1F, 0, 1F);
 					worldinfo.setTravelerSpawnChance(this.chance);
 					if (this.random.nextFloat() <= prevChance && this.attemptSpawnWanderingTraveler()) {
 						this.chance = 0.1F;

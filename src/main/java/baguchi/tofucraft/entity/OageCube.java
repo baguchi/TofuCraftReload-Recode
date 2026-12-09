@@ -1,9 +1,10 @@
 package baguchi.tofucraft.entity;
 
 import baguchi.tofucraft.registry.TofuBlocks;
-import baguchi.tofucraft.registry.TofuFluidTypes;
+import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,10 +24,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.fluids.FluidType;
 
+import java.util.List;
 import java.util.function.BooleanSupplier;
 
 public class OageCube extends AbstractCubeMob implements Enemy {
@@ -61,9 +63,9 @@ public class OageCube extends AbstractCubeMob implements Enemy {
 	@Override
 	public void setSize(int size, boolean updateHealth) {
 		super.setSize(size, updateHealth);
-		int actualSize = (Integer) this.entityData.get(ID_SIZE);
-		this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue((double) actualSize);
-		this.getAttribute(Attributes.ARMOR).setBaseValue((double) (size * 2));
+		int actualSize = this.entityData.get(ID_SIZE);
+		this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(actualSize);
+		this.getAttribute(Attributes.ARMOR).setBaseValue(size * 2);
 		this.xpReward = actualSize;
 	}
 
@@ -96,7 +98,7 @@ public class OageCube extends AbstractCubeMob implements Enemy {
 	private void jumpInLiquidInternal(BooleanSupplier isLava, Runnable onSuper) {
 		if (isLava.getAsBoolean()) {
 			Vec3 vec3 = this.getDeltaMovement();
-			this.setDeltaMovement(vec3.x, (double) (0.22F + (float) this.getSize() * 0.05F), vec3.z);
+			this.setDeltaMovement(vec3.x, 0.22F + (float) this.getSize() * 0.05F, vec3.z);
 			this.needsSync = true;
 		} else {
 			onSuper.run();
@@ -105,15 +107,22 @@ public class OageCube extends AbstractCubeMob implements Enemy {
 	}
 
 	@Override
-	public void jumpInFluid(FluidType type) {
-		this.jumpInLiquidInternal(() -> type == TofuFluidTypes.DOUBANJIANG.get(), () -> super.jumpInFluid(type));
+	protected void jumpInLiquid(List<Holder<Fluid>> fluidTypes) {
+		if (fluidTypes.size() == 1 && fluidTypes.getFirst().is(TofuFluids.DOUBANJIANG.key())) {
+			Vec3 movement = this.getDeltaMovement();
+			this.setDeltaMovement(movement.x, 0.22F + (float) this.getSize() * 0.05F, movement.z);
+			this.needsSync = true;
+		} else {
+			super.jumpInLiquid(fluidTypes);
+		}
+
 	}
 
 	@Override
 	public void jumpFromGround() {
 		Vec3 movement = this.getDeltaMovement();
 		float sizeJumpBoostPower = (float) this.getSize() * 0.1F;
-		this.setDeltaMovement(movement.x, (double) (this.getJumpPower() + sizeJumpBoostPower), movement.z);
+		this.setDeltaMovement(movement.x, this.getJumpPower() + sizeJumpBoostPower, movement.z);
 		this.needsSync = true;
 		CommonHooks.onLivingJump(this);
 	}
@@ -144,7 +153,7 @@ public class OageCube extends AbstractCubeMob implements Enemy {
 	}
 
 	@Override
-	protected boolean canBeABaby() {
+	public boolean canBeABaby() {
 		return false;
 	}
 

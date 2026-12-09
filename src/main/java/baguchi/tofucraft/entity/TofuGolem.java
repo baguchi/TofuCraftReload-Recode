@@ -6,7 +6,6 @@ import baguchi.tofucraft.entity.projectile.SoyballEntity;
 import baguchi.tofucraft.entity.tofunian.AbstractTofunian;
 import baguchi.tofucraft.registry.TofuEntityTypes;
 import baguchi.tofucraft.registry.TofuItems;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -46,7 +45,6 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -80,7 +78,7 @@ public class TofuGolem extends AbstractGolem implements NeutralMob, RangedAttack
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.1, 15, 20, 10.0F));
+		this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.1, () -> 15, () -> 20, 10.0F));
 		this.goalSelector.addGoal(2, new MoveTowardsTargetGoal(this, 1.0D, 32.0F));
 		this.goalSelector.addGoal(2, new MoveBackToTofuVillageGoal(this, 1.0D, false));
 		//this.goalSelector.addGoal(4, new GolemRandomStrollInVillageGoal(this, 1.0D));
@@ -212,10 +210,6 @@ public class TofuGolem extends AbstractGolem implements NeutralMob, RangedAttack
 		}
 
 		this.calculateEntityAnimation(false);
-	}
-
-	@Override
-	protected void checkFallDamage(double p_29370_, boolean p_29371_, BlockState p_29372_, BlockPos p_29373_) {
 	}
 
 	@Override

@@ -8,16 +8,20 @@ import baguchi.tofucraft.inventory.TFStorageMenu;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.utils.ClientUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class TFStorageScreen extends AbstractContainerScreen<TFStorageMenu> {
@@ -34,53 +38,61 @@ public class TFStorageScreen extends AbstractContainerScreen<TFStorageMenu> {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
-		this.extractOnboardingTooltips(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 
 		int i = this.leftPos;
 		int j = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		if (ClientProxy.PROXY.getRefrencedTE() instanceof TFStorageBlockEntity && !((TFStorageBlockEntity) ClientProxy.PROXY.getRefrencedTE()).getTank().getResource(0).isEmpty()) {
 			FluidContainer fluidTank = ((TFStorageBlockEntity) ClientProxy.PROXY.getRefrencedTE()).getTank();
 			int heightInd = (int) (44.0F * fluidTank.getAmountAsInt(0) / fluidTank.getCapacityAsInt(0, FluidResource.of(TofuFluids.SOYMILK)));
 			if (heightInd > 0)
-				ClientUtils.renderFluidStack(graphics, graphics.pose(), i + 145, j + 69, 10, heightInd, fluidTank.getResource(0).getFluid());
+				ClientUtils.renderFluidStack(graphics, i + 145, j + 69, 10, heightInd, fluidTank.getResource(0).getFluid());
 		}
 		graphics.pose().pushMatrix();
-		FluidStack fluidTank2 = new FluidStack(TofuFluids.SOYMILK_FLOW.get(), 1000);
+		FluidStack fluidTank2 = new FluidStack(TofuFluids.SOYMILK.get(), 1000);
 		int heightInd2 = (int) (44.0F * menu.getTFEnergy() / menu.getTFMaxEnergy());
 		if (heightInd2 > 0)
-			ClientUtils.renderFluidStack(graphics, graphics.pose(), i + 76, j + 69, 10, heightInd2, fluidTank2.getFluid());
+			ClientUtils.renderFluidStack(graphics, i + 76, j + 69, 10, heightInd2, fluidTank2.getFluid());
 		graphics.pose().popMatrix();
 	}
 
-	private void extractOnboardingTooltips(GuiGraphicsExtractor p_281668_, int p_267192_, int p_266859_) {
-		Optional<Component> optional = Optional.empty();
 
-		if (this.hoveredSlot != null) {
-			ItemStack itemstack = this.menu.getSlot(0).getItem();
-			ItemStack itemstack2 = this.menu.getSlot(1).getItem();
-			if (itemstack.isEmpty()) {
-				if (this.hoveredSlot.index == 0) {
-					optional = Optional.of(MISSING_ITEM_TOOLTIP);
-				}
-			}
-			if (itemstack2.isEmpty()) {
-				if (this.hoveredSlot.index == 1) {
-					optional = Optional.of(MISSING_ITEM_TOOLTIP_2);
-				}
-			}
+	@Override
+	protected void updateSlotWidgets() {
+		List<SlotWidget> widgets = new ArrayList<>();
+
+		for (Slot slot : this.menu.slots) {
+			widgets.add(
+					new SlotWidget(
+							slot,
+							this.minecraft,
+							this.imageWidth,
+							this.leftPos,
+							this.topPos,
+							SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, this::createEmptySlotTooltip)
+					)
+			);
 		}
 
-		optional.ifPresent((p_280863_) -> {
-			p_281668_.setTooltipForNextFrame(this.font, this.font.split(p_280863_, 115), p_267192_, p_266859_);
-		});
+		this.setSlotWidgets(widgets);
 	}
+
+	private @Nullable Tooltip createEmptySlotTooltip(Slot slot) {
+		if (slot.index == 0) {
+			return slot.getItem().isEmpty() ? Tooltip.create(MISSING_ITEM_TOOLTIP) : null;
+		} else if (slot.index == 1) {
+			return slot.getItem().isEmpty() ? Tooltip.create(MISSING_ITEM_TOOLTIP_2) : null;
+
+		}
+		return null;
+	}
+
 }

@@ -10,7 +10,7 @@ import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -162,7 +162,7 @@ public class SaltFurnaceBlockEntity extends BaseContainerBlockEntity implements 
 
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider p_324313_) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider p_324313_) {
 		return this.saveCustomOnly(p_324313_);
 	}
 
@@ -202,7 +202,7 @@ public class SaltFurnaceBlockEntity extends BaseContainerBlockEntity implements 
 				saltFurnaceBlock.cookingProgress = 0;
 			}
 		} else if (!saltFurnaceBlock.isLit() && saltFurnaceBlock.cookingProgress > 0) {
-			saltFurnaceBlock.cookingProgress = Mth.clamp(saltFurnaceBlock.cookingProgress - 2, 0, saltFurnaceBlock.cookingTotalTime);
+			saltFurnaceBlock.cookingProgress = Math.clamp(saltFurnaceBlock.cookingProgress - 2, 0, saltFurnaceBlock.cookingTotalTime);
 		}
 		if (flag != saltFurnaceBlock.isLit()) {
 			flag1 = true;

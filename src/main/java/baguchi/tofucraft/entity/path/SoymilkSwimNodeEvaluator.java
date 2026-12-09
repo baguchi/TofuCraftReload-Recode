@@ -1,6 +1,6 @@
 package baguchi.tofucraft.entity.path;
 
-import baguchi.tofucraft.registry.TofuFluidTypes;
+import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -30,7 +30,7 @@ public class SoymilkSwimNodeEvaluator extends SwimNodeEvaluator {
 						return PathType.BREACH;
 					}
 
-					if (!fluidstate.is(FluidTags.WATER) && !fluidstate.is(TofuTags.Fluids.SOYMILKS) && fluidstate.getFluidType() != TofuFluidTypes.SOYSAUCE.get()) {
+					if (!fluidstate.is(FluidTags.WATER) && !fluidstate.is(TofuTags.Fluids.SOYMILKS) && fluidstate.getType() != TofuFluids.SOYSAUCE.get()) {
 						return PathType.BLOCKED;
 					}
 				}

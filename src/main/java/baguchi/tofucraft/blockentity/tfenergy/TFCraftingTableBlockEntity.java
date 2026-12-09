@@ -8,7 +8,7 @@ import baguchi.tofucraft.registry.TofuBlockEntitys;
 import baguchi.tofucraft.registry.TofuRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -530,7 +530,7 @@ public class TFCraftingTableBlockEntity extends WorkerBaseBlockEntity implements
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider p_323910_) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider p_323910_) {
 		return saveCustomOnly(p_323910_);
 	}
 

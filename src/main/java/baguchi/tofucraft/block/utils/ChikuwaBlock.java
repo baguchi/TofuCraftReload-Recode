@@ -176,7 +176,7 @@ public class ChikuwaBlock extends Block implements Fallable, SimpleWaterloggedBl
 
 	@Override
 	protected FluidState getFluidState(BlockState p_152158_) {
-		return p_152158_.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(p_152158_);
+		return p_152158_.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(p_152158_);
 	}
 
 	@Override

@@ -34,7 +34,7 @@ public class TofuNoiseBuilder {
 		NoiseRouter router = overworld(functions, NoiseRouterData.OVERWORLD_FUNCTIONS);
 		Holder<DensityFunction> weirdness = functions.getOrThrow(NoiseRouterData.RIDGES);
 		OverworldFunctionSet<ResourceKey<DensityFunction>> functionNames = NoiseRouterData.OVERWORLD_FUNCTIONS;
-		return new NoiseGeneratorSettings(new NoiseSettings(-64, 384), TofuBlocks.TOFU_TERRAIN.get().defaultBlockState(), TofuBlocks.SOYMILK.get().defaultBlockState(),
+		return new NoiseGeneratorSettings(new NoiseSettings(-64, 384), TofuBlocks.SOYMILK.get().defaultBlockState(),
 				router,
 				context.lookup(Registries.MATERIAL_RULE).getOrThrow(TofuMaterialRules.TOFU_WORLD), List.of(), 63, false, Optional.of(overworldAquifers(functions, noises, functionNames)), false
 				, new NoiseGeneratorSettings.DebugFunctions(

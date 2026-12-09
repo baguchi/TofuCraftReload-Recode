@@ -14,8 +14,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -64,14 +64,14 @@ public class DoubleUsageSeedItem extends BlockItem {
 						}
 					}
 
-					SoundType soundtype = blockstate1.getSoundType(level, blockpos, context.getPlayer());
+					BlockSoundSet soundSet = blockstate1.getSounds(level, blockpos, context.getPlayer());
 					level.playSound(
 							player,
 							blockpos,
 							this.getPlaceSound(blockstate1, level, blockpos, context.getPlayer()),
 							SoundSource.BLOCKS,
-							(soundtype.getVolume() + 1.0F) / 2.0F,
-							soundtype.getPitch() * 0.8F
+							(soundSet.volume() + 1.0F) / 2.0F,
+							soundSet.pitch() * 0.8F
 					);
 					level.gameEvent(GameEvent.BLOCK_PLACE, blockpos, GameEvent.Context.of(player, blockstate1));
 					itemstack.consume(1, player);

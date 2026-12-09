@@ -25,7 +25,7 @@ public class StickFoodItemRender implements IClientItemExtensions {
 			float f = playerRenderState.avatarRenderState.ticksUsingItem;
 
 			if (f < 0.8F) {
-				float f2 = Mth.clamp(f + 0.2F, 0F, 1.0F);
+				float f2 = Math.clamp(f + 0.2F, 0F, 1.0F);
 				poseStack.translate(0.0F, 0.0F, (1.0F - f2) * this.scale);
 			} else {
 				poseStack.translate(0.0F, 0.0F, -0.2F * this.scale);

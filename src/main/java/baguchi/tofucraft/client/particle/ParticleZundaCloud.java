@@ -7,7 +7,6 @@ import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 
@@ -36,7 +35,7 @@ public class ParticleZundaCloud extends SingleQuadParticle {
 		zd *= shake;
 		var time = (age) / (float) lifetime;
 
-		alpha = Mth.clamp(1.0F - time, 0.1F, 1F);
+		alpha = Math.clamp(1.0F - time, 0.1F, 1F);
 	}
 
 	@Override

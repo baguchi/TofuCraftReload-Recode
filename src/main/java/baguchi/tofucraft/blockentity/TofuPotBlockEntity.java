@@ -13,7 +13,7 @@ import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -139,7 +139,7 @@ public class TofuPotBlockEntity extends SyncedBlockEntity implements MenuProvide
 				cookingPot.cookTime = 0;
 			}
 		} else if (cookingPot.cookTime > 0) {
-			cookingPot.cookTime = Mth.clamp(cookingPot.cookTime - 2, 0, cookingPot.cookTimeTotal);
+			cookingPot.cookTime = Math.clamp(cookingPot.cookTime - 2, 0, cookingPot.cookTimeTotal);
 		}
 
 		if (didInventoryChange) {
@@ -355,7 +355,7 @@ public class TofuPotBlockEntity extends SyncedBlockEntity implements MenuProvide
 
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider p_324313_) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider p_324313_) {
 		return this.saveCustomOnly(p_324313_);
 	}
 	@Override

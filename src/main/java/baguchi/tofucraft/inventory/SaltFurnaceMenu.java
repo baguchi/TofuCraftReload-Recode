@@ -30,16 +30,16 @@ public class SaltFurnaceMenu extends AbstractContainerMenu {
 		this.data = dataIn;
 		this.level = playerInventoryIn.player.level();
 		furnaceInventoryIn.startOpen(playerInventoryIn.player);
-		addSlot(new Slot(this.container, 0, 23, 53));
+		addSlot(new Slot(this.container, 0, 23, 53, Slot.Section.INPUT));
 		addSlot(new SaltFurnaceResultSlot(playerInventoryIn.player, this.container, 1, 80, 53));
-		addSlot(new Slot(this.container, 2, 102, 17));
+		addSlot(new Slot(this.container, 2, 102, 17, Slot.Section.INPUT));
 		addSlot(new SaltFurnaceResultSlot(playerInventoryIn.player, this.container, 3, 102, 53));
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++)
-				addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 		}
 		for (int k = 0; k < 9; k++)
-			addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 142));
+			addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 142, Slot.Section.INVENTORY));
 		this.addDataSlots(dataIn);
 	}
 

@@ -2,7 +2,6 @@ package baguchi.tofucraft.item.tool;
 
 import baguchi.tofucraft.api.tfenergy.IEnergyInsertable;
 import baguchi.tofucraft.entity.projectile.ZundaArrow;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -56,7 +55,7 @@ public class ZundaBowItem extends BowItem implements IEnergyInsertable {
 		int calculated = Math.min(energy, inst.getDamageValue());
 		if (!simulate) {
 			if (inst.getDamageValue() > 0) {
-				inst.setDamageValue(Mth.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
+				inst.setDamageValue(Math.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
 				return calculated * 5;
 			}
 		}

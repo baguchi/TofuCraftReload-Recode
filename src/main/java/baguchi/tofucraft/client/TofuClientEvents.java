@@ -11,7 +11,7 @@ import baguchi.tofucraft.registry.TofuItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -80,7 +80,7 @@ public class TofuClientEvents {
 	private static void drawBar(
 			GuiGraphicsExtractor p_281657_, int p_283675_, int p_282498_, BossEvent p_281288_, int p_283619_, Identifier p_296156_
 	) {
-		p_281657_.blitSprite(RenderPipelines.GUI_TEXTURED, p_296156_, 182, 9, 0, 0, p_283675_, p_282498_, p_283619_, 9);
+		p_281657_.blitSprite(GuiPipeline.TEXTURED, p_296156_, 182, 9, 0, 0, p_283675_, p_282498_, p_283619_, 9);
 	}
 
 	public static void addBossBar(UUID id, Mob mob) {

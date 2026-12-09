@@ -104,7 +104,7 @@ public class FoodPlateBlock extends BaseEntityBlock {
 				if (heldStack.isEmpty()) {
 					return InteractionResult.TRY_WITH_EMPTY_HAND;
 				} else if (plateBlockEntity.addItem(player.getAbilities().instabuild ? heldStack.copy() : heldStack)) {
-					level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+					level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.WOOD.placeSound().get(), SoundSource.BLOCKS, 1.0F, 0.8F);
 					return InteractionResult.SUCCESS;
 				}
 			} else if (!heldStack.isEmpty()) {
@@ -127,7 +127,7 @@ public class FoodPlateBlock extends BaseEntityBlock {
 				} else {
 					plateBlockEntity.removeItem();
 				}
-				level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.25F, 0.5F);
+				level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.WOOD.hitSound().get(), SoundSource.BLOCKS, 0.25F, 0.5F);
 				return InteractionResult.SUCCESS;
 			}
 		}

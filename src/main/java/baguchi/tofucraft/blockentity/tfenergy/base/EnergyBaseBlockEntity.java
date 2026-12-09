@@ -5,7 +5,7 @@ import baguchi.tofucraft.api.tfenergy.TFEnergyData;
 import baguchi.tofucraft.api.tfenergy.TofuNetwork;
 import baguchi.tofucraft.registry.TofuDataComponents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
@@ -158,7 +158,7 @@ public class EnergyBaseBlockEntity extends BlockEntity implements ITofuEnergy {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider p_323910_) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider p_323910_) {
 		return saveCustomOnly(p_323910_);
 	}
 

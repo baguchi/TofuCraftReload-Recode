@@ -99,7 +99,6 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.village.VillageSiegeEvent;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
 
 import java.util.HashMap;
@@ -124,9 +123,9 @@ public class CommonEvents {
 
 	@SubscribeEvent
 	public static void handleQuestSyncing(RegisterCauldronFluidContentEvent event) {
-		event.register(TofuBlocks.SOYMILK_CAULDRON.get(), TofuFluids.SOYMILK.get(), FluidType.BUCKET_VOLUME, null);
-		event.register(TofuBlocks.SOYMILK_HELL.get(), TofuFluids.SOYMILK_HELL.get(), FluidType.BUCKET_VOLUME, null);
-		event.register(TofuBlocks.SOYMILK_SOUL.get(), TofuFluids.SOYMILK_SOUL.get(), FluidType.BUCKET_VOLUME, null);
+		event.register(TofuBlocks.SOYMILK_CAULDRON.get(), TofuFluids.SOYMILK.get(), 1000, null);
+		event.register(TofuBlocks.SOYMILK_HELL.get(), TofuFluids.SOYMILK_HELL.get(), 1000, null);
+		event.register(TofuBlocks.SOYMILK_SOUL.get(), TofuFluids.SOYMILK_SOUL.get(), 1000, null);
 	}
 
 	@SubscribeEvent
@@ -290,7 +289,7 @@ public class CommonEvents {
 				TofuData data = TofuData.get(serverLevel);
 				Vec3 center = event.getEntity().position();
 				StructureStart structureStart = serverLevel.structureManager().getStructureAt(new BlockPos((int) center.x, (int) center.y, (int) center.z), structure);
-				if (structureStart.isValid() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
+				if (structureStart != null && structureStart.canBeReferenced() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
 					event.setCanceled(true);
 				}
 			}
@@ -309,7 +308,7 @@ public class CommonEvents {
 				TofuData data = TofuData.get(serverLevel);
 				Vec3 center = event.getEntity().position();
 				StructureStart structureStart = serverLevel.structureManager().getStructureAt(new BlockPos((int) center.x, (int) center.y, (int) center.z), structure);
-				if (structureStart.isValid() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
+				if (structureStart != null && structureStart.canBeReferenced() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
 					event.setCanGrief(false);
 				}
 			}
@@ -326,7 +325,7 @@ public class CommonEvents {
 				if (structure != null) {
 					TofuData data = TofuData.get(serverLevel);
 					StructureStart structureStart = serverLevel.structureManager().getStructureAt(event.getPos(), structure);
-					if (structureStart.isValid() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
+					if (structureStart != null && structureStart.canBeReferenced() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
 
 							ServerPlayer player = (ServerPlayer) event.getPlayer();
 							if (!player.isCreative() && !(event.getState().getBlock() instanceof TorchBlock)) {
@@ -349,7 +348,7 @@ public class CommonEvents {
 				if (structure != null) {
 					TofuData data = TofuData.get(serverLevel);
 					StructureStart structureStart = serverLevel.structureManager().getStructureAt(event.getPos(), structure);
-					if (structureStart.isValid() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
+					if (structureStart != null && structureStart.canBeReferenced() && !data.getBeatenDungeons().contains(structureStart.getBoundingBox())) {
 						ServerPlayer player = (ServerPlayer) event.getEntity();
 						if (!player.isCreative() && !(event.getState().getBlock() instanceof TorchBlock)) {
 							player.sendOverlayMessage(Component.translatable("tofucraft.need_defeat_boss"));
@@ -494,7 +493,7 @@ public class CommonEvents {
 					feet.set(TofuDataComponents.UNSTABILITY.get(), Mth.ceil(damage + 1) + unstability);
 				} else {
 					feet.hurtAndBreak(10, entity, EquipmentSlot.FEET);
-					entity.playSound(SoundEvents.SLIME_BLOCK_FALL);
+					entity.playSound(SoundEvents.SLIME_BLOCK.fallSound().get());
 				}
 				if (entity.isAlive() && damage >= 10) {
 					if (entity instanceof ServerPlayer serverPlayer) {

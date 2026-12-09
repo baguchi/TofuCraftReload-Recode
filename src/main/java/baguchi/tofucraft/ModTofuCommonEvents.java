@@ -14,7 +14,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 
 @EventBusSubscriber(modid = TofuCraftReload.MODID)
@@ -33,7 +32,7 @@ public class ModTofuCommonEvents {
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access, stack, TofuFluids.SOYMILK_HELL.get()), TofuItems.SOYMILK_NETHER_BUCKET.get());
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access, stack, TofuFluids.SOYMILK_SOUL.get()), TofuItems.SOYMILK_SOUL_BUCKET.get());
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access, stack, Fluids.WATER), Items.WATER_BUCKET);
-		event.registerItem(Capabilities.Fluid.ITEM, (stack, context) -> new ItemAccessBucketHandler(context, TofuDataComponents.STORED_FLUID.get(), FluidType.BUCKET_VOLUME), TofuItems.TOFU_METAL_BUCKET.get());
+		event.registerItem(Capabilities.Fluid.ITEM, (stack, context) -> new ItemAccessBucketHandler(context, TofuDataComponents.STORED_FLUID.get(), 1000), TofuItems.TOFU_METAL_BUCKET.get());
 
 
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, // capability to register for

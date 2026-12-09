@@ -57,7 +57,7 @@ public class TofuPotMenu extends RecipeBookMenu {
 			for (int column = 0; column < 3; ++column) {
 				this.addSlot(new Slot(inventory, (row * 3) + column,
 						inputStartX + (column * borderSlotSize),
-						inputStartY + (row * borderSlotSize)));
+						inputStartY + (row * borderSlotSize), Slot.Section.INPUT));
 			}
 		}
 
@@ -73,13 +73,13 @@ public class TofuPotMenu extends RecipeBookMenu {
 		for (int row = 0; row < 3; ++row) {
 			for (int column = 0; column < 9; ++column) {
 				this.addSlot(new Slot(playerInventory, 9 + (row * 9) + column, startX + (column * borderSlotSize),
-						startPlayerInvY + (row * borderSlotSize)));
+						startPlayerInvY + (row * borderSlotSize), Slot.Section.INVENTORY));
 			}
 		}
 
 		// Hotbar
 		for (int column = 0; column < 9; ++column) {
-			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 154));
+			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 154, Slot.Section.INVENTORY));
 		}
 
 		this.addDataSlots(cookingPotDataIn);

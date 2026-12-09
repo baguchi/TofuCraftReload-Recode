@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 
 public class ZundaBusterRenderer<T extends ZundaBuster> extends EntityRenderer<T, ProjectileRenderState> {
@@ -65,7 +64,7 @@ public class ZundaBusterRenderer<T extends ZundaBuster> extends EntityRenderer<T
 	}
 
 	protected int getBlockLightLevel(T p_114606_, BlockPos p_114607_) {
-		return Mth.clamp(super.getBlockLightLevel(p_114606_, p_114607_) + 7, 0, 15);
+		return Math.clamp(super.getBlockLightLevel(p_114606_, p_114607_) + 7, 0, 15);
 	}
 
 	public void vertex(

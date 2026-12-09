@@ -8,8 +8,8 @@ import baguchi.tofucraft.inventory.SaltFurnaceMenu;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.utils.ClientUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,29 +30,30 @@ public class SaltFurnaceScreen extends AbstractContainerScreen<SaltFurnaceMenu> 
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float p_230430_4_) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, p_230430_4_);
-		this.extractTooltip(guiGraphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		this.extractRenderStateWithTooltipAndSubtitles(graphics);
 	}
+
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float particalTick) {
-		super.extractBackground(graphics, mouseX, mouseY, particalTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 
 		int i = this.leftPos;
 		int j = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		if (this.menu.isLit()) {
 			int k = this.menu.getLitProgress();
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 23, j + 36 + 12 - k, 176, 12 - k, 14, k + 1, 256, 256);
+			graphics.blit(GuiPipeline.TEXTURED, texture, i + 23, j + 36 + 12 - k, 176, 12 - k, 14, k + 1, 256, 256);
 		}
 		int l = this.menu.getBurnProgress();
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 54, j + 54, 176, 14, l + 1, 16, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i + 54, j + 54, 176, 14, l + 1, 16, 256, 256);
 		graphics.pose().pushMatrix();
 		if (ClientProxy.PROXY.getRefrencedTE() instanceof SaltFurnaceBlockEntity) {
 			FluidContainer fluidTank = ((SaltFurnaceBlockEntity) ClientProxy.PROXY.getRefrencedTE()).bitternTank;
 			int heightInd = (int) (44.0F * fluidTank.getAmountAsInt(0) / fluidTank.getCapacityAsInt(0, FluidResource.of(TofuFluids.BITTERN)));
 			if (heightInd > 0)
-				ClientUtils.renderFluidStack(graphics, graphics.pose(), i + 145, j + 69, 10, heightInd, fluidTank.getResource(0).value());
+				ClientUtils.renderFluidStack(graphics, i + 145, j + 69, 10, heightInd, fluidTank.getResource(0).value());
 		}
 		graphics.pose().popMatrix();
 		graphics.pose().pushMatrix();
@@ -60,11 +61,9 @@ public class SaltFurnaceScreen extends AbstractContainerScreen<SaltFurnaceMenu> 
 			FluidContainer fluidTank2 = ((SaltFurnaceBlockEntity) ClientProxy.PROXY.getRefrencedTE()).waterTank;
 			int heightInd2 = (int) (44.0F * fluidTank2.getAmountAsInt(0) / fluidTank2.getCapacityAsInt(0, FluidResource.of(Fluids.WATER)));
 			if (heightInd2 > 0)
-				ClientUtils.renderFluidStack(graphics, graphics.pose(), i + 158, j + 69, 10, heightInd2, fluidTank2.getResource(0).getFluid());
+				ClientUtils.renderFluidStack(graphics, i + 158, j + 69, 10, heightInd2, fluidTank2.getResource(0).getFluid());
 		}
 		graphics.pose().popMatrix();
 	}
-
-
 
 }

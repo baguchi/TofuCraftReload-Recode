@@ -10,7 +10,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -27,7 +26,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.List;
 
@@ -184,7 +182,7 @@ public class NattoCobWebEntity extends LivingEntity {
 	}
 
 	@Override
-	public boolean canDrownInFluidType(FluidType type) {
+	public boolean shouldTakeDrowningDamage() {
 		return false;
 	}
 
@@ -237,11 +235,6 @@ public class NattoCobWebEntity extends LivingEntity {
 	}
 
 	public boolean isPushable() {
-		return false;
-	}
-
-	@Override
-	public boolean canBeAffected(MobEffectInstance p_21197_) {
 		return false;
 	}
 }

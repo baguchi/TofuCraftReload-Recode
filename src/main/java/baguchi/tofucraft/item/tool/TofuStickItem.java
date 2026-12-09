@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -84,7 +83,7 @@ public class TofuStickItem extends Item implements IEnergyInsertable {
 		int calculated = Math.min(energy, inst.getDamageValue());
 		if (!simulate) {
 			if (inst.getDamageValue() > 0) {
-				inst.setDamageValue(Mth.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
+				inst.setDamageValue(Math.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
 				return calculated * 5;
 			}
 		}

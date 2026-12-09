@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.WinScreen;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.MusicManager;
-import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.sounds.Music;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -111,7 +110,7 @@ public class TofuMusicManager {
 		} else {
 			currentMusic = MusicSoundInstance.forMusic(music.sound().value());
 		}
-		if (currentMusic.getSound() != SoundManager.EMPTY_SOUND) {
+		if (currentMusic != null) {
 			minecraft.getSoundManager().play(currentMusic);
 		}
 		nextSongDelay = Integer.MAX_VALUE;

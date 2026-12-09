@@ -13,13 +13,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
 
 public class TofuLeavesBlock extends FallingParticlesLeavesBlock {
 
 	public TofuLeavesBlock(Properties properties) {
-		super(0.02F, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+		super(0.02F, Optional.empty(), properties);
 	}
 
 	public BlockState updateShape(BlockState p_54440_, Direction p_54441_, BlockState p_54442_, LevelAccessor p_54443_, BlockPos p_54444_, BlockPos p_54445_) {

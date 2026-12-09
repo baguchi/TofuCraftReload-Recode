@@ -28,7 +28,7 @@ public class TofuEntityTags extends EntityTypeTagsProvider {
 
 		this.tag(EntityTypeTags.FROG_FOOD).add(TofuEntityTypes.TOFU_SLIME.key(), TofuEntityTypes.OAGE_CUBE.key());
 		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(TofuEntityTypes.SHUDOFUSPIDER.key(), TofuEntityTypes.TOFU_GANDLEM.key(), TofuEntityTypes.TOFU_GOLEM.key(), TofuEntityTypes.OAGE_CUBE.key());
-		this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).add(TofuEntityTypes.SHUDOFUSPIDER.key(), TofuEntityTypes.TOFU_GANDLEM.key());
+		this.tag(EntityTypeTags.IMMUNE_TO_FREEZING).add(TofuEntityTypes.SHUDOFUSPIDER.key(), TofuEntityTypes.TOFU_GANDLEM.key());
 		this.tag(EntityTypeTags.CAN_BREATHE_UNDER_WATER).add(TofuEntityTypes.SHUDOFUSPIDER.key(), TofuEntityTypes.TOFU_GANDLEM.key(), TofuEntityTypes.TOFU_GOLEM.key()).add(TofuEntityTypes.TOFU_FISH.key());
 		this.tag(EntityTypeTags.ARTHROPOD).add(TofuEntityTypes.SHUDOFUSPIDER.key()).add(TofuEntityTypes.TOFU_SPIDER.key()).add(TofuEntityTypes.ZUNDAMITE.key());
 		this.tag(EntityTypeTags.AQUATIC).add(TofuEntityTypes.TOFU_FISH.key());

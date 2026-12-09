@@ -1,6 +1,5 @@
 package baguchi.tofucraft.entity.path;
 
-import baguchi.tofucraft.registry.TofuFluidTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
@@ -24,7 +23,7 @@ public class SoymilkPathNavigation extends PathNavigation {
 
 	@Override
 	protected boolean canUpdatePath() {
-		return this.allowBreaching || this.mob.isInFluidType(TofuFluidTypes.SOYSAUCE.get()) || this.mob.isInFluidType(TofuFluidTypes.SOYMILK.get()) || this.mob.isInFluidType(TofuFluidTypes.SOYMILK_HELL.get()) || this.mob.isInFluidType(TofuFluidTypes.SOYMILK_SOUL.get());
+		return this.allowBreaching || this.mob.isInLiquid();
 	}
 
 	protected Vec3 getTempMobPos() {

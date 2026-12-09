@@ -226,7 +226,7 @@ public class TofuEntityTypes {
 	public static final SpawnPlacementType IN_DOUBANJIANG = (p_325672_, p_325673_, p_325674_) -> {
 		if (p_325674_ != null && p_325672_.getWorldBorder().isWithinBounds(p_325673_)) {
 			BlockPos blockpos = p_325673_.above();
-			return p_325672_.getFluidState(p_325673_).getType() == TofuFluidTypes.DOUBANJIANG;
+			return p_325672_.getFluidState(p_325673_).getType() == TofuFluids.DOUBANJIANG.get();
 		} else {
 			return false;
 		}
@@ -243,7 +243,7 @@ public class TofuEntityTypes {
 	public static final SpawnPlacementType IN_SOYMILK_AND_SOYSAUCE = (levelReader, pos, p_325674_) -> {
 		if (p_325674_ != null && levelReader.getWorldBorder().isWithinBounds(pos)) {
 			BlockPos blockpos = pos.above();
-			return (levelReader.getFluidState(pos).is(TofuTags.Fluids.SOYMILKS) || levelReader.getFluidState(pos).getFluidType() == TofuFluidTypes.SOYSAUCE.get()) && !levelReader.getBlockState(blockpos).isRedstoneConductor(levelReader, blockpos);
+			return (levelReader.getFluidState(pos).is(TofuTags.Fluids.SOYMILKS) || levelReader.getFluidState(pos).getType() == TofuFluids.SOYSAUCE.get()) && !levelReader.getBlockState(blockpos).isRedstoneConductor(levelReader, blockpos);
 		} else {
 			return false;
 		}

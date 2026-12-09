@@ -77,7 +77,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
@@ -103,7 +102,6 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TorchBlock;
@@ -113,6 +111,7 @@ import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.WebBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -131,40 +130,40 @@ import java.util.function.Supplier;
 public class TofuBlocks {
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TofuCraftReload.MODID);
 
-	public static final DeferredBlock<Block> SOYMILK = registerWithoutItem("soymilk", (properties) -> new SoymilkFluidBlock(TofuFluids.SOYMILK.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
-	public static final DeferredBlock<Block> SOYMILK_HELL = registerWithoutItem("soymilk_hell", (properties) -> new LiquidBlock(TofuFluids.SOYMILK_HELL.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
-	public static final DeferredBlock<Block> SOYMILK_SOUL = registerWithoutItem("soymilk_soul", (properties) -> new LiquidBlock(TofuFluids.SOYMILK_SOUL.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
-	public static final DeferredBlock<Block> BITTERN = registerWithoutItem("bittern", (properties) -> new LiquidBlock(TofuFluids.BITTERN.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
-	public static final DeferredBlock<Block> SOYSAUCE = registerWithoutItem("soysauce", (properties) -> new LiquidBlock(TofuFluids.SOYSAUCE.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
-	public static final DeferredBlock<Block> DOUBANJIANG = registerWithoutItem("doubanjiang", (properties) -> new LiquidBlock(TofuFluids.DOUBANJIANG.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().lightLevel((blockstate) -> 10).sound(SoundType.EMPTY));
+	public static final DeferredBlock<Block> SOYMILK = registerWithoutItem("soymilk", (properties) -> new SoymilkFluidBlock(TofuFluids.SOYMILK.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+	public static final DeferredBlock<Block> SOYMILK_HELL = registerWithoutItem("soymilk_hell", (properties) -> new LiquidBlock(TofuFluids.SOYMILK_HELL.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+	public static final DeferredBlock<Block> SOYMILK_SOUL = registerWithoutItem("soymilk_soul", (properties) -> new LiquidBlock(TofuFluids.SOYMILK_SOUL.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+	public static final DeferredBlock<Block> BITTERN = registerWithoutItem("bittern", (properties) -> new LiquidBlock(TofuFluids.BITTERN.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+	public static final DeferredBlock<Block> SOYSAUCE = registerWithoutItem("soysauce", (properties) -> new LiquidBlock(TofuFluids.SOYSAUCE.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+	public static final DeferredBlock<Block> DOUBANJIANG = registerWithoutItem("doubanjiang", (properties) -> new LiquidBlock(TofuFluids.DOUBANJIANG.value(), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().lightLevel((blockstate) -> 10).noSound());
 
-	public static final DeferredBlock<Block> YUBA = registerWithoutItem("yuba", (properties) -> new YubaBlock(properties), () -> BlockBehaviour.Properties.of().noOcclusion().randomTicks().strength(0.25F).mapColor(MapColor.TERRACOTTA_WHITE).replaceable().pushReaction(PushReaction.POPPED).sound(SoundType.WOOL));
+	public static final DeferredBlock<Block> YUBA = registerWithoutItem("yuba", (properties) -> new YubaBlock(properties), () -> BlockBehaviour.Properties.of().noOcclusion().randomTicks().strength(0.25F).mapColor(MapColor.TERRACOTTA_WHITE).replaceable().pushReaction(PushReaction.POPPED).sound(BlockSoundSets.WOOL));
 
 
-	public static final DeferredBlock<Block> SOYBEAN = registerWithoutItem("soybean", (properties) -> new SoybeanCropsBlock(properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP));
+	public static final DeferredBlock<Block> SOYBEAN = registerWithoutItem("soybean", (properties) -> new SoybeanCropsBlock(properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP));
 	public static final DeferredBlock<Block> SOYBEAN_NETHER = registerWithoutItem("soybean_nether", (properties) -> new SoybeanNetherCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> SOYBEAN_SOUL = registerWithoutItem("soybean_soul", (properties) -> new SoybeanSoulCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> SOYBEAN_PALE = registerWithoutItem("soybean_pale", (properties) -> new SoybeanPaleCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> SESAME = registerWithoutItem("sesame", (properties) -> new SesameCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> LEEK_CROP = registerWithoutItem("leek_crop", (properties) -> new LeekCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> RICE_CROP = registerWithoutItem("rice", (properties) -> new RiceCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
-	public static final DeferredBlock<Block> RICE_ROOT = registerWithoutItem("rice_root", (properties) -> new RiceRootBlock(properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().strength(0.1F).sound(SoundType.CROP));
+	public static final DeferredBlock<Block> RICE_ROOT = registerWithoutItem("rice_root", (properties) -> new RiceRootBlock(properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().strength(0.1F).sound(BlockSoundSets.CROP));
 	public static final DeferredBlock<Block> CHILI_CROP = registerWithoutItem("chili_crop", (properties) -> new ChiliCropsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> SPROUTS = registerWithoutItem("sprouts_crop", (properties) -> new SproutsCropBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 	public static final DeferredBlock<Block> WILD_SPROUTS = register("wild_sprouts", (properties) -> new WildSproutsBlock(properties), () -> BlockBehaviour.Properties.ofFullCopy(SOYBEAN.value()));
 
-	public static final DeferredBlock<Block> KINUTOFU = register("block_tofu_kinu", (properties) -> new KinuTofuBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(DyeColor.WHITE).randomTicks().strength(0.1F, 0.2F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WAXED_KINUTOFU = register("waxed_tofu_kinu", Block::new, () -> BlockBehaviour.Properties.of().strength(0.1F, 0.2F).mapColor(DyeColor.WHITE).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> MOMENTOFU = register("block_tofu_momen", (properties) -> new TofuBlock(properties), () -> BlockBehaviour.Properties.of().randomTicks().mapColor(DyeColor.WHITE).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WAXED_MOMENTOFU = register("waxed_tofu_momen", Block::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).mapColor(DyeColor.WHITE).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> ISHITOFU = register("block_tofu_ishi", (properties) -> new TofuBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> WAXED_ISHITOFU = register("waxed_tofu_ishi", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> ISHITOFU_BRICK = register("tofuishi_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> ISHITOFU_SMOOTH_BRICK = register("tofuishi_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> ISHITOFU_CHISELED_BRICK = register("tofuishi_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> METALTOFU = register("block_tofu_metal", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.IRON));
+	public static final DeferredBlock<Block> KINUTOFU = register("block_tofu_kinu", (properties) -> new KinuTofuBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).randomTicks().strength(0.1F, 0.2F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WAXED_KINUTOFU = register("waxed_tofu_kinu", Block::new, () -> BlockBehaviour.Properties.of().strength(0.1F, 0.2F).mapColor(MapColor.WOOL).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> MOMENTOFU = register("block_tofu_momen", (properties) -> new TofuBlock(properties), () -> BlockBehaviour.Properties.of().randomTicks().mapColor(MapColor.WOOL).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WAXED_MOMENTOFU = register("waxed_tofu_momen", Block::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).mapColor(MapColor.WOOL).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> ISHITOFU = register("block_tofu_ishi", (properties) -> new TofuBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> WAXED_ISHITOFU = register("waxed_tofu_ishi", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> ISHITOFU_BRICK = register("tofuishi_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> ISHITOFU_SMOOTH_BRICK = register("tofuishi_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> ISHITOFU_CHISELED_BRICK = register("tofuishi_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> METALTOFU = register("block_tofu_metal", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.IRON));
 	public static final DeferredBlock<Block> METAL_TOFU_GRATE = register("tofu_metal_grate", (properties) -> new TofuGrateBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).strength(3.0F, 6.0F)
-			.sound(SoundType.COPPER_GRATE)
+			.sound(BlockSoundSets.COPPER_GRATE)
 			.mapColor(MapColor.COLOR_LIGHT_GRAY)
 			.noOcclusion()
 			.requiresCorrectToolForDrops()
@@ -173,46 +172,46 @@ public class TofuBlocks {
 			.isSuffocating(TofuBlocks::never));
 	public static final DeferredBlock<Block> METAL_TOFU_LUMP = register("tofu_metal_lump", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).lightLevel(state -> {
 		return 15;
-	}).sound(SoundType.IRON));
-	public static final DeferredBlock<Block> METAL_TOFU_BARS = register("tofu_metal_bars", (properties) -> new IronBarsBlock(properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.IRON).noOcclusion());
-	public static final DeferredBlock<Block> DIAMOND_TOFU = register("block_tofu_diamond", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL));
-	public static final DeferredBlock<Block> TOFU_GEM_BLOCK = register("tofu_gem_block", (properties) -> new TofuGemBlock(properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.METAL));
-	public static final DeferredBlock<Block> ADVANCE_TOFU_GEM_BLOCK = register("adv_tofu_gem_block", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.METAL));
-	public static final DeferredBlock<Block> ZUNDA_ALLOY_TOFU_BLOCK = register("zunda_alloy_tofu_block", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.NETHERITE_BLOCK));
+	}).sound(BlockSoundSets.IRON));
+	public static final DeferredBlock<Block> METAL_TOFU_BARS = register("tofu_metal_bars", (properties) -> new IronBarsBlock(properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.IRON).noOcclusion());
+	public static final DeferredBlock<Block> DIAMOND_TOFU = register("block_tofu_diamond", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> TOFU_GEM_BLOCK = register("tofu_gem_block", (properties) -> new TofuGemBlock(properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> ADVANCE_TOFU_GEM_BLOCK = register("adv_tofu_gem_block", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> ZUNDA_ALLOY_TOFU_BLOCK = register("zunda_alloy_tofu_block", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.NETHERITE_BLOCK));
 
-	public static final DeferredBlock<RotatedPillarBlock> GRILLED_TOFU = register("block_tofu_grilled", (properties) -> new TofuGrilledBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> ZUNDA_TOFU = register("block_tofu_zunda", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> ZUNDATOFU_BRICK = register("tofuzunda_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> ZUNDATOFU_SMOOTH_BRICK = register("tofuzunda_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
+	public static final DeferredBlock<RotatedPillarBlock> GRILLED_TOFU = register("block_tofu_grilled", (properties) -> new TofuGrilledBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> ZUNDA_TOFU = register("block_tofu_zunda", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> ZUNDATOFU_BRICK = register("tofuzunda_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> ZUNDATOFU_SMOOTH_BRICK = register("tofuzunda_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
 
-	public static final DeferredBlock<Block> MISO_TOFU = register("block_tofu_miso", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.BROWN).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> DRIED_TOFU = register("block_tofu_dried", Block::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> DRIEDTOFU_BRICK = register("tofudried_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> DRIEDTOFU_SMOOTH_BRICK = register("tofudried_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> DRIEDTOFU_CHISELED_BRICK = register("tofudried_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
+	public static final DeferredBlock<Block> MISO_TOFU = register("block_tofu_miso", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> DRIED_TOFU = register("block_tofu_dried", Block::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> DRIEDTOFU_BRICK = register("tofudried_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> DRIEDTOFU_SMOOTH_BRICK = register("tofudried_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> DRIEDTOFU_CHISELED_BRICK = register("tofudried_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
 
-	public static final DeferredBlock<Block> EGG_TOFU = register("block_tofu_egg", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> EGGTOFU_BRICK = register("tofuegg_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> EGGTOFU_SMOOTH_BRICK = register("tofuegg_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> EGGTOFU_CHISELED_BRICK = register("tofuegg_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
+	public static final DeferredBlock<Block> EGG_TOFU = register("block_tofu_egg", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> EGGTOFU_BRICK = register("tofuegg_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> EGGTOFU_SMOOTH_BRICK = register("tofuegg_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> EGGTOFU_CHISELED_BRICK = register("tofuegg_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
 
-	public static final DeferredBlock<Block> SESAME_TOFU = register("block_tofu_sesame", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.LIGHT_GRAY).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> STRAWBERRY_TOFU = register("block_tofu_strawberry", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.PINK).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> FRIED_TOFU = register("block_tofu_fried", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.ORANGE).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> FRIED_POUCH_TOFU = register("block_tofu_fried_pouch", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> GLOW_TOFU = register("block_tofu_glow", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.35F, 0.5F).lightLevel(state -> 15).sound(SoundType.CORAL_BLOCK));
+	public static final DeferredBlock<Block> SESAME_TOFU = register("block_tofu_sesame", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> STRAWBERRY_TOFU = register("block_tofu_strawberry", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> FRIED_TOFU = register("block_tofu_fried", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> FRIED_POUCH_TOFU = register("block_tofu_fried_pouch", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> GLOW_TOFU = register("block_tofu_glow", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.35F, 0.5F).lightLevel(state -> 15).sound(BlockSoundSets.CORAL_BLOCK));
 
 
-	public static final DeferredBlock<Block> HELLTOFU = register("block_tofu_hell", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.RED).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> HELLTOFU_BRICK = register("tofuhell_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> HELLTOFU_SMOOTH_BRICK = register("tofuhell_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> HELLTOFU_CHISELED_BRICK = register("tofuhell_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
+	public static final DeferredBlock<Block> HELLTOFU = register("block_tofu_hell", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> HELLTOFU_BRICK = register("tofuhell_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> HELLTOFU_SMOOTH_BRICK = register("tofuhell_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> HELLTOFU_CHISELED_BRICK = register("tofuhell_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
 
-	public static final DeferredBlock<Block> SOULTOFU = register("block_tofu_soul", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.BLUE).strength(0.35F, 0.5F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> SOULTOFU_BRICK = register("tofusoul_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> SOULTOFU_SMOOTH_BRICK = register("tofusoul_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> SOULTOFU_CHISELED_BRICK = register("tofusoul_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> MINCEDTOFU = register("block_tofu_minced", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.3F).sound(SoundType.SNOW));
+	public static final DeferredBlock<Block> SOULTOFU = register("block_tofu_soul", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.35F, 0.5F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> SOULTOFU_BRICK = register("tofusoul_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> SOULTOFU_SMOOTH_BRICK = register("tofusoul_smooth_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> SOULTOFU_CHISELED_BRICK = register("tofusoul_chiseled_brick", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> MINCEDTOFU = register("block_tofu_minced", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.3F).sound(BlockSoundSets.SNOW));
 
 	public static final DeferredBlock<StairBlock> TOFU_STAIR_KINU = register("tofu_stair_kinu", (properties) -> new StairBlock(KINUTOFU.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(KINUTOFU.get()));
 	public static final DeferredBlock<StairBlock> TOFU_STAIR_MOMEN = register("tofu_stair_momen", (properties) -> new StairBlock(MOMENTOFU.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(MOMENTOFU.get()));
@@ -265,34 +264,34 @@ public class TofuBlocks {
 	public static final DeferredBlock<SlabBlock> TOFU_SLAB_GLOW = register("tofu_slab_glow", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()));
 
 
-	public static final DeferredBlock<Block> TOFU_TORCH_KINU = register("tofu_torch_kinu", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> TOFU_TORCH_MOMEN = register("tofu_torch_momen", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> TOFU_TORCH_ISHI = register("tofu_torch_ishi", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 6.0F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> TOFU_TORCH_METAL = register("tofu_torch_metal", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 7.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.METAL));
+	public static final DeferredBlock<Block> TOFU_TORCH_KINU = register("tofu_torch_kinu", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> TOFU_TORCH_MOMEN = register("tofu_torch_momen", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> TOFU_TORCH_ISHI = register("tofu_torch_ishi", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 6.0F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> TOFU_TORCH_METAL = register("tofu_torch_metal", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 7.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.METAL));
 	public static final DeferredBlock<Block> TOFU_TORCH_GRILLED = register("tofu_torch_grilled", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14)
-			.noOcclusion().sound(SoundType.SNOW));
+			.noOcclusion().sound(BlockSoundSets.SNOW));
 	public static final DeferredBlock<Block> TOFU_TORCH_ZUNDA = register("tofu_torch_zunda", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14)
-			.noOcclusion().sound(SoundType.SNOW));
+			.noOcclusion().sound(BlockSoundSets.SNOW));
 	public static final DeferredBlock<Block> TOFU_TORCH_HELL = register("tofu_torch_hell", (properties) -> new TorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14)
-			.noOcclusion().sound(SoundType.SNOW));
+			.noOcclusion().sound(BlockSoundSets.SNOW));
 	public static final DeferredBlock<Block> TOFU_TORCH_SOUL = register("tofu_torch_soul", (properties) -> new TorchBlock(ParticleTypes.SOUL_FIRE_FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 10)
-			.noOcclusion().sound(SoundType.SNOW));
+			.noOcclusion().sound(BlockSoundSets.SNOW));
 
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_KINU = registerWithoutItem("wall_tofu_torch_kinu", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_MOMEN = registerWithoutItem("wall_tofu_torch_momen", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_ISHI = registerWithoutItem("wall_tofu_torch_ishi", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 6.0F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.CALCITE));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_METAL = registerWithoutItem("wall_tofu_torch_metal", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 7.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.METAL));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_GRILLED = registerWithoutItem("wall_tofu_torch_grilled", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_ZUNDA = registerWithoutItem("wall_tofu_torch_zunda", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_HELL = registerWithoutItem("wall_tofu_torch_hell", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> WALL_TOFU_TORCH_SOUL = registerWithoutItem("wall_tofu_torch_soul", (properties) -> new WallTorchBlock(ParticleTypes.SOUL_FIRE_FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(SoundType.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_KINU = registerWithoutItem("wall_tofu_torch_kinu", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_MOMEN = registerWithoutItem("wall_tofu_torch_momen", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_ISHI = registerWithoutItem("wall_tofu_torch_ishi", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 6.0F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.CALCITE));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_METAL = registerWithoutItem("wall_tofu_torch_metal", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 7.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_GRILLED = registerWithoutItem("wall_tofu_torch_grilled", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_ZUNDA = registerWithoutItem("wall_tofu_torch_zunda", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_HELL = registerWithoutItem("wall_tofu_torch_hell", (properties) -> new WallTorchBlock(ParticleTypes.FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> WALL_TOFU_TORCH_SOUL = registerWithoutItem("wall_tofu_torch_soul", (properties) -> new WallTorchBlock(ParticleTypes.SOUL_FIRE_FLAME, properties), () -> BlockBehaviour.Properties.of().strength(0.0F, 0.5F).noCollision().lightLevel(state -> 14).noCollision().sound(BlockSoundSets.SNOW));
 
 	public static final DeferredBlock<Block> TOFU_METAL_CHAIN = register("tofu_metal_chain", ChainBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_CHAIN)
-			.sound(SoundType.CHAIN));
+			.sound(BlockSoundSets.CHAIN));
 	public static final DeferredBlock<Block> TOFU_METAL_LANTERN = register("tofu_metal_lantern", LanternBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).lightLevel(state -> 15)
-			.sound(SoundType.LANTERN));
+			.sound(BlockSoundSets.LANTERN));
 	public static final DeferredBlock<Block> TOFU_METAL_SOUL_LANTERN = register("tofu_metal_soul_lantern", LanternBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_LANTERN).lightLevel(state -> 10)
-			.sound(SoundType.LANTERN));
+			.sound(BlockSoundSets.LANTERN));
 
 	public static final DeferredBlock<Block> TOFU_LADDER_KINU = register("tofu_ladder_kinu", LadderBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(KINUTOFU.get()).noOcclusion());
 	public static final DeferredBlock<Block> TOFU_LADDER_MOMEN = register("tofu_ladder_momen", LadderBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(MOMENTOFU.get()).noOcclusion());
@@ -306,9 +305,9 @@ public class TofuBlocks {
 
 	public static final DeferredBlock<Block> TOFU_LADDER_ISHIBRICK = register("tofu_ladder_ishibrick", LadderBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(ISHITOFU_BRICK.get()).noOcclusion());
 
-	public static final DeferredBlock<WallBlock> TOFU_FENCE_KINU = register("tofu_fence_kinu", WallBlock::new, () -> BlockBehaviour.Properties.of().strength(0.1F, 0.2F).forceSolidOn().sound(SoundType.SNOW).noOcclusion());
-	public static final DeferredBlock<WallBlock> TOFU_FENCE_MOMEN = register("tofu_fence_momen", WallBlock::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).forceSolidOn().sound(SoundType.SNOW).noOcclusion());
-	public static final DeferredBlock<WallBlock> TOFU_FENCE_ISHI = register("tofu_fence_ishi", WallBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).forceSolidOn().sound(SoundType.CALCITE).noOcclusion());
+	public static final DeferredBlock<WallBlock> TOFU_FENCE_KINU = register("tofu_fence_kinu", WallBlock::new, () -> BlockBehaviour.Properties.of().strength(0.1F, 0.2F).forceSolidOn().sound(BlockSoundSets.SNOW).noOcclusion());
+	public static final DeferredBlock<WallBlock> TOFU_FENCE_MOMEN = register("tofu_fence_momen", WallBlock::new, () -> BlockBehaviour.Properties.of().strength(0.35F, 0.5F).forceSolidOn().sound(BlockSoundSets.SNOW).noOcclusion());
+	public static final DeferredBlock<WallBlock> TOFU_FENCE_ISHI = register("tofu_fence_ishi", WallBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).forceSolidOn().sound(BlockSoundSets.CALCITE).noOcclusion());
 	public static final DeferredBlock<WallBlock> TOFU_FENCE_METAL = register("tofu_fence_metal", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(METALTOFU.get()).noOcclusion().forceSolidOn());
 	public static final DeferredBlock<WallBlock> TOFU_FENCE_HELL = register("tofu_fence_hell", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(HELLTOFU.get()).noOcclusion().forceSolidOn());
 	public static final DeferredBlock<WallBlock> TOFU_FENCE_SOUL = register("tofu_fence_soul", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(SOULTOFU.get()).noOcclusion().forceSolidOn());
@@ -324,79 +323,78 @@ public class TofuBlocks {
 	public static final DeferredBlock<WallBlock> TOFU_FENCE_GLOW = register("tofu_fence_glow", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()).noOcclusion().forceSolidOn());
 
 
-
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_KINU = register("tofu_door_kinu", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.4F).sound(SoundType.SNOW).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_MOMEN = register("tofu_door_momen", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(SoundType.SNOW).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_ISHI = register("tofu_door_ishi", (properties) -> new TofuDoorBlock(properties, TofuBlockSetTypes.TOFU_ISHI), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_KINU = register("tofu_door_kinu", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.4F).sound(BlockSoundSets.SNOW).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_MOMEN = register("tofu_door_momen", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_ISHI = register("tofu_door_ishi", (properties) -> new TofuDoorBlock(properties, TofuBlockSetTypes.TOFU_ISHI), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE).noOcclusion());
 	public static final DeferredBlock<DoorBlock> TOFU_DOOR_METAL = register("tofu_door_metal", (properties) -> new TofuDoorBlock(properties, BlockSetType.IRON), () -> BlockBehaviour.Properties.ofFullCopy(METALTOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_HELL = register("tofu_door_hell", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(HELLTOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_SOUL = register("tofu_door_soul", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(SOULTOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_GRILLED = register("tofu_door_grilled", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(GRILLED_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_ZUNDA = register("tofu_door_zunda", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(ZUNDA_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_MISO = register("tofu_door_miso", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(MISO_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_DRIED = register("tofu_door_dried", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(DRIED_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_EGG = register("tofu_door_egg", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(EGG_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_SESAME = register("tofu_door_sesame", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(SESAME_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_STRAWBERRY = register("tofu_door_strawberry", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(STRAWBERRY_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_FRIED = register("tofu_door_fried", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_FRIED_POUCH = register("tofu_door_fried_pouch", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_POUCH_TOFU.get()).noOcclusion());
-	public static final DeferredBlock<DoorBlock> TOFU_DOOR_GLOW = register("tofu_door_glow", (properties) -> new TofuDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_HELL = register("tofu_door_hell", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(HELLTOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_SOUL = register("tofu_door_soul", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(SOULTOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_GRILLED = register("tofu_door_grilled", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(GRILLED_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_ZUNDA = register("tofu_door_zunda", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(ZUNDA_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_MISO = register("tofu_door_miso", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(MISO_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_DRIED = register("tofu_door_dried", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(DRIED_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_EGG = register("tofu_door_egg", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(EGG_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_SESAME = register("tofu_door_sesame", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(SESAME_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_STRAWBERRY = register("tofu_door_strawberry", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(STRAWBERRY_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_FRIED = register("tofu_door_fried", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_FRIED_POUCH = register("tofu_door_fried_pouch", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_POUCH_TOFU.get()).noOcclusion());
+	public static final DeferredBlock<DoorBlock> TOFU_DOOR_GLOW = register("tofu_door_glow", (properties) -> new TofuDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()).noOcclusion());
 
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_KINU = register("tofu_trapdoor_kinu", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.4F).sound(SoundType.SNOW).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_MOMEN = register("tofu_trapdoor_momen", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(SoundType.SNOW).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_ISHI = register("tofu_trapdoor_ishi", (properties) -> new TofuTrapDoorBlock(properties, TofuBlockSetTypes.TOFU_ISHI), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_KINU = register("tofu_trapdoor_kinu", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.of().strength(0.2F, 0.4F).sound(BlockSoundSets.SNOW).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_MOMEN = register("tofu_trapdoor_momen", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_ISHI = register("tofu_trapdoor_ishi", (properties) -> new TofuTrapDoorBlock(properties, TofuBlockSetTypes.TOFU_ISHI), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.CALCITE).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_METAL = register("tofu_trapdoor_metal", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.IRON), () -> BlockBehaviour.Properties.ofFullCopy(METALTOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_HELL = register("tofu_trapdoor_hell", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(HELLTOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_SOUL = register("tofu_trapdoor_soul", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(SOULTOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_GRILLED = register("tofu_trapdoor_grilled", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(GRILLED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_ZUNDA = register("tofu_trapdoor_zunda", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(ZUNDA_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_MISO = register("tofu_trapdoor_miso", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(MISO_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_DRIED = register("tofu_trapdoor_dried", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(DRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_EGG = register("tofu_trapdoor_egg", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(EGG_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_SESAME = register("tofu_trapdoor_sesame", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(SESAME_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_STRAWBERRY = register("tofu_trapdoor_strawberry", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(STRAWBERRY_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_FRIED = register("tofu_trapdoor_fried", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_FRIED_POUCH = register("tofu_trapdoor_fried_pouch", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
-	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_GLOW = register("tofu_trapdoor_glow", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.OAK), () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_HELL = register("tofu_trapdoor_hell", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(HELLTOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_SOUL = register("tofu_trapdoor_soul", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(SOULTOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_GRILLED = register("tofu_trapdoor_grilled", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(GRILLED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_ZUNDA = register("tofu_trapdoor_zunda", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(ZUNDA_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_MISO = register("tofu_trapdoor_miso", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(MISO_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_DRIED = register("tofu_trapdoor_dried", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(DRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_EGG = register("tofu_trapdoor_egg", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(EGG_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_SESAME = register("tofu_trapdoor_sesame", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(SESAME_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_STRAWBERRY = register("tofu_trapdoor_strawberry", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(STRAWBERRY_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_FRIED = register("tofu_trapdoor_fried", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_FRIED_POUCH = register("tofu_trapdoor_fried_pouch", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(FRIED_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<TrapDoorBlock> TOFU_TRAPDOOR_GLOW = register("tofu_trapdoor_glow", (properties) -> new TofuTrapDoorBlock(properties, BlockSetType.DEFAULT_WOOD), () -> BlockBehaviour.Properties.ofFullCopy(GLOW_TOFU.get()).noOcclusion().isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 
-	public static final DeferredBlock<Block> TOFU_TERRAIN = register("tofu_terrain", TofuTerrainBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.SNOW));
+	public static final DeferredBlock<Block> TOFU_TERRAIN = register("tofu_terrain", TofuTerrainBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.SNOW));
 	public static final DeferredBlock<Block> MABOU_TERRAIN = register("mabou_terrain", (properties) -> new TofuMagmaBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM)
 			.lightLevel(p_152684_ -> 3)
 			.strength(0.6F)
 			.isValidSpawn((p_187421_, p_187422_, p_187423_, p_187424_) -> p_187424_.fireImmune())
 			.postProcess(TofuBlocks::postProcessSelf)
-			.sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> TOFU_TERRAIN_ZUNDA = register("tofu_terrain_zunda", TofuTerrainBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).randomTicks().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> SUSPICIOUS_TOFU_TERRAIN = register("suspicious_tofu_terrain", (properties) -> new SuspiciousTofuTerrainBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.SNOW));
+			.sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> TOFU_TERRAIN_ZUNDA = register("tofu_terrain_zunda", TofuTerrainBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).randomTicks().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> SUSPICIOUS_TOFU_TERRAIN = register("suspicious_tofu_terrain", (properties) -> new SuspiciousTofuTerrainBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.SNOW));
 
-	public static final DeferredBlock<Block> TOFUSLATE = register("tofuslate", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.5F, 4.0F).sound(SoundType.DEEPSLATE));
-	public static final DeferredBlock<Block> TOFUSLATE_TOFU_DIAMOND_ORE = register("tofuslate_tofu_diamond_ore", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(SoundType.DEEPSLATE));
-	public static final DeferredBlock<Block> TOFUSLATE_SOY_FORCE_ORE = register("tofuslate_soy_force_ore", (properties) -> new DropExperienceBlock(UniformInt.of(4, 6), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(SoundType.DEEPSLATE));
+	public static final DeferredBlock<Block> TOFUSLATE = register("tofuslate", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
+	public static final DeferredBlock<Block> TOFUSLATE_TOFU_DIAMOND_ORE = register("tofuslate_tofu_diamond_ore", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
+	public static final DeferredBlock<Block> TOFUSLATE_SOY_FORCE_ORE = register("tofuslate_soy_force_ore", (properties) -> new DropExperienceBlock(UniformInt.of(4, 6), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
 
-	public static final DeferredBlock<Block> ORE_TOFU_DIAMOND = register("ore_tofu_diamond", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> ORE_TOFUGEM = register("ore_tofugem", (properties) -> new DropExperienceBlock(UniformInt.of(2, 3), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(SoundType.SNOW));
+	public static final DeferredBlock<Block> ORE_TOFU_DIAMOND = register("ore_tofu_diamond", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> ORE_TOFUGEM = register("ore_tofugem", (properties) -> new DropExperienceBlock(UniformInt.of(2, 3), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW));
 
-	public static final DeferredBlock<Block> TOFU_BEDROCK = register("tofu_bedrock", Block::new, () -> BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE).isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
+	public static final DeferredBlock<Block> TOFU_BEDROCK = register("tofu_bedrock", Block::new, () -> BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(BlockSoundSets.STONE).isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 
-	public static final DeferredBlock<Block> SAPLING_TOFU = register("sapling_tofu", (properties) -> new TofuSaplingBlock(TofuTreeGrowers.TOFU_TREE, properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<Block> LEAVES_TOFU = register("leaves_tofu", TofuLeavesBlock::new, () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().randomTicks().isSuffocating((state, getter, pos) -> false).sound(SoundType.GRASS));
+	public static final DeferredBlock<Block> SAPLING_TOFU = register("sapling_tofu", (properties) -> new TofuSaplingBlock(TofuTreeGrowers.TOFU_TREE, properties), () -> BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<Block> LEAVES_TOFU = register("leaves_tofu", TofuLeavesBlock::new, () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().randomTicks().isSuffocating((state, getter, pos) -> false).sound(BlockSoundSets.GRASS));
 
-	public static final DeferredBlock<Block> TOFU_FLOWER = register("tofu_flower", (properties) -> new TofuFlowerBlock(TofuEffects.SOY_HEALTHY, 20.0F, properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(SoundType.GRASS));
-	public static final DeferredBlock<Block> NATTO_COBWEB = register("natto_cobweb", (properties) -> new WebBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.COBWEB).forceSolidOn().noCollision().requiresCorrectToolForDrops().strength(2.0F).pushReaction(PushReaction.POPPED));
+	public static final DeferredBlock<Block> TOFU_FLOWER = register("tofu_flower", (properties) -> new TofuFlowerBlock(TofuEffects.SOY_HEALTHY, 20.0F, properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<Block> NATTO_COBWEB = register("natto_cobweb", (properties) -> new WebBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().requiresCorrectToolForDrops().strength(2.0F).pushReaction(PushReaction.POPPED));
 
-	public static final DeferredBlock<Block> LEEK = register("blockleek", (properties) -> new LeekBlock(properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(SoundType.GRASS));
-	public static final DeferredBlock<Block> TALL_LEEK = register("tall_leek", (properties) -> new TallLeekBlock(properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(SoundType.GRASS));
+	public static final DeferredBlock<Block> LEEK = register("blockleek", (properties) -> new LeekBlock(properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<Block> TALL_LEEK = register("tall_leek", (properties) -> new TallLeekBlock(properties), () -> BlockBehaviour.Properties.of().instabreak().noOcclusion().noCollision().sound(BlockSoundSets.GRASS));
 
 	public static final DeferredBlock<Block> SAPLING_APRICOT = register("sapling_apricot", (properties) -> new ApricotSaplingBlock(TofuTreeGrowers.APRICOT_TREE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING));
-	public static final DeferredBlock<Block> LEAVES_APRICOT = register("leaves_apricot", (properties) -> new ApricotLeavesBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().isSuffocating((state, getter, pos) -> false).randomTicks().sound(SoundType.GRASS));
+	public static final DeferredBlock<Block> LEAVES_APRICOT = register("leaves_apricot", (properties) -> new ApricotLeavesBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().isSuffocating((state, getter, pos) -> false).randomTicks().sound(BlockSoundSets.GRASS));
 
-	public static final DeferredBlock<RotatedPillarBlock> SPROUT_STEM = register("sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.STEM));
-	public static final DeferredBlock<RotatedPillarBlock> YELLOW_SPROUT_STEM = register("yellow_sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> SPROUT_STEM = register("sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> YELLOW_SPROUT_STEM = register("yellow_sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
-	public static final DeferredBlock<Block> SPROUT_PLANKS = register("sprout_planks", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.WHITE).strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<Block> SPROUT_PLANKS = register("sprout_planks", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> SPROUT_PLANKS_STAIR = register("sprout_stair", (properties) -> new StairBlock(SPROUT_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(SPROUT_PLANKS.get()));
 	public static final DeferredBlock<SlabBlock> SPROUT_PLANKS_SLAB = register("sprout_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(SPROUT_PLANKS.get()));
-	public static final DeferredBlock<FenceBlock> SPROUT_FENCE = register("sprout_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<FenceBlock> SPROUT_FENCE = register("sprout_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<FenceGateBlock> SPROUT_FENCE_GATE = register("sprout_fence_gate", (properties) -> new FenceGateBlock(TofuWoodTypes.SPROUT, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F));
 	public static final DeferredBlock<StandingSignBlock> SPROUT_SIGN = register("sprout_sign", (properties) -> new StandingSignBlock(TofuWoodTypes.SPROUT, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SIGN));
 	public static final DeferredBlock<WallSignBlock> SPROUT_WALL_SIGN = registerWithoutItem("sprout_wall_sign", (properties) -> new WallSignBlock(TofuWoodTypes.SPROUT, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN));
@@ -410,12 +408,12 @@ public class TofuBlocks {
 			"sprout_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
 
-	public static final DeferredBlock<RotatedPillarBlock> LEEK_GREEN_STEM = register("leek_green_stem", (properties) -> new BurnableRotatedPillarBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(DyeColor.GREEN).strength(2.0F, 3.0F).sound(SoundType.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> LEEK_GREEN_STEM = register("leek_green_stem", (properties) -> new BurnableRotatedPillarBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
-	public static final DeferredBlock<Block> LEEK_GREEN_PLANKS = register("leek_green_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<Block> LEEK_GREEN_PLANKS = register("leek_green_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> LEEK_GREEN_PLANKS_STAIR = register("leek_green_stair", (properties) -> new StairBlock(LEEK_GREEN_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(LEEK_GREEN_PLANKS.get()));
 	public static final DeferredBlock<SlabBlock> LEEK_GREEN_PLANKS_SLAB = register("leek_green_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(LEEK_GREEN_PLANKS.get()));
-	public static final DeferredBlock<FenceBlock> LEEK_GREEN_FENCE = register("leek_green_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<FenceBlock> LEEK_GREEN_FENCE = register("leek_green_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<FenceGateBlock> LEEK_GREEN_FENCE_GATE = register("leek_green_fence_gate", (properties) -> new FenceGateBlock(TofuWoodTypes.LEEK_GREEN, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F));
 	public static final DeferredBlock<StandingSignBlock> LEEK_GREEN_SIGN = register("leek_green_sign", (properties) -> new StandingSignBlock(TofuWoodTypes.LEEK_GREEN, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SIGN));
 	public static final DeferredBlock<WallSignBlock> LEEK_GREEN_WALL_SIGN = registerWithoutItem("leek_green_wall_sign", (properties) -> new WallSignBlock(TofuWoodTypes.LEEK_GREEN, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN));
@@ -428,12 +426,12 @@ public class TofuBlocks {
 	public static final DeferredBlock<ShelfBlock> LEEK_GREEN_SHELF = register(
 			"leek_green_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
-	public static final DeferredBlock<RotatedPillarBlock> LEEK_STEM = register("leek_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.WHITE).strength(2.0F, 3.0F).sound(SoundType.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> LEEK_STEM = register("leek_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
-	public static final DeferredBlock<Block> LEEK_PLANKS = register("leek_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<Block> LEEK_PLANKS = register("leek_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> LEEK_PLANKS_STAIR = register("leek_stair", (properties) -> new StairBlock(LEEK_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(LEEK_PLANKS.get()));
 	public static final DeferredBlock<SlabBlock> LEEK_PLANKS_SLAB = register("leek_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(LEEK_PLANKS.get()));
-	public static final DeferredBlock<FenceBlock> LEEK_FENCE = register("leek_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<FenceBlock> LEEK_FENCE = register("leek_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<FenceGateBlock> LEEK_FENCE_GATE = register("leek_fence_gate", (properties) -> new FenceGateBlock(TofuWoodTypes.LEEK, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F));
 	public static final DeferredBlock<StandingSignBlock> LEEK_SIGN = register("leek_sign", (properties) -> new StandingSignBlock(TofuWoodTypes.LEEK, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SIGN));
 	public static final DeferredBlock<WallSignBlock> LEEK_WALL_SIGN = registerWithoutItem("leek_wall_sign", (properties) -> new WallSignBlock(TofuWoodTypes.LEEK, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN));
@@ -447,16 +445,16 @@ public class TofuBlocks {
 			"leek_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
 
-	public static final DeferredBlock<Block> ZUNDA_TOFU_MUSHROOM = register("zunda_tofu_mushroom", (properties) -> new TofuMushroomBlock(TofuTreeGrowers.ZUNDA_MUSHROOM, properties), () -> BlockBehaviour.Properties.of().instabreak().noCollision().sound(SoundType.FUNGUS));
-	public static final DeferredBlock<Block> ZUNDA_MUSHROOM_BLOCK = register("zunda_mushroom_block", Block::new, () -> BlockBehaviour.Properties.of().mapColor(DyeColor.GREEN).strength(0.5F).sound(SoundType.FUNGUS));
+	public static final DeferredBlock<Block> ZUNDA_TOFU_MUSHROOM = register("zunda_tofu_mushroom", (properties) -> new TofuMushroomBlock(TofuTreeGrowers.ZUNDA_MUSHROOM, properties), () -> BlockBehaviour.Properties.of().instabreak().noCollision().sound(BlockSoundSets.FUNGUS));
+	public static final DeferredBlock<Block> ZUNDA_MUSHROOM_BLOCK = register("zunda_mushroom_block", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(BlockSoundSets.FUNGUS));
 
-	public static final DeferredBlock<RotatedPillarBlock> ISHI_TOFU_STEM = register("ishi_tofu_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.BASALT));
+	public static final DeferredBlock<RotatedPillarBlock> ISHI_TOFU_STEM = register("ishi_tofu_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.BASALT));
 
-	public static final DeferredBlock<RotatedPillarBlock> TOFU_STEM = register("tofu_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.STEM));
-	public static final DeferredBlock<Block> TOFU_STEM_PLANKS = register("tofu_stem_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<RotatedPillarBlock> TOFU_STEM = register("tofu_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<Block> TOFU_STEM_PLANKS = register("tofu_stem_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> TOFU_STEM_PLANKS_STAIR = register("tofu_stem_stair", (properties) -> new StairBlock(TOFU_STEM_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(TOFU_STEM_PLANKS.get()));
 	public static final DeferredBlock<SlabBlock> TOFU_STEM_PLANKS_SLAB = register("tofu_stem_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(TOFU_STEM_PLANKS.get()));
-	public static final DeferredBlock<FenceBlock> TOFU_STEM_FENCE = register("tofu_stem_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.NETHER_WOOD));
+	public static final DeferredBlock<FenceBlock> TOFU_STEM_FENCE = register("tofu_stem_fence", FenceBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<FenceGateBlock> TOFU_STEM_FENCE_GATE = register("tofu_stem_fence_gate", (properties) -> new FenceGateBlock(TofuWoodTypes.TOFU_STEM, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F));
 
 
@@ -471,41 +469,41 @@ public class TofuBlocks {
 	public static final DeferredBlock<ShelfBlock> TOFU_STEM_SHELF = register(
 			"tofu_stem_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
-	public static final DeferredBlock<TofuPortalBlock> TOFU_PORTAL = registerWithoutItem("tofuportal", TofuPortalBlock::new, () -> BlockBehaviour.Properties.of().strength(-1.0F).noCollision().noLootTable().sound(SoundType.GLASS).lightLevel((p_50872_) -> {
+	public static final DeferredBlock<TofuPortalBlock> TOFU_PORTAL = registerWithoutItem("tofuportal", TofuPortalBlock::new, () -> BlockBehaviour.Properties.of().strength(-1.0F).noCollision().noLootTable().sound(BlockSoundSets.GLASS).lightLevel((p_50872_) -> {
 		return 11;
 	}));
-	public static final DeferredBlock<Block> TOFU_FARMLAND = register("tofu_farmland", TofuFarmlandBlock::new, () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).noOcclusion().randomTicks().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> SALTPAN = register("blocksaltpan", SaltPanBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().noOcclusion().sound(SoundType.WOOD));
-	public static final DeferredBlock<Block> SALT_FURNACE = register("salt_furnace", (properties) -> new SaltFurnaceBlock(properties), () -> BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.STONE).lightLevel((p_50872_) -> {
+	public static final DeferredBlock<Block> TOFU_FARMLAND = register("tofu_farmland", TofuFarmlandBlock::new, () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).noOcclusion().randomTicks().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> SALTPAN = register("blocksaltpan", SaltPanBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().noOcclusion().sound(BlockSoundSets.WOOD));
+	public static final DeferredBlock<Block> SALT_FURNACE = register("salt_furnace", (properties) -> new SaltFurnaceBlock(properties), () -> BlockBehaviour.Properties.of().strength(2.5F).sound(BlockSoundSets.STONE).lightLevel((p_50872_) -> {
 		return p_50872_.getValue(SaltFurnaceBlock.LIT) ? 13 : 0;
 	}));
 	public static final DeferredBlock<Block> SPROUTSJAR = register("blocksproutsjar", (properties) -> new SproutsJarBlock(properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().noOcclusion().isValidSpawn(Blocks::never)
 			.isRedstoneConductor(TofuBlocks::never)
-			.isSuffocating(TofuBlocks::never).sound(SoundType.GLASS));
-	public static final DeferredBlock<Block> SALT_BLOCK = register("salt_block", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.SAND));
-	public static final DeferredBlock<Block> OKARA_BLOCK = register("okara_block", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL));
-	public static final DeferredBlock<Block> GIANT_OKARA_DONUT = register("giant_okara_donut", Block::new, () -> BlockBehaviour.Properties.of().strength(0.75F).sound(SoundType.NETHER_SPROUTS));
+			.isSuffocating(TofuBlocks::never).sound(BlockSoundSets.GLASS));
+	public static final DeferredBlock<Block> SALT_BLOCK = register("salt_block", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F).sound(BlockSoundSets.SAND));
+	public static final DeferredBlock<Block> OKARA_BLOCK = register("okara_block", (properties) -> new FallFoodBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F).sound(BlockSoundSets.GRAVEL));
+	public static final DeferredBlock<Block> GIANT_OKARA_DONUT = register("giant_okara_donut", Block::new, () -> BlockBehaviour.Properties.of().strength(0.75F).sound(BlockSoundSets.NETHER_SPROUTS));
 
-	public static final DeferredBlock<Block> MORIJIO = register("morijio", (properties) -> new MorijioBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 3.0F).noOcclusion().sound(SoundType.WOOD));
+	public static final DeferredBlock<Block> MORIJIO = register("morijio", (properties) -> new MorijioBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD));
 	//BARREL
-	public static final DeferredBlock<Block> BARREL_MISO = register("barrel_miso", (properties) -> new MisoBarrelBlock(TofuItems.BOTTLE_SOYSAUSE, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(SoundType.WOOD));
-	public static final DeferredBlock<Block> BARREL_MISOTOFU = register("barrel_misotofu", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(SoundType.WOOD));
-	public static final DeferredBlock<Block> BARREL_GLOWTOFU = register("barrel_glowtofu", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(SoundType.WOOD));
-	public static final DeferredBlock<Block> BARREL_ADV_TOFUGEM = register("barrel_adv_tofugem", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(SoundType.WOOD));
-	public static final DeferredBlock<Block> NATTOBED = register("nattobed", NoWeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F, 2.0F).randomTicks().sound(SoundType.GRASS));
-	public static final DeferredBlock<Block> NETHER_NATTOBED = register("nether_nattobed", NoWeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F, 2.0F).randomTicks().sound(SoundType.GRASS));
+	public static final DeferredBlock<Block> BARREL_MISO = register("barrel_miso", (properties) -> new MisoBarrelBlock(TofuItems.BOTTLE_SOYSAUSE, properties), () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(BlockSoundSets.WOOD));
+	public static final DeferredBlock<Block> BARREL_MISOTOFU = register("barrel_misotofu", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(BlockSoundSets.WOOD));
+	public static final DeferredBlock<Block> BARREL_GLOWTOFU = register("barrel_glowtofu", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(BlockSoundSets.WOOD));
+	public static final DeferredBlock<Block> BARREL_ADV_TOFUGEM = register("barrel_adv_tofugem", WeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).randomTicks().sound(BlockSoundSets.WOOD));
+	public static final DeferredBlock<Block> NATTOBED = register("nattobed", NoWeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F, 2.0F).randomTicks().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<Block> NETHER_NATTOBED = register("nether_nattobed", NoWeightBaseBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F, 2.0F).randomTicks().sound(BlockSoundSets.GRASS));
 
-	public static final DeferredBlock<Block> TOFU_CHIKUWA_BLOCK = register("tofu_chikuwa_block", ChikuwaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).isValidSpawn(Blocks::never).noOcclusion().sound(SoundType.SNOW));
-	public static final DeferredBlock<Block> CHIKUWA_BLOCK = register("chikuwa_block", ChikuwaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).isValidSpawn(Blocks::never).noOcclusion().sound(SoundType.SNOW));
+	public static final DeferredBlock<Block> TOFU_CHIKUWA_BLOCK = register("tofu_chikuwa_block", ChikuwaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).isValidSpawn(Blocks::never).noOcclusion().sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> CHIKUWA_BLOCK = register("chikuwa_block", ChikuwaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F, 0.5F).mapColor(MapColor.TERRACOTTA_WHITE).isValidSpawn(Blocks::never).noOcclusion().sound(BlockSoundSets.SNOW));
 
 
-	public static final DeferredBlock<Block> TOFU_CAKE = register("tofu_cake", (properties) -> new TofuCakeBlock(properties, 1, 0.1F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(SoundType.WOOL));
-	public static final DeferredBlock<Block> ZUNDA_TOFU_CAKE = register("zunda_tofucake", (properties) -> new TofuCakeBlock(properties, 1, 0.2F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(SoundType.WOOL));
-	public static final DeferredBlock<Block> SOYCHEESE_TART = register("soycheese_tart", (properties) -> new TofuCakeBlock(properties, 2, 0.3F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(SoundType.WOOL));
+	public static final DeferredBlock<Block> TOFU_CAKE = register("tofu_cake", (properties) -> new TofuCakeBlock(properties, 1, 0.1F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(BlockSoundSets.WOOL));
+	public static final DeferredBlock<Block> ZUNDA_TOFU_CAKE = register("zunda_tofucake", (properties) -> new TofuCakeBlock(properties, 1, 0.2F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(BlockSoundSets.WOOL));
+	public static final DeferredBlock<Block> SOYCHEESE_TART = register("soycheese_tart", (properties) -> new TofuCakeBlock(properties, 2, 0.3F), () -> BlockBehaviour.Properties.of().strength(0.5F).noOcclusion().sound(BlockSoundSets.WOOL));
 
-	public static final DeferredBlock<Block> SOY_CHEESE_BLOCK = register("soy_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.HONEY_BLOCK));
-	public static final DeferredBlock<Block> SOY_NETHER_CHEESE_BLOCK = register("soy_nether_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.HONEY_BLOCK));
-	public static final DeferredBlock<Block> SOY_SOUL_CHEESE_BLOCK = register("soy_soul_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.HONEY_BLOCK));
+	public static final DeferredBlock<Block> SOY_CHEESE_BLOCK = register("soy_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(BlockSoundSets.HONEY_BLOCK));
+	public static final DeferredBlock<Block> SOY_NETHER_CHEESE_BLOCK = register("soy_nether_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(BlockSoundSets.HONEY_BLOCK));
+	public static final DeferredBlock<Block> SOY_SOUL_CHEESE_BLOCK = register("soy_soul_cheese_block", Block::new, () -> BlockBehaviour.Properties.of().strength(0.5F).sound(BlockSoundSets.HONEY_BLOCK));
 
 
 	public static final DeferredBlock<Block> TOFU_CANDLE_CAKE = registerWithoutItem("candle_tofu_cake", (properties) -> new CandleTofuCakeBlock(TOFU_CAKE.get(), Blocks.CANDLE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE));
@@ -563,28 +561,28 @@ public class TofuBlocks {
 	public static final DeferredBlock<Block> RED_SOYCHEESE_CANDLE_TART = registerWithoutItem("red_candle_soycheese_candle_tart", (properties) -> new CandleTofuCakeBlock(SOYCHEESE_TART.get(), Blocks.DYED_CANDLE.red(), properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE));
 	public static final DeferredBlock<Block> BLACK_SOYCHEESE_CANDLE_TART = registerWithoutItem("black_candle_soycheese_candle_tart", (properties) -> new CandleTofuCakeBlock(SOYCHEESE_TART.get(), Blocks.DYED_CANDLE.black(), properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE));
 
-	public static final DeferredBlock<ZundamaBlock> ZUNDAMA_BLOCK = register("zundama_block", ZundamaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F).noOcclusion().lightLevel((blockState) -> 9).sound(SoundType.HONEY_BLOCK));
+	public static final DeferredBlock<ZundamaBlock> ZUNDAMA_BLOCK = register("zundama_block", ZundamaBlock::new, () -> BlockBehaviour.Properties.of().strength(0.4F).noOcclusion().lightLevel((blockState) -> 9).sound(BlockSoundSets.HONEY_BLOCK));
 
-	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_CAULDRON = registerWithoutItem("soymilk_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_BUCKET, () -> TofuBlocks.SOY_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(SoundType.METAL));
-	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_NETHER_CAULDRON = registerWithoutItem("soymilk_nether_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_NETHER_BUCKET, () -> TofuBlocks.SOY_NETHER_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(SoundType.METAL));
-	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_SOUL_CAULDRON = registerWithoutItem("soymilk_soul_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_SOUL_BUCKET, () -> TofuBlocks.SOY_SOUL_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(SoundType.METAL));
+	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_CAULDRON = registerWithoutItem("soymilk_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_BUCKET, () -> TofuBlocks.SOY_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_NETHER_CAULDRON = registerWithoutItem("soymilk_nether_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_NETHER_BUCKET, () -> TofuBlocks.SOY_NETHER_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<SoymilkCauldronBlock> SOYMILK_SOUL_CAULDRON = registerWithoutItem("soymilk_soul_cauldron", (properties) -> new SoymilkCauldronBlock(properties, TofuItems.SOYMILK_SOUL_BUCKET, () -> TofuBlocks.SOY_SOUL_CHEESE_BLOCK.asItem()), () -> BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().requiresCorrectToolForDrops().randomTicks().sound(BlockSoundSets.METAL));
 
-	public static final DeferredBlock<Block> TOFUBED = register("tofubed", TofuBedBlock::new, () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().sound(SoundType.NETHER_WOOD));
-	public static final DeferredBlock<Block> TOFUCHEST = register("tofuchest", (properties) -> new TofuChestBlock(properties, TofuBlockEntitys.TOFUCHEST::get), () -> BlockBehaviour.Properties.of().strength(2.5F, 6.0F).noOcclusion().sound(SoundType.CALCITE));
+	public static final DeferredBlock<Block> TOFUBED = register("tofubed", TofuBedBlock::new, () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().sound(BlockSoundSets.NETHER_WOOD));
+	public static final DeferredBlock<Block> TOFUCHEST = register("tofuchest", (properties) -> new TofuChestBlock(properties, TofuBlockEntitys.TOFUCHEST::get), () -> BlockBehaviour.Properties.of().strength(2.5F, 6.0F).noOcclusion().sound(BlockSoundSets.CALCITE));
 
-	public static final DeferredBlock<Block> FOODPLATE = register("foodplate", FoodPlateBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL)
+	public static final DeferredBlock<Block> FOODPLATE = register("foodplate", FoodPlateBlock::new, () -> BlockBehaviour.Properties.of().strength(1.0F).sound(BlockSoundSets.METAL)
 			.pushReaction(PushReaction.POPPED));
-	public static final DeferredBlock<Block> TOFUNIAN_STATUE = register("tofunian_statue", TofunianStatueBlock::new, () -> BlockBehaviour.Properties.of().strength(100F, 3600000.0F).requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).sound(SoundType.LODESTONE));
+	public static final DeferredBlock<Block> TOFUNIAN_STATUE = register("tofunian_statue", TofunianStatueBlock::new, () -> BlockBehaviour.Properties.of().strength(100F, 3600000.0F).requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).sound(BlockSoundSets.LODESTONE));
 
 	public static final DeferredBlock<Block> RICE_BLOCK = register("rice_block",
 			RiceBlock::new, () -> BlockBehaviour.Properties.of()
 					.strength(2.0F)
-					.sound(SoundType.GRASS)
+					.sound(BlockSoundSets.GRASS)
 					.noOcclusion());
 	public static final DeferredBlock<Block> SOYBEANS_SEEDS_BLOCK = register("seeds_soybeans_block",
 			BagBlock::new, () -> BlockBehaviour.Properties.of()
 					.strength(1.0F)
-					.sound(SoundType.WOOL)
+					.sound(BlockSoundSets.WOOL)
 					.noOcclusion());
 	public static final DeferredBlock<Block> NETHER_SOYBEANS_SEEDS_BLOCK = register("seeds_soybeans_nether_block",
 			BagBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(SOYBEANS_SEEDS_BLOCK.get())
@@ -602,27 +600,27 @@ public class TofuBlocks {
 	public static final DeferredBlock<FlowerPotBlock> POTTED_APRICOT_SAPLING = registerWithoutItem("potted_apricot_sapling", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, SAPLING_APRICOT, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
 	public static final DeferredBlock<Block> TOFU_DETECTOR = register("tofu_detector", TofuDetectorBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).requiresCorrectToolForDrops().isRedstoneConductor(TofuBlocks::never));
-	public static final DeferredBlock<Block> TF_STORAGE = register("tf_storage", TFStorageBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel((p_50872_) -> {
+	public static final DeferredBlock<Block> TF_STORAGE = register("tf_storage", TFStorageBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).noOcclusion().lightLevel((p_50872_) -> {
 		return p_50872_.getValue(TFStorageBlock.LIT) ? 13 : 0;
 	}));
-	public static final DeferredBlock<Block> TF_OVEN = register("tf_oven", TFOvenBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel((p_50872_) -> {
+	public static final DeferredBlock<Block> TF_OVEN = register("tf_oven", TFOvenBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).noOcclusion().lightLevel((p_50872_) -> {
 		return p_50872_.getValue(TFOvenBlock.LIT) ? 13 : 0;
 	}));
-	public static final DeferredBlock<Block> TF_COLLECTOR = register("tf_collector", TFCollectorBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel((p_50872_) -> {
+	public static final DeferredBlock<Block> TF_COLLECTOR = register("tf_collector", TFCollectorBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).noOcclusion().lightLevel((p_50872_) -> {
 		return p_50872_.getValue(TFCollectorBlock.LIT) ? 13 : 0;
 	}));
-	public static final DeferredBlock<Block> TF_SATURATOR = register("tf_saturator", TFSaturatorBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel((p_50872_) -> {
+	public static final DeferredBlock<Block> TF_SATURATOR = register("tf_saturator", TFSaturatorBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).noOcclusion().lightLevel((p_50872_) -> {
 		return p_50872_.getValue(TFSaturatorBlock.LIT) ? 13 : 0;
 	}));
 
-	public static final DeferredBlock<Block> ANTENNA_BASIC = register("antenna_basic", TFAntennaBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().noCollision().strength(5.0F, 6.0F).sound(SoundType.METAL));
-	public static final DeferredBlock<Block> ANTENNA_ADVANCE = register("antenna_advance", TFAntennaAdvanceBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().noCollision().strength(5.0F, 6.0F).sound(SoundType.METAL));
-	public static final DeferredBlock<Block> TOFU_WORK_STATION = register("tofu_work_station", TofuWorkStationBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(1.5F, 6.0F).sound(SoundType.STONE));
+	public static final DeferredBlock<Block> ANTENNA_BASIC = register("antenna_basic", TFAntennaBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().noCollision().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> ANTENNA_ADVANCE = register("antenna_advance", TFAntennaAdvanceBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().noCollision().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL));
+	public static final DeferredBlock<Block> TOFU_WORK_STATION = register("tofu_work_station", TofuWorkStationBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
 
 	public static final DeferredBlock<Block> TOFU_POT = register("tofu_pot",
-			TofuPotBlock::new, () -> Block.Properties.of().mapColor(MapColor.METAL).strength(0.6F, 6.0F).sound(SoundType.LANTERN));
+			TofuPotBlock::new, () -> Block.Properties.of().mapColor(MapColor.METAL).strength(0.6F, 6.0F).sound(BlockSoundSets.LANTERN));
 	public static final DeferredBlock<Block> TF_CRAFTING_TABLE = register("tf_crafting_table",
-			TFCraftingTableBlock::new, () -> Block.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).sound(SoundType.METAL).lightLevel((p_50872_) -> {
+			TFCraftingTableBlock::new, () -> Block.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).lightLevel((p_50872_) -> {
 				return p_50872_.getValue(TFCraftingTableBlock.LIT) ? 13 : 0;
 			}));
 

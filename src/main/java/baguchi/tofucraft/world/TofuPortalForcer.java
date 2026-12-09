@@ -7,7 +7,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.level.block.Blocks;
@@ -100,7 +99,7 @@ public class TofuPortalForcer extends PortalForcer {
 				return Optional.empty();
 			}
 
-			blockpos = new BlockPos(p_77667_.getX() - direction.getStepX() * 1, Mth.clamp(p_77667_.getY(), k1, i2), p_77667_.getZ() - direction.getStepZ() * 1)
+			blockpos = new BlockPos(p_77667_.getX() - direction.getStepX() * 1, Math.clamp(p_77667_.getY(), k1, i2), p_77667_.getZ() - direction.getStepZ() * 1)
 					.immutable();
 			blockpos = worldborder.clampToBounds(blockpos);
 			Direction direction1 = direction.getClockWise();

@@ -130,9 +130,9 @@ public class TofuMetalBucketModel implements ItemModel {
 
 		// if the fluid is lighter than air, will manipulate the initial state to be rotated 180deg to turn it upside down
 		ModelState state = BlockModelRotation.IDENTITY;
-		if (this.unbakedModel.flipGas && fluid != Fluids.EMPTY && fluid.getFluidType().isLighterThanAir()) {
+		/*if (this.unbakedModel.flipGas && fluid != Fluids.EMPTY && fluid.getFluidType().isLighterThanAir()) {
 			state = new ComposedModelState(state, new Transformation(null, new Quaternionf(0, 0, 1, 0), null, null));
-		}
+		}*/
 
 		List<ItemModel> subModels = new ArrayList<>();
 		ModelRenderProperties renderProperties = new ModelRenderProperties(false, particleSprite, this.itemTransforms);
@@ -154,7 +154,7 @@ public class TofuMetalBucketModel implements ItemModel {
 			// Fluid layer
 
 			ModelState transformedState = new ComposedModelState(state, DEPTH_OFFSET_TRANSFORM);
-			boolean emissive = this.unbakedModel.applyFluidLuminosity && fluid.getFluidType().getLightLevel() > 0;
+			boolean emissive = /*this.unbakedModel.applyFluidLuminosity && fluid.getFluidType().getLightLevel() > 0*/ false;
 			ItemRenderTypes renderTypes = computeFluidItemRenderType(fluidSprite, emissive);
 			Direction shadeDir = emissive ? Direction.UP : null;
 

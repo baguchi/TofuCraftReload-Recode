@@ -2,7 +2,6 @@ package baguchi.tofucraft.attachment;
 
 import baguchi.tofucraft.network.SoyMilkDrinkedPacket;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
@@ -29,11 +28,11 @@ public class SoyHealthAttachment implements ValueIOSerializable {
 			SoyMilkDrinkedPacket message = new SoyMilkDrinkedPacket(entity, level, canUpdate);
 			PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, message);
 		}
-		this.soyHealthLevel = Mth.clamp(level, 0, 20);
+		this.soyHealthLevel = Math.clamp(level, 0, 20);
 	}
 
 	public void setSoyHealthBaseLevel(int level) {
-		this.soyHealthBaseLevel = Mth.clamp(level, 0, 100);
+		this.soyHealthBaseLevel = Math.clamp(level, 0, 100);
 	}
 
 	public void removeAllSoyHealth(LivingEntity entity) {

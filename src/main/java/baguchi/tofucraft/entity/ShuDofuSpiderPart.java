@@ -6,7 +6,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
@@ -60,12 +59,6 @@ public class ShuDofuSpiderPart extends net.neoforged.neoforge.entity.PartEntity<
 				return this.parentMob.hurt(this, damageSource, damage * 0.75F);
 			}
 
-	}
-
-
-	@Override
-	public boolean is(Entity p_31031_) {
-		return this == p_31031_ || this.parentMob == p_31031_;
 	}
 
 	@Override

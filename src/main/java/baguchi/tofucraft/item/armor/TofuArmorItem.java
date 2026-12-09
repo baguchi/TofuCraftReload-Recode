@@ -2,7 +2,6 @@ package baguchi.tofucraft.item.armor;
 
 import baguchi.tofucraft.api.tfenergy.IEnergyInsertable;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -40,7 +39,7 @@ public class TofuArmorItem extends Item implements IEnergyInsertable {
 		int calculated = Math.min(energy, inst.getDamageValue());
 		if (!simulate) {
 			if (inst.getDamageValue() > 0) {
-				inst.setDamageValue(Mth.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
+				inst.setDamageValue(Math.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
 				return calculated * 5;
 			}
 		}

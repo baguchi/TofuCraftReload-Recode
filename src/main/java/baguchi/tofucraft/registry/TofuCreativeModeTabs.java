@@ -24,7 +24,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -681,7 +680,7 @@ public class TofuCreativeModeTabs {
 			for (Item item : BuiltInRegistries.ITEM.stream().filter(item -> item instanceof MobBucketItem).toList().reversed()) {
 				EntityType<?> type = ((MobBucketItem) item).type;
 				if (!usedEntities.contains(type)) {
-					FluidStack stack = new FluidStack(((MobBucketItem) item).content, FluidType.BUCKET_VOLUME);
+					FluidStack stack = new FluidStack(((MobBucketItem) item).content, 1000);
 					Identifier id = EntityType.getKey(type);
 					event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, DataComponentPatch.builder()
 							.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(Util.make(new CompoundTag(), tag -> tag.putString("id", id.toString()))))
@@ -699,7 +698,7 @@ public class TofuCreativeModeTabs {
 			}
 
 			for (Fluid fluid : BuiltInRegistries.FLUID.stream().filter(fluid -> fluid.isSource(fluid.defaultFluidState())).toList().reversed()) {
-				FluidStack stack = new FluidStack(fluid, FluidType.BUCKET_VOLUME);
+				FluidStack stack = new FluidStack(fluid, 1000);
 				DataComponentPatch.Builder builder = DataComponentPatch.builder();
 				builder.set(TofuDataComponents.STORED_FLUID.get(), SimpleFluidContent.copyOf(stack));
 				if (stack.is(NeoForgeMod.MILK)) {

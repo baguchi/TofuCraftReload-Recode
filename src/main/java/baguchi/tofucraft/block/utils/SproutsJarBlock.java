@@ -127,7 +127,7 @@ public class SproutsJarBlock extends Block implements SimpleWaterloggedBlock {
 			if (stat == Stat.WATER && itemHeld != null && itemHeld.getItem() == TofuItems.SEEDS_SOYBEANS.get()) {
 				if (!player.isCreative())
 					itemHeld.shrink(1);
-				worldIn.playSound(null, pos, SoundEvents.CORAL_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				worldIn.playSound(null, pos, SoundEvents.CORAL_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 				worldIn.setBlock(pos, state.setValue(STAT, Stat.SPROUTS_0), 3);
 				return InteractionResult.SUCCESS;
 			}
@@ -199,7 +199,7 @@ public class SproutsJarBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public FluidState getFluidState(BlockState p_204507_1_) {
-		return p_204507_1_.getValue(WATERLOGGED).booleanValue() ? Fluids.WATER.getSource(false) : super.getFluidState(p_204507_1_);
+		return p_204507_1_.getValue(WATERLOGGED).booleanValue() ? Fluids.WATER.getSource() : super.getFluidState(p_204507_1_);
 	}
 
 	public enum Stat implements StringRepresentable {

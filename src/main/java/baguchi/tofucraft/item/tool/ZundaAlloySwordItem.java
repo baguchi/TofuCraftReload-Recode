@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -60,7 +59,7 @@ public class ZundaAlloySwordItem extends Item implements IEnergyInsertable, IEne
 		int calculated = Math.min(energy, inst.getDamageValue());
 		if (!simulate) {
 			if (inst.getDamageValue() > 0) {
-				inst.setDamageValue(Mth.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
+				inst.setDamageValue(Math.clamp(inst.getDamageValue() - calculated, 0, inst.getMaxDamage()));
 				return calculated * 5;
 			} else {
 				int calculated2 = Math.min(energy, getEnergyMax(inst) - getEnergy(inst));

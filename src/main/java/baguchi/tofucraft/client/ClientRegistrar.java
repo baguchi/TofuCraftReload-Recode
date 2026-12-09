@@ -17,7 +17,6 @@ import baguchi.tofucraft.client.model.TofunianBabyModel;
 import baguchi.tofucraft.client.model.TofunianModel;
 import baguchi.tofucraft.client.model.TravelerTofunianModel;
 import baguchi.tofucraft.client.model.ZundaBusterModel;
-import baguchi.tofucraft.client.model.item.TofuMetalBucketModel;
 import baguchi.tofucraft.client.particle.ParticleSimpleStink;
 import baguchi.tofucraft.client.particle.ParticleStink;
 import baguchi.tofucraft.client.particle.ParticleZundaCloud;
@@ -58,14 +57,7 @@ import baguchi.tofucraft.client.render.item.extension.StickFoodItemRender;
 import baguchi.tofucraft.client.render.item.properties.TFProperty;
 import baguchi.tofucraft.client.render.layer.ZundaLayer;
 import baguchi.tofucraft.client.render.layer.ZundaSlimeOuterLayer;
-import baguchi.tofucraft.client.render.special.TofuShieldSpecialRenderer;
-import baguchi.tofucraft.client.render.special.TofunianStatueSpecialRenderer;
 import baguchi.tofucraft.client.screen.ReceivingTofuLevelScreen;
-import baguchi.tofucraft.client.screen.SaltFurnaceScreen;
-import baguchi.tofucraft.client.screen.TFOvenScreen;
-import baguchi.tofucraft.client.screen.TFStorageScreen;
-import baguchi.tofucraft.client.screen.TfCraftingTableScreen;
-import baguchi.tofucraft.client.screen.TofuPotScreen;
 import baguchi.tofucraft.mixin.client.HudAccessor;
 import baguchi.tofucraft.registry.TofuAnimations;
 import baguchi.tofucraft.registry.TofuAttachments;
@@ -73,10 +65,8 @@ import baguchi.tofucraft.registry.TofuBlockEntitys;
 import baguchi.tofucraft.registry.TofuBlocks;
 import baguchi.tofucraft.registry.TofuDimensions;
 import baguchi.tofucraft.registry.TofuEntityTypes;
-import baguchi.tofucraft.registry.TofuFluidTypes;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuItems;
-import baguchi.tofucraft.registry.TofuMenus;
 import baguchi.tofucraft.registry.TofuParticleTypes;
 import baguchi.tofucraft.registry.TofuRecipeBookCategory;
 import baguchi.tofucraft.registry.TofuTags;
@@ -88,11 +78,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -123,18 +113,12 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionTransitionScreenEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterRecipeBookSearchCategoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
@@ -205,11 +189,6 @@ public class ClientRegistrar {
 
 	}
 
-	@SubscribeEvent
-	private static void registerSpecialItemModels(RegisterItemModelsEvent event) {
-		event.register(TofuCraftReload.prefix("tofu_metal_bucket"), TofuMetalBucketModel.Unbaked.MAP_CODEC);
-	}
-
 
 	@SubscribeEvent
 	public static void registerBuiltinModel(RegisterBlockModelsEvent event) {
@@ -239,7 +218,7 @@ public class ClientRegistrar {
 		event.registerItem(new StickFoodItemRender(0.8F), TofuItems.APRICOTJERRY_BREAD);
 		event.registerItem(new StickFoodItemRender(0.8F), TofuItems.KINAKO_BREAD);
 
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		event.registerFluid(new IClientFluidExtensions() {
 			private static final Identifier TEXTURE_STILL = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk");
 			private static final Identifier TEXTURE_FLOW = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk_flow");
 			private static final Identifier TEXTURE_OVERLAY = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk_overlay");
@@ -255,8 +234,8 @@ public class ClientRegistrar {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 5.0F;
 			}
-		}, TofuFluidTypes.SOYMILK.get());
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		}, TofuFluids.SOYMILK.get());
+		event.registerFluid(new IClientFluidExtensions() {
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
 				fluidFogColor.set(new Vector4f(156 / 255F, 145 / 255F, 78 / 255F, 1F));
@@ -268,8 +247,8 @@ public class ClientRegistrar {
 				fogData.environmentalEnd = 5.0F;
 			}
 
-		}, TofuFluidTypes.SOYMILK_HELL.get());
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		}, TofuFluids.SOYMILK_HELL.get());
+		event.registerFluid(new IClientFluidExtensions() {
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
 				fluidFogColor.set(new Vector4f(78 / 255F, 145 / 255F, 156 / 255F, 1F));
@@ -280,8 +259,8 @@ public class ClientRegistrar {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 5.0F;
 			}
-		}, TofuFluidTypes.SOYMILK_SOUL.get());
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		}, TofuFluids.SOYMILK_SOUL.get());
+		event.registerFluid(new IClientFluidExtensions() {
 
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
@@ -293,9 +272,9 @@ public class ClientRegistrar {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 3.0F;
 			}
-		}, TofuFluidTypes.SOYSAUCE.get());
+		}, TofuFluids.SOYSAUCE.get());
 
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		event.registerFluid(new IClientFluidExtensions() {
 
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
@@ -307,9 +286,9 @@ public class ClientRegistrar {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 6.0F;
 			}
-		}, TofuFluidTypes.BITTERN.get());
+		}, TofuFluids.BITTERN.get());
 
-		event.registerFluidType(new IClientFluidTypeExtensions() {
+		event.registerFluid(new IClientFluidExtensions() {
 			private static final Identifier TEXTURE_STILL = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/doubanjiang");
 			private static final Identifier TEXTURE_FLOW = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/doubanjiang_flow");
 
@@ -323,36 +302,20 @@ public class ClientRegistrar {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 3.0F;
 			}
-		}, TofuFluidTypes.DOUBANJIANG.get());
+		}, TofuFluids.DOUBANJIANG.get());
 	}
 
 	@SubscribeEvent
 	public static void screenEvent(RegisterFluidModelsEvent event) {
-		event.register(BITTERN_MODEL, TofuFluids.BITTERN.get(), TofuFluids.BITTERN_FLOW.get());
-		event.register(SOYMILK_MODEL, TofuFluids.SOYMILK.get(), TofuFluids.SOYMILK_FLOW.get());
-		event.register(SOYMILK_HELL_MODEL, TofuFluids.SOYMILK_HELL.get(), TofuFluids.SOYMILK_HELL_FLOW.get());
-		event.register(SOYMILK_SOUL_MODEL, TofuFluids.SOYMILK_SOUL.get(), TofuFluids.SOYMILK_SOUL_FLOW.get());
-		event.register(DOUBANJIANG_MODEL, TofuFluids.DOUBANJIANG.get(), TofuFluids.DOUBANJIANG_FLOW.get());
-		event.register(SOYSAUCE_MODEL, TofuFluids.SOYSAUCE.get(), TofuFluids.SOYSAUCE_FLOW.get());
-		event.register(CRIMSON_MODEL, TofuFluids.CRIMSON.get(), TofuFluids.FLOWING_CRIMSON.get());
-		event.register(WARPED_MODEL, TofuFluids.WARPED.get(), TofuFluids.FLOWING_WARPED.get());
+		event.register(TofuFluids.BITTERN.get(), BITTERN_MODEL);
+		event.register(TofuFluids.SOYMILK.get(), SOYMILK_MODEL);
+		event.register(TofuFluids.SOYMILK_HELL.get(), SOYMILK_HELL_MODEL);
+		event.register(TofuFluids.SOYMILK_SOUL.get(), SOYMILK_SOUL_MODEL);
+		event.register(TofuFluids.DOUBANJIANG.get(), DOUBANJIANG_MODEL);
+		event.register(TofuFluids.SOYSAUCE.get(), SOYSAUCE_MODEL);
+		event.register(TofuFluids.CRIMSON.get(), CRIMSON_MODEL);
+		event.register(TofuFluids.WARPED.get(), WARPED_MODEL);
 	}
-
-	@SubscribeEvent
-	public static void screenEvent(RegisterMenuScreensEvent event) {
-
-		event.register(TofuMenus.SALT_FURNACE.get(), SaltFurnaceScreen::new);
-		event.register(TofuMenus.TF_STORAGE.get(), TFStorageScreen::new);
-		event.register(TofuMenus.TF_OVEN.get(), TFOvenScreen::new);
-		event.register(TofuMenus.TF_CRAFTING_TABLE.get(), TfCraftingTableScreen::new);
-		event.register(TofuMenus.TOFU_POT.get(), TofuPotScreen::new);
-	}
-	@SubscribeEvent
-	public static void specialModelRender(RegisterSpecialModelRendererEvent event) {
-		event.register(Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "tofu_shield"), TofuShieldSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "tofunian_statue"), TofunianStatueSpecialRenderer.Unbaked.MAP_CODEC);
-	}
-
 
 	@SubscribeEvent
 	public static void registerColorBlock(RegisterColorHandlersEvent.BlockTintSources event) {
@@ -547,7 +510,7 @@ public class ClientRegistrar {
 					hudAccessor.tofucraft$getRandom().setSeed(gui.hud.getGuiTicks() * 312871L);
 
 					float displayOverallHealth = Math.max(lastOverallHealth, currentOverallHealth);
-					float displayRecoverHealth = Mth.clamp(Math.max(lastRecoverHealth, currentRecoverHealth), 0, maxDefaultHealth);
+					float displayRecoverHealth = Math.clamp(Math.max(lastRecoverHealth, currentRecoverHealth), 0, maxDefaultHealth);
 					int absorption = Mth.ceil(player.getAbsorptionAmount());
 
 					int healthRows = Mth.ceil((displayOverallHealth + absorption) / 2.0F / 10.0F);
@@ -618,7 +581,7 @@ public class ClientRegistrar {
 			}
 			int i = ARGB.white(timeInPortal);
 			TextureAtlasSprite textureatlassprite = minecraft.getModelManager().getBlockStateModelSet().get(TofuBlocks.TOFU_PORTAL.get().defaultBlockState()).particleMaterial().sprite();
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, textureatlassprite, 0, 0,
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, textureatlassprite, 0, 0,
 					guiGraphics.guiWidth(),
 					guiGraphics.guiHeight(),
 					i);

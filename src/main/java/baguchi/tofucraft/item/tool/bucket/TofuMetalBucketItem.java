@@ -46,7 +46,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -73,7 +72,7 @@ public class TofuMetalBucketItem extends Item {
 		var handler = itemAccess.oneByOne().getCapability(Capabilities.Fluid.ITEM);
 		if (handler != null && !handler.getResource(0).isEmpty()) {
 			try (var tx = Transaction.openRoot()) {
-				handler.extract(handler.getResource(0), FluidType.BUCKET_VOLUME, tx);
+				handler.extract(handler.getResource(0), 1000, tx);
 				tx.commit();
 				return ItemStackTemplate.fromNonEmptyStack(copy);
 			}
@@ -89,7 +88,7 @@ public class TofuMetalBucketItem extends Item {
 		if (!stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).isEmpty()) {
 			return Component.translatable(this.getDescriptionId() + ".entity", Component.translatable(getBucketedEntity(stack).map(EntityType::getDescriptionId).orElse("?")));
 		} else if (!stack.getOrDefault(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY).isEmpty()) {
-			return Component.translatable(this.getDescriptionId() + ".block", Component.translatable(stack.get(TofuDataComponents.STORED_FLUID).getFluidType().getDescriptionId()));
+			return Component.translatable(this.getDescriptionId() + ".block", Component.translatable(stack.get(TofuDataComponents.STORED_FLUID).getFluid().getDescriptionId()));
 		} else if (!stack.getOrDefault(TofuDataComponents.STORED_BLOCK, Blocks.AIR.defaultBlockState()).isAir()) {
 			return Component.translatable(this.getDescriptionId() + ".block", Component.translatable(stack.get(TofuDataComponents.STORED_BLOCK).getBlock().getDescriptionId()));
 		}
@@ -124,7 +123,7 @@ public class TofuMetalBucketItem extends Item {
 							level.gameEvent(player, GameEvent.FLUID_PICKUP, hitBlockPos);
 							ItemStack workBucket = stack.copyWithCount(1);
 							if (resultStack.getItem() instanceof BucketItem bucket && bucket.content != Fluids.EMPTY) {
-								workBucket.set(TofuDataComponents.STORED_FLUID, SimpleFluidContent.copyOf(new FluidStack(bucket.content, FluidType.BUCKET_VOLUME)));
+								workBucket.set(TofuDataComponents.STORED_FLUID, SimpleFluidContent.copyOf(new FluidStack(bucket.content, 1000)));
 							} else {
 								workBucket.set(TofuDataComponents.STORED_BLOCK, hitBlockState);
 							}
@@ -184,7 +183,7 @@ public class TofuMetalBucketItem extends Item {
 			var resourceHandler = createHandler(player, player.getUsedItemHand());
 			if (resourceHandler != null) {
 				try (var tx = Transaction.openRoot()) {
-					resourceHandler.extract(resourceHandler.getResource(0), FluidType.BUCKET_VOLUME, tx);
+					resourceHandler.extract(resourceHandler.getResource(0), 1000, tx);
 					tx.commit();
 					stack.remove(DataComponents.CONSUMABLE);
 					return stack;
@@ -232,13 +231,13 @@ public class TofuMetalBucketItem extends Item {
 		var handler = createHandler(player, hand);
 		try (var tx = Transaction.openRoot()) {
 			if (entity instanceof Cow cow && !cow.isBaby()) {
-				if (handler != null && handler.insert(FluidResource.of(NeoForgeMod.MILK.get()), FluidType.BUCKET_VOLUME, tx) > 0) {
+				if (handler != null && handler.insert(FluidResource.of(NeoForgeMod.MILK.get()), 1000, tx) > 0) {
 					tx.commit();
 					player.playSound(SoundEvents.COW_MILK);
 					return InteractionResult.SUCCESS;
 				}
 			} else if (entity instanceof Goat goat && !goat.isBaby()) {
-				if (handler != null && handler.insert(FluidResource.of(NeoForgeMod.MILK.get()), FluidType.BUCKET_VOLUME, tx) > 0) {
+				if (handler != null && handler.insert(FluidResource.of(NeoForgeMod.MILK.get()), 1000, tx) > 0) {
 					tx.commit();
 					player.playSound(goat.isScreamingGoat() ? SoundEvents.GOAT_SCREAMING_MILK : SoundEvents.GOAT_MILK);
 					return InteractionResult.SUCCESS;
@@ -278,7 +277,7 @@ public class TofuMetalBucketItem extends Item {
 	}
 
 	private InteractionResult tryPlaceFluid(ItemStack stack, Level level, Player player, InteractionHand hand, TransactionContext context) {
-		if (stack.getOrDefault(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY).getAmount() < FluidType.BUCKET_VOLUME)
+		if (stack.getOrDefault(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY).getAmount() < 1000)
 			return InteractionResult.PASS;
 
 		var trace = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
