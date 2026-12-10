@@ -71,7 +71,7 @@ public class TFCraftingTableBlockEntity extends WorkerBaseBlockEntity implements
 	private static final int[] SLOTS_FOR_UP = new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8};
 	private static final int[] SLOTS_FOR_DOWN = new int[]{9};
 
-	protected final ContainerData dataAccess = new ContainerData() {
+	public final ContainerData dataAccess = new ContainerData() {
 		@Override
 		public int get(int p_221476_1_) {
 			switch (p_221476_1_) {

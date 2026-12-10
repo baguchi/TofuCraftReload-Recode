@@ -37,6 +37,7 @@ public class TofuDimensionTypes {
 				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(-4138753))
 				.set(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(ARGB.white(0.8F)))
 				.set(EnvironmentAttributes.CLOUD_HEIGHT, 192.33F)
+				.set(EnvironmentAttributes.HAS_SKY_OCCLUDER, true)
 				.set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(TofuMusics.TOFU_WORLD))
 				.set(EnvironmentAttributes.BED_RULE, BedRule.CAN_SLEEP_WHEN_DARK)
 				.set(EnvironmentAttributes.STRAW_BED_RULE, BedRule.DESTROY_ON_LEAVE)

@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class TofuEntityDatas {
-	public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATAS = DeferredRegister.create(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, TofuCraftReload.MODID);
+	public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATAS = DeferredRegister.create(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, TofuCraftReload.MODID);
 
 
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Holder<TofunianClothVariant>>> TOFUNIAN_CLOTH_VARIANT = ENTITY_DATAS.register("tofunian_cloth_variant", () -> EntityDataSerializer.forValueType(TofunianClothVariant.STREAM_CODEC));

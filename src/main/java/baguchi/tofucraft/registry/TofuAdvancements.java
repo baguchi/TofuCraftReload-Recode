@@ -8,13 +8,13 @@ import baguchi.tofucraft.advancements.NightmaresEchoTrigger;
 import baguchi.tofucraft.advancements.TofuPigPopTrigger;
 import baguchi.tofucraft.advancements.TooColdTrigger;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
 public class TofuAdvancements {
-	public static final DeferredRegister<CriterionTrigger<?>> CRITERIONS_REGISTER = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES, TofuCraftReload.MODID);
+	public static final DeferredRegister<CriterionTrigger<?>> CRITERIONS_REGISTER = DeferredRegister.create(Registries.TRIGGER_TYPE, TofuCraftReload.MODID);
 
 	public static final Supplier<ChiliDistractionTrigger> CHILI_DISTRACTION = CRITERIONS_REGISTER.register(ChiliDistractionTrigger.ID.getPath(), () -> new ChiliDistractionTrigger());
 	public static final Supplier<NarrowEscapeTrigger> NARROW_ESCAPE_TRIGGER = CRITERIONS_REGISTER.register(NarrowEscapeTrigger.ID.getPath(), () -> new NarrowEscapeTrigger());

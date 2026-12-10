@@ -12,11 +12,11 @@ import baguchi.tofucraft.client.render.blockentity.state.TofunianStateRenderStat
 import baguchi.tofucraft.registry.TofuBlockEntitys;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class TofuBlockEntityRenderers {
-	public static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITIES_RENDER_REGISTRY = new DeferredClientRegister.BlockEntityRenderers(TofuCraftReload.MODID);
+	public static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITIES_RENDER_REGISTRY = DependentDeferredRegister.createBlockEntityRenderers(TofuCraftReload.MODID);
 
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<TofuChestBlockEntity, ChestRenderState>> TOFU_CHEST = BLOCK_ENTITIES_RENDER_REGISTRY.registerRenderer(TofuBlockEntitys.TOFUCHEST, TofuChestRenderer::new);
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<FoodPlateBlockEntity, FoodPlateRenderState>> FOODPLATE = BLOCK_ENTITIES_RENDER_REGISTRY.registerRenderer(TofuBlockEntitys.FOODPLATE, FoodPlateRender::new);

@@ -3,7 +3,6 @@ package baguchi.tofucraft.registry;
 import baguchi.tofucraft.TofuCraftReload;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +20,7 @@ public class TofuPoiTypes {
 	private static final Set<BlockState> CAULDRONS = (Set) ImmutableList.of(Blocks.CAULDRON, Blocks.LAVA_CAULDRON, Blocks.WATER_CAULDRON, Blocks.POWDER_SNOW_CAULDRON).stream().flatMap((p_218093_) -> {
 		return p_218093_.getStateDefinition().getPossibleStates().stream();
 	}).collect(ImmutableSet.toImmutableSet());
-	public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(BuiltInRegistries.POINT_OF_INTEREST_TYPE, TofuCraftReload.MODID);
+	public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, TofuCraftReload.MODID);
 	public static final ResourceKey<PoiType> TOFU_CRAFTSMAN = createKey("tofu_craftsman");
 	public static final ResourceKey<PoiType> MORIJIO = createKey("morijio");
 	public static final ResourceKey<PoiType> TOFUNIAN_STATUE = createKey("tofunian_statue");

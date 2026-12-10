@@ -2,7 +2,6 @@ package baguchi.tofucraft.blockentity;
 
 import baguchi.tofucraft.block.TofuPotBlock;
 import baguchi.tofucraft.blockentity.fluid.FluidContainer;
-import baguchi.tofucraft.inventory.TofuPotMenu;
 import baguchi.tofucraft.recipe.TofuPotRecipe;
 import baguchi.tofucraft.registry.TofuBlockEntitys;
 import baguchi.tofucraft.registry.TofuBlocks;
@@ -31,14 +30,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedItemContents;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.inventory.StackedContentsCompatible;
@@ -61,7 +57,7 @@ import java.util.Map;
 import java.util.Optional;
 
 
-public class TofuPotBlockEntity extends SyncedBlockEntity implements MenuProvider, Nameable, RecipeCraftingHolder, Container, StackedContentsCompatible {
+public class TofuPotBlockEntity extends SyncedBlockEntity implements Nameable, RecipeCraftingHolder, Container, StackedContentsCompatible {
 	private static final Codec<Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC = Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT);
 	private static final Codec<ResourceKey<Recipe<?>>> RECIPE_CODEC = ResourceKey.codec(Registries.RECIPE);
 
@@ -75,7 +71,7 @@ public class TofuPotBlockEntity extends SyncedBlockEntity implements MenuProvide
 	private int cookTimeTotal;
 	private Component customName;
 
-	protected final ContainerData cookingPotData;
+	public final ContainerData cookingPotData;
 	private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>> recipesUsed = new Reference2IntOpenHashMap<>();
 
 	private final RecipeManager.CachedCheck<CraftingInput, TofuPotRecipe> quickCheck;
@@ -347,12 +343,6 @@ public class TofuPotBlockEntity extends SyncedBlockEntity implements MenuProvide
 	public Component getCustomName() {
 		return customName;
 	}
-
-	@Override
-	public AbstractContainerMenu createMenu(int id, Inventory player, Player entity) {
-		return new TofuPotMenu(id, player, this, cookingPotData);
-	}
-
 
 	@Override
 	public CompoundTag getUpdateTag(HolderGetter.Provider p_324313_) {

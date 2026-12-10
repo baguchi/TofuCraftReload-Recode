@@ -5,7 +5,7 @@ import baguchi.tofucraft.data.resources.TofuTradeSets;
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Predicate;
 
 public class TofuProfessions {
-	public static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(BuiltInRegistries.VILLAGER_PROFESSION, TofuCraftReload.MODID);
+	public static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, TofuCraftReload.MODID);
 
 	public static final DeferredHolder<VillagerProfession, VillagerProfession> TOFU_CRAFTSMAN = register("tofu_craftsman", TofuPoiTypes.TOFU_CRAFTSMAN, SoundEvents.VILLAGER_WORK_LEATHERWORKER,
 			Int2ObjectMap.ofEntries(

@@ -28,7 +28,6 @@ import baguchi.tofucraft.entity.projectile.ZundaBuster;
 import baguchi.tofucraft.entity.tofunian.Tofunian;
 import baguchi.tofucraft.entity.tofunian.TravelerTofunian;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -54,7 +53,7 @@ import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = TofuCraftReload.MODID)
 public class TofuEntityTypes {
-	public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, TofuCraftReload.MODID);
+	public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, TofuCraftReload.MODID);
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Tofunian>> TOFUNIAN = ENTITIES.register("tofunian", () -> EntityType.Builder.of(Tofunian::new, MobCategory.CREATURE)
 			.sized(0.6F, 1.2F).eyeHeight(1.2F * 0.8F).clientTrackingRange(10).passengerAttachments(1.2F).ridingOffset(-0.3F).build(prefix("tofunian")));

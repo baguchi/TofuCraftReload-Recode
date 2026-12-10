@@ -13,11 +13,11 @@ import baguchi.tofucraft.inventory.TFStorageMenu;
 import baguchi.tofucraft.inventory.TofuPotMenu;
 import baguchi.tofucraft.registry.TofuMenus;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class TofuMenuScreens {
-	public static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(TofuCraftReload.MODID);
+	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(TofuCraftReload.MODID);
 	public static final DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.ScreenConstructor<SaltFurnaceMenu, SaltFurnaceScreen>> SALT_FURNACE = MENU_SCREENS.registerScreen(TofuMenus.SALT_FURNACE, SaltFurnaceScreen::new);
 	public static final DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.ScreenConstructor<TFStorageMenu, TFStorageScreen>> TF_STORAGE = MENU_SCREENS.registerScreen(TofuMenus.TF_STORAGE, TFStorageScreen::new);
 	public static final DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.ScreenConstructor<TFOvenMenu, TFOvenScreen>> TF_OVEN = MENU_SCREENS.registerScreen(TofuMenus.TF_OVEN, TFOvenScreen::new);

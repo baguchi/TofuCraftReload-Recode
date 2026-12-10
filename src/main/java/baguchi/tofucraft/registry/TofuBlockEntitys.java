@@ -12,7 +12,7 @@ import baguchi.tofucraft.blockentity.tfenergy.TFOvenBlockEntity;
 import baguchi.tofucraft.blockentity.tfenergy.TFSaturatorBlockEntity;
 import baguchi.tofucraft.blockentity.tfenergy.TFStorageBlockEntity;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.util.datafix.fixes.References;
@@ -27,7 +27,7 @@ import java.util.Objects;
 import java.util.Set;
 
 public class TofuBlockEntitys {
-	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, TofuCraftReload.MODID);
+	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TofuCraftReload.MODID);
 
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<? extends TofuChestBlockEntity>> TOFUCHEST = register("tofuchest", TofuChestBlockEntity::new, TofuBlocks.TOFUCHEST);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<? extends SaltFurnaceBlockEntity>> SALT_FURNACE = register("salt_furnace", SaltFurnaceBlockEntity::new, TofuBlocks.SALT_FURNACE);

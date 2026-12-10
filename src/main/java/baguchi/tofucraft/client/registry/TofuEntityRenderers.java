@@ -57,11 +57,11 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class TofuEntityRenderers {
-	public static final DeferredClientRegister.EntityRenderers ENTITIES_RENDER_REGISTRY = new DeferredClientRegister.EntityRenderers(TofuCraftReload.MODID);
+	public static final DependentDeferredRegister.EntityRenderers ENTITIES_RENDER_REGISTRY = DependentDeferredRegister.createEntityRenderers(TofuCraftReload.MODID);
 
 	public static final DeferredHolder<EntityRendererProvider<?>, EntityRendererProvider<TofuCow>> TOFU_COW = ENTITIES_RENDER_REGISTRY.registerRenderer(TofuEntityTypes.TOFU_COW, TofuCowRenderer::new);
 	public static final DeferredHolder<EntityRendererProvider<?>, EntityRendererProvider<TofuPig>> TOFU_PIG = ENTITIES_RENDER_REGISTRY.registerRenderer(TofuEntityTypes.TOFU_PIG, TofuPigRenderer::new);

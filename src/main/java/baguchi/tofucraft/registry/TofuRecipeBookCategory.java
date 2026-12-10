@@ -1,13 +1,13 @@
 package baguchi.tofucraft.registry;
 
 import baguchi.tofucraft.TofuCraftReload;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class TofuRecipeBookCategory {
-	public static final DeferredRegister<RecipeBookCategory> RECIPE_CATEGORY_REGISTER = DeferredRegister.create(BuiltInRegistries.RECIPE_BOOK_CATEGORY, TofuCraftReload.MODID);
+	public static final DeferredRegister<RecipeBookCategory> RECIPE_CATEGORY_REGISTER = DeferredRegister.create(Registries.RECIPE_BOOK_CATEGORY, TofuCraftReload.MODID);
 
 	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> COOKING_FAST_FOODS = register("cooking_fast_foods");
 	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> COOKING_MEALS = register("cooking_meals");

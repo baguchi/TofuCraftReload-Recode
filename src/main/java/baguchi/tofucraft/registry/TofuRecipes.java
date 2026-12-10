@@ -12,7 +12,7 @@ import baguchi.tofucraft.recipe.TFShapedRecipe;
 import baguchi.tofucraft.recipe.TFShapelessRecipe;
 import baguchi.tofucraft.recipe.TofuPotRecipe;
 import baguchi.tofucraft.recipe.TofuPotShapelessRecipe;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -21,9 +21,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public class TofuRecipes {
-	public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, TofuCraftReload.MODID);
+	public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, TofuCraftReload.MODID);
 
-	public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, TofuCraftReload.MODID);
+	public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, TofuCraftReload.MODID);
 
 	public static final Supplier<RecipeType<HardenRecipe>> RECIPETYPE_HARDER = RECIPE_TYPES.register("harder", () -> RecipeType.simple(TofuCraftReload.prefix("harder")));
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<HardenRecipe>> RECIPE_HARDER = RECIPE_SERIALIZERS.register("harder", () -> HardenSerializer.SERIALIZER);

@@ -8,7 +8,6 @@ import baguchi.tofucraft.fluid.SoyMilkFluid;
 import baguchi.tofucraft.fluid.SoyMilkHellFluid;
 import baguchi.tofucraft.fluid.SoyMilkSoulFluid;
 import baguchi.tofucraft.fluid.SoysauceFluid;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class TofuFluids {
-	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, TofuCraftReload.MODID);
+	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, TofuCraftReload.MODID);
 
 	public static final DeferredHolder<Fluid, FlowingFluid> SOYMILK = FLUIDS.register("soymilk", () -> new SoyMilkFluid(Fluid.Properties.of()
 			.bucketItem(TofuItems.SOYMILK_BUCKET.key())

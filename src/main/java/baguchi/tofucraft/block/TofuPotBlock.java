@@ -1,9 +1,11 @@
 package baguchi.tofucraft.block;
 
 import baguchi.tofucraft.blockentity.TofuPotBlockEntity;
+import baguchi.tofucraft.inventory.TofuPotMenu;
 import baguchi.tofucraft.registry.TofuBlockEntitys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -11,7 +13,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -59,7 +63,13 @@ public class TofuPotBlock extends BaseEntityBlock {
 		if (!level.isClientSide()) {
 			if (tileEntity instanceof TofuPotBlockEntity cookingPotEntity) {
 
-				player.openMenu(cookingPotEntity, pos);
+				player.openMenu(new SimpleMenuProvider((windowId, inventory, p) -> new TofuPotMenu(windowId, p.getInventory(), cookingPotEntity, cookingPotEntity.cookingPotData), cookingPotEntity.getDisplayName()) {
+					@Override
+					public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+						super.writeClientSideData(menu, buffer);
+						buffer.writeBlockPos(cookingPotEntity.getBlockPos());
+					}
+				});
 			}
 			return InteractionResult.SUCCESS;
 		}

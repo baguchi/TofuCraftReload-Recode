@@ -1,12 +1,16 @@
 package baguchi.tofucraft.block.tfenergy;
 
 import baguchi.tofucraft.blockentity.tfenergy.TFCraftingTableBlockEntity;
+import baguchi.tofucraft.inventory.TFCraftingTableMenu;
 import baguchi.tofucraft.registry.TofuBlockEntitys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -47,13 +51,19 @@ public class TFCraftingTableBlock extends TFBaseEntityBlock {
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState p_307454_, Level p_307255_, BlockPos p_307303_, Player p_307670_, BlockHitResult p_307546_) {
-		if (p_307255_.isClientSide()) {
+	protected InteractionResult useWithoutItem(BlockState p_307454_, Level level, BlockPos pos, Player player, BlockHitResult p_307546_) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		} else {
-			BlockEntity blockentity = p_307255_.getBlockEntity(p_307303_);
-			if (blockentity instanceof TFCraftingTableBlockEntity) {
-				p_307670_.openMenu((TFCraftingTableBlockEntity) blockentity, p_307303_);
+			BlockEntity blockentity = level.getBlockEntity(pos);
+			if (blockentity instanceof TFCraftingTableBlockEntity tfCraftingTableBlock) {
+				player.openMenu(new SimpleMenuProvider((windowId, inventory, p) -> new TFCraftingTableMenu(windowId, p.getInventory(), tfCraftingTableBlock, tfCraftingTableBlock.dataAccess), tfCraftingTableBlock.getDisplayName()) {
+					@Override
+					public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+						super.writeClientSideData(menu, buffer);
+						buffer.writeBlockPos(tfCraftingTableBlock.getBlockPos());
+					}
+				});
 			}
 
 			return InteractionResult.CONSUME;
