@@ -1,0 +1,11 @@
+[
+  {
+    "type": "tofucraft:tofu_metal_bucket"
+  },
+  {
+    "type": "minecraft:empty_bucket"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]
