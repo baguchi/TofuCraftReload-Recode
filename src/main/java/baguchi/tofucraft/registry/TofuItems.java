@@ -3,6 +3,7 @@ package baguchi.tofucraft.registry;
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.api.tfenergy.TFEnergyData;
 import baguchi.tofucraft.data.generator.tags.TofuCustomTags;
+import baguchi.tofucraft.data.resources.TofuDispenseBehaviors;
 import baguchi.tofucraft.item.ApricotItem;
 import baguchi.tofucraft.item.BugleItem;
 import baguchi.tofucraft.item.ChiliItem;
@@ -46,6 +47,7 @@ import baguchi.tofucraft.item.tool.ZundaMushroomOnAStickItem;
 import baguchi.tofucraft.item.tool.bucket.TofuMetalBucketItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -112,9 +114,9 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> TOFU_MINCED = ITEMS.registerItem("tofu_minced", (properties) -> new Item((properties).food(TofuFoods.TOFU).compostable(ContextIntProviders.COMPOSTABLE_LOW)));
 
 
-	public static final DeferredHolder<Item, Item> BITTERN_BOTTLE = ITEMS.registerItem("bittern_bottle", (properties) -> new Item((properties).craftRemainder(Items.GLASS_BOTTLE)));
-	public static final DeferredHolder<Item, Item> CRIMSON_BOTTLE = ITEMS.registerItem("crimson_fluid_bottle", (properties) -> new Item((properties).craftRemainder(Items.GLASS_BOTTLE)));
-	public static final DeferredHolder<Item, Item> WARPED_BOTTLE = ITEMS.registerItem("warped_fluid_bottle", (properties) -> new Item((properties).craftRemainder(Items.GLASS_BOTTLE)));
+	public static final DeferredHolder<Item, Item> BITTERN_BOTTLE = ITEMS.registerItem("bittern_bottle", (properties) -> new Item((properties).dispensed(TofuDispenseBehaviors.BITTERN).craftRemainder(Items.GLASS_BOTTLE)));
+	public static final DeferredHolder<Item, Item> CRIMSON_BOTTLE = ITEMS.registerItem("crimson_fluid_bottle", (properties) -> new Item((properties).dispensed(TofuDispenseBehaviors.BITTERN).craftRemainder(Items.GLASS_BOTTLE)));
+	public static final DeferredHolder<Item, Item> WARPED_BOTTLE = ITEMS.registerItem("warped_fluid_bottle", (properties) -> new Item((properties).dispensed(TofuDispenseBehaviors.BITTERN).craftRemainder(Items.GLASS_BOTTLE)));
 	public static final DeferredHolder<Item, Item> SHROOM_BOTTLE = ITEMS.registerItem("shroom_bottle", (properties) -> new Item((properties).craftRemainder(Items.GLASS_BOTTLE)));
 	public static final DeferredHolder<Item, Item> SALT = ITEMS.registerItem("salt", Item::new);
 	public static final DeferredHolder<Item, Item> SEEDS_SOYBEANS = ITEMS.registerItem("seeds_soybeans", (properties) -> new DoubleUsageSeedItem(TofuBlocks.SOYBEAN, TofuBlocks.SPROUTS, (properties.compostable(ContextIntProviders.COMPOSTABLE_LOW))));
@@ -286,17 +288,17 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> SOY_CHOCOLATE = ITEMS.registerItem("soy_chocolate", (properties) -> new Item((properties).food(TofuFoods.SOY_CHOCOLATE)));
 	public static final DeferredHolder<Item, Item> TOFUNIAN_SOY_CHOCOLATE = ITEMS.registerItem("tofunian_soy_chocolate", (properties) -> new Item((properties).food(TofuFoods.SOY_CHOCOLATE)));
 
-	public static final DeferredHolder<Item, Item> SOYMILK_BUCKET = ITEMS.registerItem("soymilk_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> SOYMILK_NETHER_BUCKET = ITEMS.registerItem("soymilk_nether_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK_HELL.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> SOYMILK_SOUL_BUCKET = ITEMS.registerItem("soymilk_soul_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK_SOUL.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> SOYMILK_BUCKET = ITEMS.registerItem("soymilk_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> SOYMILK_NETHER_BUCKET = ITEMS.registerItem("soymilk_nether_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK_HELL.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> SOYMILK_SOUL_BUCKET = ITEMS.registerItem("soymilk_soul_bucket", (properties) -> new BucketItem(TofuFluids.SOYMILK_SOUL.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
 
-	public static final DeferredHolder<Item, Item> TOFUFISH_BUCKET = ITEMS.registerItem("tofufish_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> TOFUFISH_SOYMILK_BUCKET = ITEMS.registerItem("tofufish_soymilk_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), TofuFluids.SOYMILK.get(), SoundEvents.BUCKET_EMPTY_FISH, (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> TOFUFISH_SOYSAUCE_BUCKET = ITEMS.registerItem("tofufish_soysauce_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), TofuFluids.SOYSAUCE.get(), SoundEvents.BUCKET_EMPTY_FISH, (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> BITTERN_BUCKET = ITEMS.registerItem("bittern_bucket", (properties) -> new BucketItem(TofuFluids.BITTERN.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> SOYSAUCE_BUCKET = ITEMS.registerItem("soysauce_bucket", (properties) -> new BucketItem(TofuFluids.SOYSAUCE.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> DOUBANJIANG_BUCKET = ITEMS.registerItem("doubanjiang_bucket", (properties) -> new BucketItem(TofuFluids.DOUBANJIANG.value(), (properties).craftRemainder(Items.BUCKET).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> TOFU_METAL_BUCKET = ITEMS.registerItem("tofu_metal_bucket", (properties) -> new TofuMetalBucketItem((properties.component(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY))));
+	public static final DeferredHolder<Item, Item> TOFUFISH_BUCKET = ITEMS.registerItem("tofufish_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> TOFUFISH_SOYMILK_BUCKET = ITEMS.registerItem("tofufish_soymilk_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), TofuFluids.SOYMILK.get(), SoundEvents.BUCKET_EMPTY_FISH, (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> TOFUFISH_SOYSAUCE_BUCKET = ITEMS.registerItem("tofufish_soysauce_bucket", (properties) -> new MobBucketItem(TofuEntityTypes.TOFU_FISH.get(), TofuFluids.SOYSAUCE.get(), SoundEvents.BUCKET_EMPTY_FISH, (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> BITTERN_BUCKET = ITEMS.registerItem("bittern_bucket", (properties) -> new BucketItem(TofuFluids.BITTERN.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> SOYSAUCE_BUCKET = ITEMS.registerItem("soysauce_bucket", (properties) -> new BucketItem(TofuFluids.SOYSAUCE.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> DOUBANJIANG_BUCKET = ITEMS.registerItem("doubanjiang_bucket", (properties) -> new BucketItem(TofuFluids.DOUBANJIANG.value(), (properties).dispensed(DispenseBehaviorIds.FILLED_BUCKET).craftRemainder(Items.BUCKET).stacksTo(1)));
+	public static final DeferredHolder<Item, Item> TOFU_METAL_BUCKET = ITEMS.registerItem("tofu_metal_bucket", (properties) -> new TofuMetalBucketItem((properties.dispensed(TofuDispenseBehaviors.TOFU_METAL_BUCKET).component(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY))));
 
 	public static final DeferredHolder<Item, Item> PUDDING = ITEMS.registerItem("pudding", (properties) -> new Item((properties).stacksTo(16).food(TofuFoods.PUDDING).usingConvertsTo(TofuItems.GLASS_BOWL.get())));
 	public static final DeferredHolder<Item, Item> PUDDING_SOYMILK = ITEMS.registerItem("pudding_soymilk", (properties) -> new Item((properties).stacksTo(16).food(TofuFoods.PUDDING_SOYMILK).usingConvertsTo(TofuItems.GLASS_BOWL.get())));
@@ -432,16 +434,16 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> ROLLINGPIN = ITEMS.registerItem("rollingpin", (properties) -> new RollingPinItem((properties)));
 
 	public static final DeferredHolder<Item, Item> BUGLE = ITEMS.registerItem("bugle", (properties) -> new BugleItem((properties).stacksTo(1)));
-	public static final DeferredHolder<Item, Item> TOFUSCOOP = ITEMS.registerItem("tofuscoop", (properties) -> new TofuScoopItem((properties).stacksTo(1).durability(364)));
+	public static final DeferredHolder<Item, Item> TOFUSCOOP = ITEMS.registerItem("tofuscoop", (properties) -> new TofuScoopItem((properties).dispensed(TofuDispenseBehaviors.TOFU_SCOOP).stacksTo(1).durability(364)));
 	public static final DeferredHolder<Item, Item> TOFUSTICK = ITEMS.registerItem("tofustick", (properties) -> new TofuStickItem((properties).stacksTo(1).rarity(Rarity.UNCOMMON).durability(264).requiredFeatures(TofuCraftReload.EXPERIMENTAL)));
-	public static final DeferredHolder<Item, Item> FUKUMAME = ITEMS.registerItem("fukumame", (properties) -> new FukumameItem((properties).stacksTo(1).enchantable(3).durability(64)));
-	public static final DeferredHolder<Item, Item> NETHER_FUKUMAME = ITEMS.registerItem("nether_fukumame", (properties) -> new NetherFukumameItem((properties).stacksTo(1).enchantable(3).durability(64)));
-	public static final DeferredHolder<Item, Item> INFERNO_NETHER_FUKUMAME = ITEMS.registerItem("inferno_nether_fukumame", (properties) -> new InfernoNetherFukumameItem((properties).stacksTo(1).enchantable(3).durability(64)));
+	public static final DeferredHolder<Item, Item> FUKUMAME = ITEMS.registerItem("fukumame", (properties) -> new FukumameItem((properties).dispensed(TofuDispenseBehaviors.FUKUMAME).stacksTo(1).enchantable(3).durability(64)));
+	public static final DeferredHolder<Item, Item> NETHER_FUKUMAME = ITEMS.registerItem("nether_fukumame", (properties) -> new NetherFukumameItem((properties).dispensed(TofuDispenseBehaviors.FUKUMAME).stacksTo(1).enchantable(3).durability(64)));
+	public static final DeferredHolder<Item, Item> INFERNO_NETHER_FUKUMAME = ITEMS.registerItem("inferno_nether_fukumame", (properties) -> new InfernoNetherFukumameItem((properties).dispensed(TofuDispenseBehaviors.FUKUMAME).stacksTo(1).enchantable(3).durability(64)));
 
-	public static final DeferredHolder<Item, Item> SOUL_FUKUMAME = ITEMS.registerItem("soul_fukumame", (properties) -> new SoulFukumameItem((properties).stacksTo(1).enchantable(3).durability(64).rarity(Rarity.UNCOMMON)));
+	public static final DeferredHolder<Item, Item> SOUL_FUKUMAME = ITEMS.registerItem("soul_fukumame", (properties) -> new SoulFukumameItem((properties).dispensed(TofuDispenseBehaviors.FUKUMAME).stacksTo(1).enchantable(3).durability(64).rarity(Rarity.UNCOMMON)));
 
 	public static final DeferredHolder<Item, Item> ZUNDA_BOW = ITEMS.registerItem("zunda_bow", (properties) -> new ZundaBowItem((properties).rarity(Rarity.UNCOMMON).enchantable(3).durability(686).component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.tofucraft.zunda_bow.desc"))))));
-	public static final DeferredHolder<Item, Item> ZUNDA_ARROW = ITEMS.registerItem("zunda_arrow", (properties) -> new ZundaArrowItem((properties)));
+	public static final DeferredHolder<Item, Item> ZUNDA_ARROW = ITEMS.registerItem("zunda_arrow", (properties) -> new ZundaArrowItem((properties.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
 
 	public static final DeferredHolder<Item, Item> ZUNDAMUSHROOM_ON_A_STICK = ITEMS.registerItem("zundamushroom_on_a_stick", (properties) -> new ZundaMushroomOnAStickItem<>((properties).durability(25), TofuEntityTypes.TOFU_PIG, 7));
 

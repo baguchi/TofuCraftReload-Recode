@@ -18,6 +18,7 @@ import baguchi.tofucraft.data.loot.LootModifierProviderFactory;
 import baguchi.tofucraft.data.loot.TofuLootTableProvider;
 import baguchi.tofucraft.data.provider.TofuBlockStateProviders;
 import baguchi.tofucraft.data.resources.ModConfiguredFeatures;
+import baguchi.tofucraft.data.resources.TofuDispenseBehaviors;
 import baguchi.tofucraft.data.resources.TofuVillagerTrades;
 import baguchi.tofucraft.data.resources.TofunianTradeSets;
 import baguchi.tofucraft.data.resources.builder.TofuNoiseBuilder;
@@ -104,6 +105,7 @@ public class DataGenerators {
 				.add(Registries.VILLAGER_TRADE, TofuVillagerTrades::bootstrap)
 				.add(Registries.TRADE_SET, TofunianTradeSets::bootstrap)
 				.add(Registries.BLOCK_STATE_PROVIDER, TofuBlockStateProviders::bootstrap)
+				.add(Registries.DISPENSE_BEHAVIOR, TofuDispenseBehaviors::bootstrap)
 				.add(Registries.LOOT_TABLE, TofuLootTableProvider.create())
 				.add(Registries.ADVANCEMENT, TofuAdvancementGenerator.create())
 				.add(RecipeProvider.asBootstrap(CraftingGenerator::new));

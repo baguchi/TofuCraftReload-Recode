@@ -33,6 +33,7 @@ import baguchi.tofucraft.registry.TofuBlocks;
 import baguchi.tofucraft.registry.TofuChunkGenerators;
 import baguchi.tofucraft.registry.TofuCreativeModeTabs;
 import baguchi.tofucraft.registry.TofuDataComponents;
+import baguchi.tofucraft.registry.TofuDispenseBehaviorTypes;
 import baguchi.tofucraft.registry.TofuEffects;
 import baguchi.tofucraft.registry.TofuEntityDatas;
 import baguchi.tofucraft.registry.TofuEntityTypes;
@@ -124,6 +125,7 @@ public class TofuCraftReload {
 		TofuEntityTypes.ENTITIES.register(modBus);
 		TofuSensorTypes.SENSOR_TYPE.register(modBus);
 		TofuBlockEntitys.BLOCK_ENTITIES.register(modBus);
+		TofuDispenseBehaviorTypes.DISPENSE_BEHAVIORS.register(modBus);
 		TofuMenus.MENU_TYPES.register(modBus);
 		TofuEffects.MOB_EFFECTS.register(modBus);
 		TofuFluids.FLUIDS.register(modBus);
@@ -164,6 +166,7 @@ public class TofuCraftReload {
 		modContainer.registerConfig(ModConfig.Type.LOCAL, TofuConfig.COMMON_SPEC);
 		modBus.addListener(TofuCraftReload::modifyComponent);
 		modBus.addListener(TofuCraftReload::registerBETypes);
+
 	}
 
 	private static void registerBETypes(BlockEntityTypeAddBlocksEvent event) {

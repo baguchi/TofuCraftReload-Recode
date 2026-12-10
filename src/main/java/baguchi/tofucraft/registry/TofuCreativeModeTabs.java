@@ -682,10 +682,12 @@ public class TofuCreativeModeTabs {
 				if (!usedEntities.contains(type)) {
 					FluidStack stack = new FluidStack(((MobBucketItem) item).content, 1000);
 					Identifier id = EntityType.getKey(type);
-					event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, DataComponentPatch.builder()
-							.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(Util.make(new CompoundTag(), tag -> tag.putString("id", id.toString()))))
-							.set(TofuDataComponents.STORED_FLUID.get(), SimpleFluidContent.copyOf(stack)).build()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-					usedEntities.add(type);
+					if (!stack.is(TofuFluids.CRIMSON) && !stack.is(TofuFluids.WARPED)) {
+						event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, DataComponentPatch.builder()
+								.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(Util.make(new CompoundTag(), tag -> tag.putString("id", id.toString()))))
+								.set(TofuDataComponents.STORED_FLUID.get(), SimpleFluidContent.copyOf(stack)).build()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+						usedEntities.add(type);
+					}
 				}
 			}
 
@@ -699,12 +701,15 @@ public class TofuCreativeModeTabs {
 
 			for (Fluid fluid : BuiltInRegistries.FLUID.stream().filter(fluid -> fluid.isSource(fluid.defaultFluidState())).toList().reversed()) {
 				FluidStack stack = new FluidStack(fluid, 1000);
-				DataComponentPatch.Builder builder = DataComponentPatch.builder();
-				builder.set(TofuDataComponents.STORED_FLUID.get(), SimpleFluidContent.copyOf(stack));
-				if (stack.is(NeoForgeMod.MILK)) {
-					builder.set(DataComponents.CONSUMABLE, Consumables.MILK_BUCKET);
+				if (!stack.is(TofuFluids.CRIMSON) && !stack.is(TofuFluids.WARPED)) {
+
+					DataComponentPatch.Builder builder = DataComponentPatch.builder();
+					builder.set(TofuDataComponents.STORED_FLUID.get(), SimpleFluidContent.copyOf(stack));
+					if (stack.is(NeoForgeMod.MILK)) {
+						builder.set(DataComponents.CONSUMABLE, Consumables.MILK_BUCKET);
+					}
+					event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, builder.build()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 				}
-				event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, builder.build()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 			}
 		}
 	}

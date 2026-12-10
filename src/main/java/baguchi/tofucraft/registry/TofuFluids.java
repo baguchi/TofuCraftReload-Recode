@@ -130,7 +130,7 @@ public class TofuFluids {
 					.useCameraPositionForFogDetection()
 					.fallDistanceMultiplier(0.0F)
 					.dripstoneTransferProbability(0.17578125)
-					.pathfindable().applyExtendedWaterProperties();
+					.pathfindable();
 
 			helper.register(CRIMSON.getId(), new ModFlowingFluid(properties));
 		});
@@ -145,7 +145,7 @@ public class TofuFluids {
 					.useCameraPositionForFogDetection()
 					.fallDistanceMultiplier(0.0F)
 					.dripstoneTransferProbability(0.17578125)
-					.pathfindable().applyExtendedWaterProperties();
+					.pathfindable();
 
 			helper.register(WARPED.getId(), new ModFlowingFluid(properties));
 		});
