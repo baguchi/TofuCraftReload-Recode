@@ -38,11 +38,6 @@ public class TFStorageScreen extends AbstractContainerScreen<TFStorageMenu> {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
-	}
-
-	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
 

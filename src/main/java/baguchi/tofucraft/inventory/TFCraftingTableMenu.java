@@ -104,7 +104,7 @@ public class TFCraftingTableMenu extends RecipeBookMenu {
 	public ItemStack quickMoveStack(Player playerIn, int index) {
 		int indexMealDisplay = 6;
 		int indexContainerInput = 7;
-		int indexOutput = 8;
+		int indexOutput = 9;
 		int startPlayerInv = indexOutput + 1;
 		int endPlayerInv = startPlayerInv + 36;
 		ItemStack slotStackCopy = ItemStack.EMPTY;

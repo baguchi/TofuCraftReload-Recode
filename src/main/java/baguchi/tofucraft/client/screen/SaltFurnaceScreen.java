@@ -32,7 +32,6 @@ public class SaltFurnaceScreen extends AbstractContainerScreen<SaltFurnaceMenu> 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		super.extractRenderState(graphics);
-		this.extractRenderStateWithTooltipAndSubtitles(graphics);
 	}
 
 	@Override
