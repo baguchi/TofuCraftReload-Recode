@@ -18,7 +18,7 @@ public class StickFoodItemRender implements IClientItemExtensions {
 
 
 	@Override
-	public boolean applyForgeHandTransform(PoseStack poseStack, PlayerRenderState playerRenderState, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
+	public boolean applyCustomHandTransform(PoseStack poseStack, PlayerRenderState playerRenderState, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
 		if (playerRenderState.avatarRenderState.isUsingItem && playerRenderState.avatarRenderState.getMainHandItemStack().equals(itemInHand)) {
 			boolean flag2 = arm == HumanoidArm.RIGHT;
 			int i = flag2 ? 1 : -1;
@@ -43,7 +43,7 @@ public class StickFoodItemRender implements IClientItemExtensions {
 			return true;
 		}
 
-		return IClientItemExtensions.super.applyForgeHandTransform(poseStack, playerRenderState, arm, itemInHand, partialTick, equipProcess, swingProcess);
+		return IClientItemExtensions.super.applyCustomHandTransform(poseStack, playerRenderState, arm, itemInHand, partialTick, equipProcess, swingProcess);
 	}
 
 	private void applyEatTransform(PoseStack p_109331_, float p_109332_, HumanoidArm p_109333_, ItemStack p_109334_, Player p_346361_) {

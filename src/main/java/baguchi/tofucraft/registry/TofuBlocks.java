@@ -3,7 +3,6 @@ package baguchi.tofucraft.registry;
 import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.api.tfenergy.TFEnergyData;
 import baguchi.tofucraft.block.BagBlock;
-import baguchi.tofucraft.block.BurnableRotatedPillarBlock;
 import baguchi.tofucraft.block.CandleTofuCakeBlock;
 import baguchi.tofucraft.block.FallFoodBlock;
 import baguchi.tofucraft.block.KinuTofuBlock;
@@ -388,8 +387,8 @@ public class TofuBlocks {
 	public static final DeferredBlock<Block> SAPLING_APRICOT = register("sapling_apricot", (properties) -> new ApricotSaplingBlock(TofuTreeGrowers.APRICOT_TREE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING));
 	public static final DeferredBlock<Block> LEAVES_APRICOT = register("leaves_apricot", (properties) -> new ApricotLeavesBlock(properties), () -> BlockBehaviour.Properties.of().strength(0.2F).noOcclusion().isSuffocating((state, getter, pos) -> false).randomTicks().sound(BlockSoundSets.GRASS));
 
-	public static final DeferredBlock<RotatedPillarBlock> SPROUT_STEM = register("sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
-	public static final DeferredBlock<RotatedPillarBlock> YELLOW_SPROUT_STEM = register("yellow_sprout_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> SPROUT_STEM = register("sprout_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> YELLOW_SPROUT_STEM = register("yellow_sprout_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
 	public static final DeferredBlock<Block> SPROUT_PLANKS = register("sprout_planks", Block::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> SPROUT_PLANKS_STAIR = register("sprout_stair", (properties) -> new StairBlock(SPROUT_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(SPROUT_PLANKS.get()));
@@ -408,7 +407,7 @@ public class TofuBlocks {
 			"sprout_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
 
-	public static final DeferredBlock<RotatedPillarBlock> LEEK_GREEN_STEM = register("leek_green_stem", (properties) -> new BurnableRotatedPillarBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> LEEK_GREEN_STEM = register("leek_green_stem", (properties) -> new RotatedPillarBlock(properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
 	public static final DeferredBlock<Block> LEEK_GREEN_PLANKS = register("leek_green_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> LEEK_GREEN_PLANKS_STAIR = register("leek_green_stair", (properties) -> new StairBlock(LEEK_GREEN_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(LEEK_GREEN_PLANKS.get()));
@@ -426,7 +425,7 @@ public class TofuBlocks {
 	public static final DeferredBlock<ShelfBlock> LEEK_GREEN_SHELF = register(
 			"leek_green_shelf", ShelfBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SHELF));
 
-	public static final DeferredBlock<RotatedPillarBlock> LEEK_STEM = register("leek_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> LEEK_STEM = register("leek_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 
 	public static final DeferredBlock<Block> LEEK_PLANKS = register("leek_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> LEEK_PLANKS_STAIR = register("leek_stair", (properties) -> new StairBlock(LEEK_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(LEEK_PLANKS.get()));
@@ -450,7 +449,7 @@ public class TofuBlocks {
 
 	public static final DeferredBlock<RotatedPillarBlock> ISHI_TOFU_STEM = register("ishi_tofu_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.BASALT));
 
-	public static final DeferredBlock<RotatedPillarBlock> TOFU_STEM = register("tofu_stem", BurnableRotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
+	public static final DeferredBlock<RotatedPillarBlock> TOFU_STEM = register("tofu_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.STEM));
 	public static final DeferredBlock<Block> TOFU_STEM_PLANKS = register("tofu_stem_planks", Block::new, () -> BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(BlockSoundSets.NETHER_WOOD));
 	public static final DeferredBlock<StairBlock> TOFU_STEM_PLANKS_STAIR = register("tofu_stem_stair", (properties) -> new StairBlock(TOFU_STEM_PLANKS.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofFullCopy(TOFU_STEM_PLANKS.get()));
 	public static final DeferredBlock<SlabBlock> TOFU_STEM_PLANKS_SLAB = register("tofu_stem_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(TOFU_STEM_PLANKS.get()));

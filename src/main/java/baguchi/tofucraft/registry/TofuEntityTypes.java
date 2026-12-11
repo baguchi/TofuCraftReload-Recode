@@ -68,7 +68,7 @@ public class TofuEntityTypes {
 			.sized(0.9F, 0.9F).eyeHeight(0.9F * 0.8F).requiredFeatures(TofuCraftReload.EXPERIMENTAL).build(prefix("tofu_pig")));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<TofuFish>> TOFU_FISH = ENTITIES.register("tofu_fish", () -> EntityType.Builder.of(TofuFish::new, MobCategory.WATER_AMBIENT)
-			.sized(0.5F, 0.35F).eyeHeight(0.3F).setTrackingRange(4).requiredFeatures(TofuCraftReload.EXPERIMENTAL).build(prefix("tofu_fish")));
+			.sized(0.5F, 0.35F).eyeHeight(0.3F).clientTrackingRange(4).requiredFeatures(TofuCraftReload.EXPERIMENTAL).build(prefix("tofu_fish")));
 	public static final DeferredHolder<EntityType<?>, EntityType<TofuGolem>> TOFU_GOLEM = ENTITIES.register("tofu_golem", () -> EntityType.Builder.of(TofuGolem::new, MobCategory.MISC)
 			.sized(0.8F, 0.9F).eyeHeight(0.9F * 0.55F).clientTrackingRange(10).fireImmune().build(prefix("tofu_golem")));
 

@@ -23,7 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.CustomizeHudOverlayEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -46,7 +46,7 @@ public class TofuClientEvents {
 	}
 
 	@SubscribeEvent
-	public static void onBossOverlay(CustomizeGuiOverlayEvent.BossEventProgress event) {
+	public static void onBossOverlay(CustomizeHudOverlayEvent.BossEventProgress event) {
 		Minecraft minecraft = Minecraft.getInstance();
 		int i = minecraft.getWindow().getGuiScaledWidth();
 		if (BOSS_BARS.containsKey(event.getBossEvent().getId())) {
