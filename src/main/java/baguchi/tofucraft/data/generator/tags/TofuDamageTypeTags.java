@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator.tags;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuDamageTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class TofuDamageTypeTags extends TagsProvider<DamageType> {
 
 	public TofuDamageTypeTags(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
-		super(output, Registries.DAMAGE_TYPE, future, TofuCraftReload.MODID);
+		super(output, Registries.DAMAGE_TYPE, future);
 	}
 
 	@Override

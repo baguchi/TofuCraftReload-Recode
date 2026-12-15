@@ -36,46 +36,38 @@ import baguchi.tofucraft.registry.TofuTimelines;
 import baguchi.tofucraft.registry.TofuTrimMaterials;
 import baguchi.tofucraft.registry.TofuWorldClocks;
 import baguchi.tofucraft.world.TofuMaterialRules;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-
-import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = TofuCraftReload.MODID)
 public class DataGenerators {
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
 		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
 
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
-		generator.addProvider(true, new LootModifierProviderFactory().create(event, lookupProvider));
-		generator.addProvider(true, new TofuModelData(packOutput));
-		generator.addProvider(true, new TofuEquipmentModelProvider(packOutput));
+		event.addProvider((output, registries) -> new LootModifierProviderFactory().create(output, registries));
+		event.addProvider((output, registries) -> new TofuModelData(output));
+		event.addProvider((output, registries) -> new TofuEquipmentModelProvider(output));
 
-		BlockTagsProvider blocktags = new TofuBlockTags(packOutput, lookupProvider);
-		generator.addProvider(true, blocktags);
-		generator.addProvider(true, new TofuItemTags(packOutput, lookupProvider, blocktags.contentsGetter()));
-		generator.addProvider(true, new TofuEntityTags(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuDamageTypeTags(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuEnchantTags(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.BannerPatternTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.TimelineTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.PoiTypeTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.ConfiguredFeatureTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.VillagerTradeTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuCustomTags.SoundEventTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuBiomeTags(packOutput, lookupProvider));
-		generator.addProvider(true, new FluidTagGenerator(packOutput, lookupProvider));
-		generator.addProvider(true, new TofuDataMapsProvider(packOutput, lookupProvider));
+		event.addProvider(TofuBlockTags::new);
+		event.addProvider(TofuItemTags::new);
+		event.addProvider(TofuEntityTags::new);
+		event.addProvider(TofuDamageTypeTags::new);
+		event.addProvider(TofuEnchantTags::new);
+		event.addProvider(TofuCustomTags.BannerPatternTagGenerator::new);
+		event.addProvider(TofuCustomTags.TimelineTagGenerator::new);
+		event.addProvider(TofuCustomTags.PoiTypeTagGenerator::new);
+		event.addProvider(TofuCustomTags.ConfiguredFeatureTagGenerator::new);
+		event.addProvider(TofuCustomTags.VillagerTradeTagGenerator::new);
+		event.addProvider(TofuCustomTags.SoundEventTagGenerator::new);
+		event.addProvider(TofuBiomeTags::new);
+		event.addProvider(FluidTagGenerator::new);
+		event.addProvider(TofuDataMapsProvider::new);
 	}
 
 	@SubscribeEvent

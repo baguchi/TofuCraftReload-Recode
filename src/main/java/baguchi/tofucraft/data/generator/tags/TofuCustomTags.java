@@ -33,7 +33,7 @@ public class TofuCustomTags {
 		public static final TagKey<BannerPattern> TOFUNIAN_BANNER_PATTERN = create("pattern_item/tofunian");
 
 		public BannerPatternTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.BANNER_PATTERN, provider, TofuCraftReload.MODID);
+			super(output, Registries.BANNER_PATTERN, provider);
 		}
 
 		private static TagKey<BannerPattern> create(String name) {
@@ -54,7 +54,7 @@ public class TofuCustomTags {
 	public static class TimelineTagGenerator extends TagsProvider<Timeline> {
 
 		public TimelineTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.TIMELINE, provider, TofuCraftReload.MODID);
+			super(output, Registries.TIMELINE, provider);
 		}
 
 
@@ -67,7 +67,7 @@ public class TofuCustomTags {
 	public static class PoiTypeTagGenerator extends TagsProvider<PoiType> {
 
 		public PoiTypeTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.POINT_OF_INTEREST_TYPE, provider, TofuCraftReload.MODID);
+			super(output, Registries.POINT_OF_INTEREST_TYPE, provider);
 		}
 
 		@Override
@@ -80,7 +80,7 @@ public class TofuCustomTags {
 	public static class ConfiguredFeatureTagGenerator extends TagsProvider<Feature> {
 
 		public ConfiguredFeatureTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.FEATURE, provider, TofuCraftReload.MODID);
+			super(output, Registries.FEATURE, provider);
 		}
 
 		@Override
@@ -92,7 +92,7 @@ public class TofuCustomTags {
 	public static class VillagerTradeTagGenerator extends TagsProvider<VillagerTrade> {
 
 		public VillagerTradeTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.VILLAGER_TRADE, provider, TofuCraftReload.MODID);
+			super(output, Registries.VILLAGER_TRADE, provider);
 		}
 
 		@Override
@@ -221,7 +221,7 @@ public class TofuCustomTags {
 	public static class SoundEventTagGenerator extends TagsProvider<SoundEvent> {
 
 		public SoundEventTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, Registries.SOUND_EVENT, provider, TofuCraftReload.MODID);
+			super(output, Registries.SOUND_EVENT, provider);
 		}
 
 		@Override

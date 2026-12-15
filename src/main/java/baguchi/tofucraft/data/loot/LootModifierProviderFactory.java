@@ -6,6 +6,7 @@ import baguchi.tofucraft.loot.ZundaModifier;
 import baguchi.tofucraft.registry.TofuLootTables;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Blocks;
@@ -17,18 +18,16 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class LootModifierProviderFactory {
 
-	public GlobalLootModifierProvider create(GatherDataEvent.Client event, CompletableFuture<HolderLookup.Provider> provider) {
+	public GlobalLootModifierProvider create(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
 		return new GlobalLootModifierProvider(
-				event.getGenerator().getPackOutput(),
-				provider,
-				TofuCraftReload.MODID
+				output,
+				provider
 		) {
 			@Override
 			protected void start() {

@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator.tags;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuEntityTypes;
 import baguchi.tofucraft.registry.TofuTags;
 import net.minecraft.core.HolderLookup;
@@ -13,8 +12,8 @@ import net.neoforged.neoforge.common.Tags;
 import java.util.concurrent.CompletableFuture;
 
 public class TofuEntityTags extends EntityTypeTagsProvider {
-	public TofuEntityTags(PackOutput p_256095_, CompletableFuture<HolderLookup.Provider> p_256572_) {
-		super(p_256095_, p_256572_, TofuCraftReload.MODID);
+	public TofuEntityTags(PackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
+		super(output, completableFuture);
 	}
 
 	@SuppressWarnings("unchecked")

@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator.tags;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuBlocks;
 import baguchi.tofucraft.registry.TofuTags;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class TofuBlockTags extends BlockTagsProvider {
 	public TofuBlockTags(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, lookupProvider, TofuCraftReload.MODID);
+		super(packOutput, lookupProvider);
 	}
 
 	@Override

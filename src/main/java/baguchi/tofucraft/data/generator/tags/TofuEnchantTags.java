@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator.tags;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuEnchantments;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -12,8 +11,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import java.util.concurrent.CompletableFuture;
 
 public class TofuEnchantTags extends EnchantmentTagsProvider {
-	public TofuEnchantTags(PackOutput p_341093_, CompletableFuture<HolderLookup.Provider> p_341136_) {
-		super(p_341093_, p_341136_, TofuCraftReload.MODID);
+	public TofuEnchantTags(PackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
+		super(output, completableFuture);
 	}
 
 	@Override

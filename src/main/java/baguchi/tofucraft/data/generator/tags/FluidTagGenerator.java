@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator.tags;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuFluids;
 import baguchi.tofucraft.registry.TofuTags;
 import net.minecraft.core.HolderLookup;
@@ -11,8 +10,8 @@ import net.minecraft.tags.FluidTags;
 import java.util.concurrent.CompletableFuture;
 
 public class FluidTagGenerator extends FluidTagsProvider {
-	public FluidTagGenerator(PackOutput p_256095_, CompletableFuture<HolderLookup.Provider> p_256572_) {
-		super(p_256095_, p_256572_, TofuCraftReload.MODID);
+	public FluidTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
+		super(output, completableFuture);
 	}
 
 	@SuppressWarnings("unchecked")

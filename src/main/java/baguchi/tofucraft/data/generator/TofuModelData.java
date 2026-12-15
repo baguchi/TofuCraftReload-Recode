@@ -1,6 +1,5 @@
 package baguchi.tofucraft.data.generator;
 
-import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.data.generator.models.TofuBlockModels;
 import baguchi.tofucraft.data.generator.models.TofuItemModels;
 import com.google.common.collect.Maps;
@@ -42,7 +41,7 @@ public class TofuModelData extends ModelProvider {
 	private final PackOutput.PathProvider modelPathProvider;
 
 	public TofuModelData(PackOutput packOutput) {
-		super(packOutput, TofuCraftReload.MODID);
+		super(packOutput);
 		this.blockStatePathProvider = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
 		this.itemInfoPathProvider = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
 		this.modelPathProvider = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models");

@@ -680,7 +680,7 @@ public class TofuCreativeModeTabs {
 			for (Item item : BuiltInRegistries.ITEM.stream().filter(item -> item instanceof MobBucketItem).toList().reversed()) {
 				EntityType<?> type = ((MobBucketItem) item).type;
 				if (!usedEntities.contains(type)) {
-					FluidStack stack = new FluidStack(((MobBucketItem) item).content, 1000);
+					FluidStack stack = new FluidStack(((MobBucketItem) item).getContent(), 1000);
 					Identifier id = EntityType.getKey(type);
 					if (!stack.is(TofuFluids.CRIMSON) && !stack.is(TofuFluids.WARPED)) {
 						event.insertAfter(TofuItems.TOFU_METAL_BUCKET.get().getDefaultInstance(), new ItemStack(TofuItems.TOFU_METAL_BUCKET, 1, DataComponentPatch.builder()

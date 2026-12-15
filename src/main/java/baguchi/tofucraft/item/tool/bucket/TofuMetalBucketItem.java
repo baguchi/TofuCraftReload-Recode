@@ -122,8 +122,8 @@ public class TofuMetalBucketItem extends Item {
 							bucketPickup.getPickupSound(hitBlockState).ifPresent(event -> player.playSound(event, 1.0F, 1.0F));
 							level.gameEvent(player, GameEvent.FLUID_PICKUP, hitBlockPos);
 							ItemStack workBucket = stack.copyWithCount(1);
-							if (resultStack.getItem() instanceof BucketItem bucket && bucket.content != Fluids.EMPTY) {
-								workBucket.set(TofuDataComponents.STORED_FLUID, SimpleFluidContent.copyOf(new FluidStack(bucket.content, 1000)));
+							if (resultStack.getItem() instanceof BucketItem bucket && bucket.getContent() != Fluids.EMPTY) {
+								workBucket.set(TofuDataComponents.STORED_FLUID, SimpleFluidContent.copyOf(new FluidStack(bucket.getContent(), 1000)));
 							} else {
 								workBucket.set(TofuDataComponents.STORED_BLOCK, hitBlockState);
 							}
@@ -247,7 +247,7 @@ public class TofuMetalBucketItem extends Item {
 				var workBucket = stack.copy();
 				var bucketStack = bucketable.getBucketItemStack();
 				if (bucketStack.getItem() instanceof BucketItem bucket) {
-					Fluid containedFluid = bucket.content;
+					Fluid containedFluid = bucket.getContent();
 					if (stack.getOrDefault(TofuDataComponents.STORED_FLUID, SimpleFluidContent.EMPTY).is(containedFluid)) {
 						entity.playSound(bucketable.getPickupSound(), 1.0F, 1.0F);
 						bucketable.saveToBucketTag(workBucket);

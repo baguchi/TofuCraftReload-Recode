@@ -99,6 +99,36 @@ public class TofuBlockItemTags {
 
 	public static TofuBlockItemTags.TofuCombinedAppender wrapForBlocks(final TagAppender<Block> appender) {
 		return new TofuBlockItemTags.TofuCombinedAppender() {
+			@Override
+			public BlockItemTagsProvider.CombinedAppender addAllOptional(Stream<BlockItemId> ids) {
+				ids.forEach(id -> appender.addOptional(id.block()));
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender addOptionalTag(BlockItemTagId id) {
+				appender.addOptionalTag(id.block());
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender replace(boolean value) {
+				appender.replace(value);
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender removeAll(Stream<BlockItemId> ids) {
+				ids.forEach(id -> appender.remove(id.block()));
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender removeTag(BlockItemTagId id) {
+				appender.remove(id.block());
+				return this;
+			}
+
 			public TofuBlockItemTags.TofuCombinedAppender addAll(Stream<BlockItemId> ids) {
 				appender.addAll(ids.map(BlockItemId::block));
 				return this;
@@ -120,6 +150,36 @@ public class TofuBlockItemTags {
 
 			public TofuBlockItemTags.TofuCombinedAppender addTag(BlockItemTagId id) {
 				appender.addTag(id.item());
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender addAllOptional(Stream<BlockItemId> ids) {
+				ids.forEach(id -> appender.addOptional(id.item()));
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender addOptionalTag(BlockItemTagId id) {
+				appender.addOptionalTag(id.item());
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender replace(boolean value) {
+				appender.replace(value);
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender removeAll(Stream<BlockItemId> ids) {
+				ids.forEach(id -> appender.remove(id.item()));
+				return this;
+			}
+
+			@Override
+			public BlockItemTagsProvider.CombinedAppender removeTag(BlockItemTagId id) {
+				appender.remove(id.item());
 				return this;
 			}
 		};

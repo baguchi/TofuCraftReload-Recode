@@ -1,10 +1,12 @@
 package baguchi.tofucraft.data.loot;
 
+import baguchi.tofucraft.TofuCraftReload;
 import baguchi.tofucraft.registry.TofuEntityTypes;
 import baguchi.tofucraft.registry.TofuItems;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.entity.CubeMobPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
@@ -21,7 +23,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
-import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class TofuEntityLootTables extends EntityLootSubProvider {
@@ -30,8 +31,8 @@ public class TofuEntityLootTables extends EntityLootSubProvider {
 	}
 
 	@Override
-	protected Stream<EntityType<?>> getKnownEntityTypes() {
-		return TofuEntityTypes.ENTITIES.getEntries().stream().map(Supplier::get);
+	protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+		return super.getKnownEntityTypes().filter((type) -> type.key().identifier().getNamespace().equals(TofuCraftReload.MODID));
 	}
 
 	@Override
