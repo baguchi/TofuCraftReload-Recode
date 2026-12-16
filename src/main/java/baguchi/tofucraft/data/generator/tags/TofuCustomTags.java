@@ -187,6 +187,7 @@ public class TofuCustomTags {
 			tag(TofuTags.TofunianTrade.TOFUNIAN_TRAVELER_UNCOMMON)
 					.add(TofuVillagerTrades.TOFUNIAN_SOY_WORKER_5_ZUNDA_RUBY_SOYMILK_STRAWBERRY)
 					.add(TofuVillagerTrades.TOFUNIAN_SOY_WORKER_5_ZUNDA_RUBY_SOYMILK_TEA)
+					.add(TofuVillagerTrades.TOFUNIAN_TREAVELER_ZUNDA_RUBY_SOYMILK_STRAWBERRY_SHGAKE)
 					.add(TofuVillagerTrades.TOFUNIAN_SMITH_5_ZUNDA_RUBY_ZUNDA_ARROW);
 
 

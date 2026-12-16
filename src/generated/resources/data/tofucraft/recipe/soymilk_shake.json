@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:milk/soy_milk",
+    "minecraft:glass_bottle",
+    "minecraft:egg",
+    "minecraft:sugar",
+    [
+      "minecraft:ice_ball",
+      "minecraft:ice"
+    ]
+  ],
+  "result": {
+    "id": "tofucraft:soymilk_shake"
+  }
+}

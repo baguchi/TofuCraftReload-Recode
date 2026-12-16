@@ -24,6 +24,7 @@ import baguchi.tofucraft.item.SeedAndRootItem;
 import baguchi.tofucraft.item.ShudofuBombItem;
 import baguchi.tofucraft.item.SoulFukumameItem;
 import baguchi.tofucraft.item.SoymilkBottleItem;
+import baguchi.tofucraft.item.SoymilkShakeItem;
 import baguchi.tofucraft.item.TFBatteryItem;
 import baguchi.tofucraft.item.TofuBookItem;
 import baguchi.tofucraft.item.UnstableZundamaItem;
@@ -244,6 +245,11 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> SOYMILK_HELL_BOTTLE = ITEMS.registerItem("soymilk_hell_bottle", (properties) -> new SoymilkBottleItem(MobEffects.FIRE_RESISTANCE, MobEffects.RESISTANCE, drinkItemProperties(properties)));
 	public static final DeferredHolder<Item, Item> SOYMILK_SOUL_BOTTLE = ITEMS.registerItem("soymilk_soul_bottle", (properties) -> new SoymilkBottleItem(MobEffects.ABSORPTION, MobEffects.HEALTH_BOOST, drinkItemProperties(properties)));
 	public static final DeferredHolder<Item, Item> SOYMILK_OMINOUS_BOTTLE = ITEMS.registerItem("soymilk_ominous_bottle", (properties) -> new Item(properties.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
+
+	public static final DeferredHolder<Item, Item> SOYMILK_SHAKE = ITEMS.registerItem("soymilk_shake", (properties) -> new SoymilkShakeItem(MobEffects.REGENERATION, MobEffects.HEALTH_BOOST, drinkItemProperties(properties)));
+	public static final DeferredHolder<Item, Item> SOYMILK_KINAKO_SHAKE = ITEMS.registerItem("soymilk_kinako_shake", (properties) -> new SoymilkShakeItem(MobEffects.SPEED, MobEffects.HASTE, drinkItemProperties(properties)));
+	public static final DeferredHolder<Item, Item> SOYMILK_STRAWBERRY_SHAKE = ITEMS.registerItem("soymilk_strawberry_shake", (properties) -> new SoymilkShakeItem(MobEffects.HASTE, MobEffects.SPEED, drinkItemProperties(properties).rarity(Rarity.UNCOMMON)));
+
 
 	public static final DeferredHolder<Item, Item> SOYMILK_PALE_BOTTLE = ITEMS.registerItem("soymilk_pale_bottle", (properties) -> new DescSoymilkBottleItem(MobEffects.RESISTANCE, MobEffects.REGENERATION, properties.stacksTo(16).food(TofuFoods.DRINK, TofuConsumables.SOYMILK_PALE).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE)));
 	public static final DeferredHolder<Item, Item> SOYMILK_PALE_GLOW_BOTTLE = ITEMS.registerItem("soymilk_pale_glow_bottle", (properties) -> new DescSoymilkBottleItem(MobEffects.REGENERATION, MobEffects.RESISTANCE, properties.stacksTo(16).food(TofuFoods.DRINK, TofuConsumables.SOYMILK_PALE_GLOW).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE)));

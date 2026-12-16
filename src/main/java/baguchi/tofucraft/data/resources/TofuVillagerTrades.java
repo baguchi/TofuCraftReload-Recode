@@ -96,6 +96,7 @@ public class TofuVillagerTrades {
 	public static final ResourceKey<VillagerTrade> TOFUNIAN_TREAVELER_SOYBEAN_ZUNDA_RUBY = resourceKey("tofunian_traveler/buying/soybean_zunda_ruby");
 	public static final ResourceKey<VillagerTrade> TOFUNIAN_TREAVELER_SOYMILK_ZUNDA_RUBY = resourceKey("tofunian_traveler/buying/soymilk_zunda_ruby");
 	public static final ResourceKey<VillagerTrade> TOFUNIAN_TREAVELER_EDAMAME_ZUNDA_RUBY = resourceKey("tofunian_traveler/buying/edamame_zunda_ruby");
+	public static final ResourceKey<VillagerTrade> TOFUNIAN_TREAVELER_ZUNDA_RUBY_SOYMILK_STRAWBERRY_SHGAKE = resourceKey("tofunian_traveler/selling/soymilk_strawberry_shake");
 
 
 	public static final ResourceKey<VillagerTrade> TOFU_CRAFTSMAN_1_SOYBEAN_EMERALD = resourceKey("tofunian_soy_worker/1/soybean_emerald");
@@ -416,6 +417,11 @@ public class TofuVillagerTrades {
 				context,
 				TOFUNIAN_TREAVELER_EDAMAME_ZUNDA_RUBY,
 				VillagerTrade.builder(new TradeCost(TofuItems.EDAMAME.get(), 24), new ItemStackTemplate(TofuItems.ZUNDARUBY), 4, 2, 0.05F).build()
+		);
+		register(
+				context,
+				TOFUNIAN_TREAVELER_ZUNDA_RUBY_SOYMILK_STRAWBERRY_SHGAKE,
+				VillagerTrade.builder(new TradeCost(TofuItems.ZUNDARUBY.get(), 3), new ItemStackTemplate(TofuItems.SOYMILK_STRAWBERRY_SHAKE, 4), 6, 2, 0.05F).build()
 		);
 
 		register(

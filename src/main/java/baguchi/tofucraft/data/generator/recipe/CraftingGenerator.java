@@ -1052,6 +1052,26 @@ public class CraftingGenerator extends CraftingDataHelper {
 				.unlockedBy("has_item", has(TofuItems.SOYMILK_BUCKET.get()))
 				.save(this.output);
 
+		ShapelessRecipeBuilder.shapeless(lookup, RecipeCategory.FOOD, TofuItems.SOYMILK_SHAKE.get())
+				.requires(TofuTags.Items.MILK_SOYMILK)
+				.requires(Items.GLASS_BOTTLE)
+				.requires(Items.EGG)
+				.requires(Items.SUGAR)
+				.requires(Ingredient.of(Items.ICE_BALL, Items.ICE))
+				.unlockedBy("has_item", has(TofuItems.SOYMILK_BUCKET.get()))
+				.save(this.output);
+		ShapelessRecipeBuilder.shapeless(lookup, RecipeCategory.FOOD, TofuItems.SOYMILK_KINAKO_SHAKE.get())
+				.requires(TofuTags.Items.MILK_SOYMILK)
+				.requires(Items.GLASS_BOTTLE)
+				.requires(Items.EGG)
+				.requires(Items.SUGAR)
+				.requires(TofuItems.KINAKO.get())
+				.requires(Ingredient.of(Items.ICE_BALL, Items.ICE))
+				.unlockedBy("has_item", has(TofuItems.SOYMILK_BUCKET.get()))
+				.save(this.output);
+
+
+
 		ShapelessRecipeBuilder.shapeless(lookup, RecipeCategory.FOOD, TofuItems.CRIMSON_BOTTLE.get(), 3)
 				.requires(TofuItems.SHROOM_BOTTLE.get())
 				.requires(Items.CRIMSON_FUNGUS)

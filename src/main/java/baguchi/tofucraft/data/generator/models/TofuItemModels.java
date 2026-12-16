@@ -162,6 +162,12 @@ public class TofuItemModels extends ItemModelGenerators {
 		this.generateFlatItem(TofuItems.SOYMILK_OMINOUS_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TofuItems.SOYMILK_PALE_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TofuItems.SOYMILK_PALE_GLOW_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
+
+		this.generateFlatItem(TofuItems.SOYMILK_SHAKE.get(), ModelTemplates.FLAT_ITEM);
+		this.generateFlatItem(TofuItems.SOYMILK_KINAKO_SHAKE.get(), ModelTemplates.FLAT_ITEM);
+		this.generateFlatItem(TofuItems.SOYMILK_STRAWBERRY_SHAKE.get(), ModelTemplates.FLAT_ITEM);
+
+
 		this.generateFlatItem(TofuItems.KINAKO_MANJU.get(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TofuItems.ZUNDA_MANJU.get(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TofuItems.NETHER_MANJU.get(), ModelTemplates.FLAT_ITEM);
