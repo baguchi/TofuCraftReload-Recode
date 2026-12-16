@@ -19,27 +19,26 @@ public class StickFoodItemRender implements IClientItemExtensions {
 
 	@Override
 	public boolean applyCustomHandTransform(PoseStack poseStack, PlayerRenderState playerRenderState, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
-		if (playerRenderState.avatarRenderState.isUsingItem && playerRenderState.avatarRenderState.getMainHandItemStack().equals(itemInHand)) {
+		if (playerRenderState.avatarRenderState.isUsingItem && playerRenderState.avatarRenderState.useItemHand.asArm(playerRenderState.avatarRenderState.mainArm) == arm && ItemStack.isSameItem(playerRenderState.avatarRenderState.getUseItemStackForArm(arm), itemInHand)) {
 			boolean flag2 = arm == HumanoidArm.RIGHT;
 			int i = flag2 ? 1 : -1;
-			float f = playerRenderState.avatarRenderState.ticksUsingItem;
+			float f = playerRenderState.avatarRenderState.ticksUsingItem / (32 / scale);
 
 			if (f < 0.8F) {
 				float f2 = Math.clamp(f + 0.2F, 0F, 1.0F);
-				poseStack.translate(0.0F, 0.0F, (1.0F - f2) * this.scale);
+				poseStack.translate(0.0F, 0.0F, (f2) * this.scale);
 			} else {
 				poseStack.translate(0.0F, 0.0F, -0.2F * this.scale);
 			}
 
 			float f3 = 1.0F - (float) Math.pow(f, 27.0);
 			poseStack.translate(0.1F, 0, 0);
-			poseStack.translate(f3 * i * -0.3F + i * 0.4F + -0.15F, 0.0F, -0.3F - 0.15F * i);
+			poseStack.translate(f3 * i * -0.3F + i * 0.4F + -0.15F, 0, -0.3F - 0.15F * i);
 			poseStack.rotateDegrees(Axis.YP, i * 45.0F);
 			poseStack.rotateDegrees(Axis.YP, 45.0F + 180);
 			poseStack.rotateDegrees(Axis.YP, i * 15.0F);
 			poseStack.rotateDegrees(Axis.ZN, i * 90.0F);
-			//this.applyItemArmTransform(poseStack, arm, swingProcess);
-
+			int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
 			return true;
 		}
 
