@@ -131,7 +131,7 @@ repositories {
 dependencies {
     //implementation "baguchi.bagus_lib:BagusLib:${bagus_lib_version}"
     implementation "maven.modrinth:95nSN4Rd:${bagus_lib_version}"
-    implementation "mezz.jei:jei-26.4-neoforge:32.4.0.8"
+    implementation "mezz.jei:jei-26.4-neoforge:32.5.0.12"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
