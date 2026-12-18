@@ -37,19 +37,23 @@ public class TofuNoiseBuilder {
 		return new NoiseGeneratorSettings(new NoiseSettings(-64, 384), TofuBlocks.SOYMILK.get().defaultBlockState(),
 				router,
 				context.lookup(Registries.MATERIAL_RULE).getOrThrow(TofuMaterialRules.TOFU_WORLD), List.of(), 63, false, Optional.of(overworldAquifers(functions, noises, functionNames)), false
-				, new NoiseGeneratorSettings.DebugFunctions(
-				List.of(
-						new NoiseGeneratorSettings.DebugFunctionEntry("N", router.finalDensity()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("T", router.temperature()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("V", router.vegetation()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("C", router.continents()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("E", router.erosion()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("D", router.depth()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("W", router.ridges()),
-						new NoiseGeneratorSettings.DebugFunctionEntry("PV", NoiseRouterData.peaksAndValleys(router.ridges())),
-						new NoiseGeneratorSettings.DebugFunctionEntry("PS", NoiseRouterData.getFunction(functions, functionNames.preliminarySurfaceLevel()))
+				,
+				new NoiseGeneratorSettings.DebugFunctions(
+						List.of(
+								new NoiseGeneratorSettings.DebugFunctionEntry("Final Density", router.finalDensity()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Temperature", router.temperature()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Vegetation", router.vegetation()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Continents", router.continents()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Erosion", router.erosion()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Depth", router.depth()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Ridges", router.ridges()),
+								new NoiseGeneratorSettings.DebugFunctionEntry("Peaks/Valleys", NoiseRouterData.peaksAndValleys(router.ridges())),
+								new NoiseGeneratorSettings.DebugFunctionEntry(
+										"Prelim Surface", NoiseRouterData.getFunction(functions, functionNames.preliminarySurfaceLevel())
+								)
+						)
 				)
-		));
+		);
 	}
 
 	protected static Aquifer.Config overworldAquifers(

@@ -42,7 +42,5 @@ public class ReceivingTofuLevelScreen extends LevelLoadingScreen {
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
 		graphics.blitSprite(GuiPipeline.TEXTURED, this.getTofuPortalSprite(), 0, 0, graphics.guiWidth(), graphics.guiHeight(), 0);
-
-		this.extractBlurredBackground(graphics);
 	}
 }

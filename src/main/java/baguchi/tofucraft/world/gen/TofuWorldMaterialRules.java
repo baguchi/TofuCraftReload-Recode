@@ -2,7 +2,7 @@ package baguchi.tofucraft.world.gen;
 
 import baguchi.tofucraft.registry.TofuBiomes;
 import baguchi.tofucraft.registry.TofuBlocks;
-import com.google.common.collect.ImmutableList;
+import baguchi.tofucraft.world.TofuMaterialRules;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -35,16 +35,10 @@ public class TofuWorldMaterialRules {
 	public static MaterialRule tofuWorldLike(BootstrapContext<MaterialRule> context, HolderGetter<Biome> biomes, boolean p_198382_, boolean p_198383_) {
 		HolderGetter<MaterialRule> rules = context.lookup(Registries.MATERIAL_RULE);
 		HolderGetter<MaterialCondition> conditions = context.lookup(Registries.MATERIAL_CONDITION);
-		ImmutableList.Builder<MaterialRule> builder = ImmutableList.builder();
-		if (p_198382_) {
-			builder.add(MaterialRules.ifTrue(MaterialRules.not(MaterialRules.verticalGradient("bedrock_roof", VerticalAnchor.belowTop(5), VerticalAnchor.top())), BEDROCK));
-		}
+		MaterialRule floor = MaterialRules.ifTrue(MaterialRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK);
 
-		if (p_198383_) {
-			builder.add(MaterialRules.ifTrue(MaterialRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK));
-		}
 
-		builder.add(MaterialRules.ifTrue(MaterialRules.verticalGradient("deepslate", VerticalAnchor.absolute(0), VerticalAnchor.absolute(8)), TOFUSLATE));
+		MaterialRule deepslate = MaterialRules.ifTrue(MaterialRules.verticalGradient("deepslate", VerticalAnchor.absolute(0), VerticalAnchor.absolute(8)), TOFUSLATE);
 
 		MaterialRule zundaSurface = MaterialRules.sequence(MaterialRules.ifTrue(MaterialRules.waterBlockCheck(-1, 0), TOFU_TERRAIN_ZUNDA), TOFU_TERRAIN);
 
@@ -59,12 +53,13 @@ public class TofuWorldMaterialRules {
 		MaterialRule overworldLike = MaterialRules.sequence(zunda, ishi);
 
 
-		MaterialRule surfacerules$rulesource9 = MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), overworldLike);
+		MaterialRule surface = MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), overworldLike);
 
-		builder.add(surfacerules$rulesource9);
 
-		return MaterialRules.sequence(builder.build().toArray((p_198379_) -> {
-			return new MaterialRule[p_198379_];
-		}));
+		return MaterialRules.sequence(deepslate
+				, floor,
+				overworldLike,
+				surface,
+				MaterialRules.registerAndWrap(context, TofuMaterialRules.DEFAULT_UNDER_BIOME_SURFACE, TOFU_TERRAIN));
 	}
 }

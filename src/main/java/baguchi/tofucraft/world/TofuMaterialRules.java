@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 
 public class TofuMaterialRules {
 	public static final ResourceKey<MaterialRule> TOFU_WORLD = createKey("tofu_world");
+	public static final ResourceKey<MaterialRule> DEFAULT_UNDER_BIOME_SURFACE = createKey("tofu_world/under_biome_surface/default");
 
 	private static ResourceKey<MaterialRule> createKey(String name) {
 		return ResourceKey.create(Registries.MATERIAL_RULE, Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, name));
