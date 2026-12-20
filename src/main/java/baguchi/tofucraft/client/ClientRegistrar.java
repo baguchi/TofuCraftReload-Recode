@@ -177,10 +177,7 @@ public class ClientRegistrar {
 		event.registerItem(new StickFoodItemRender(0.8F), TofuItems.KINAKO_BREAD);
 
 		event.registerFluid(new IClientFluidExtensions() {
-			private static final Identifier TEXTURE_STILL = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk");
-			private static final Identifier TEXTURE_FLOW = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk_flow");
-			private static final Identifier TEXTURE_OVERLAY = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "block/soymilk_overlay");
-
+			private static final Identifier TEXTURE_OVERLAY = Identifier.fromNamespaceAndPath(TofuCraftReload.MODID, "textures/block/soymilk_overlay.png");
 
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
@@ -191,6 +188,11 @@ public class ClientRegistrar {
 			public void modifyFogRender(Camera camera, @Nullable FogEnvironment environment, float renderDistance, float partialTick, FogData fogData) {
 				fogData.environmentalStart = 0.0F;
 				fogData.environmentalEnd = 5.0F;
+			}
+
+			@Override
+			public @org.jspecify.annotations.Nullable Identifier getRenderOverlayTexture(Minecraft minecraft) {
+				return TEXTURE_OVERLAY;
 			}
 		}, TofuFluids.SOYMILK.get());
 		event.registerFluid(new IClientFluidExtensions() {
