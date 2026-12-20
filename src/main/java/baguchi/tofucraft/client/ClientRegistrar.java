@@ -155,8 +155,8 @@ public class ClientRegistrar {
 
 	@SubscribeEvent
 	public static void registerRecipeBookSearchCategories(RegisterRecipeBookSearchCategoriesEvent event) {
-		event.register(TofuRecipeBookCategory.SEARCH, TofuRecipeBookCategory.COOKING_FAST_FOODS.get(), TofuRecipeBookCategory.COOKING_DRINKS.get(), TofuRecipeBookCategory.COOKING_MEALS.get(), TofuRecipeBookCategory.COOKING_MISC.get());
-		event.register(TofuRecipeBookCategory.TF_SEARCH, TofuRecipeBookCategory.TF_MECHA.get(), TofuRecipeBookCategory.TF_MISC.get());
+		event.register(TofuRecipeBookCategory.TOFU_POT_SEARCH.get(), TofuRecipeBookCategory.COOKING_FAST_FOODS.get(), TofuRecipeBookCategory.COOKING_DRINKS.get(), TofuRecipeBookCategory.COOKING_MEALS.get(), TofuRecipeBookCategory.COOKING_MISC.get());
+		event.register(TofuRecipeBookCategory.TF_SEARCH.get(), TofuRecipeBookCategory.TF_MECHA.get(), TofuRecipeBookCategory.TF_MISC.get());
 	}
 
 	@SubscribeEvent

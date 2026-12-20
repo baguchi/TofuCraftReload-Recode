@@ -15,14 +15,13 @@ public class TofuRecipeBookCategory {
 	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> COOKING_MISC = register("cooking_misc");
 	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> TF_MISC = register("tf_misc");
 	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> TF_MECHA = register("tf_mecha");
+	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> TOFU_POT_SEARCH = register("tofu_pot_search");
+	public static final DeferredHolder<RecipeBookCategory, RecipeBookCategory> TF_SEARCH = register("tf_search");
+
 
 
 	private static DeferredHolder<RecipeBookCategory, RecipeBookCategory> register(String p_380980_) {
 		return RECIPE_CATEGORY_REGISTER.register(p_380980_, RecipeBookCategory::new);
 	}
-
-	public static final RecipeBookCategory SEARCH = new RecipeBookCategory();
-
-	public static final RecipeBookCategory TF_SEARCH = new RecipeBookCategory();
 
 }
