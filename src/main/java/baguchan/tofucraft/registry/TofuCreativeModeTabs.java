@@ -490,6 +490,8 @@ public class TofuCreativeModeTabs {
 						TofuItems.BOTTLE_SOYOIL,
 						TofuItems.BOTTLE_SOYSAUSE,
 						TofuItems.APRICOTJERRY_BOTTLE,
+						TofuItems.KOUJI,
+						TofuItems.KOUJI_BASE,
 						TofuItems.DOUBANJIANG,
 						TofuItems.MISO,
 						TofuItems.MINCEDPOTATO,
