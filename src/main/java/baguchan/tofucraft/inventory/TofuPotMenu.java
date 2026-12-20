@@ -100,7 +100,7 @@ public class TofuPotMenu extends RecipeBookMenu<CraftingInput, TofuPotRecipe> {
 	public ItemStack quickMoveStack(Player playerIn, int index) {
 		int indexMealDisplay = 6;
 		int indexContainerInput = 7;
-		int indexOutput = 11;
+		int indexOutput = 12;
 		int startPlayerInv = indexOutput + 1;
 		int endPlayerInv = startPlayerInv + 36;
 		ItemStack slotStackCopy = ItemStack.EMPTY;
@@ -119,6 +119,7 @@ public class TofuPotMenu extends RecipeBookMenu<CraftingInput, TofuPotRecipe> {
 			} else if (!this.moveItemStackTo(slotStack, startPlayerInv, endPlayerInv, false)) {
 				return ItemStack.EMPTY;
 			}
+
 
 			if (slotStack.isEmpty()) {
 				slot.set(ItemStack.EMPTY);
