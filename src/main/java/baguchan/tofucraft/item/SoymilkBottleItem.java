@@ -46,14 +46,14 @@ public class SoymilkBottleItem extends Item {
 			if (level.getGameTime() > cap.getRemainTick() + 12000L) {
 				cap.setSoyHealthLevel(livingEntity, cap.getSoyHealthLevel() + 1, true);
 
-					if (cap.getSoyHealthLevel() > 4) {
-						livingEntity.addEffect(new MobEffectInstance(this.getSecondEffect(), 24000, 0));
-					}
-					cap.setSoyHealthBaseLevel(1 + cap.getSoyHealthBaseLevel());
+				if (cap.getSoyHealthLevel() > 4) {
+					livingEntity.addEffect(new MobEffectInstance(this.getSecondEffect(), 24000, 0));
 				}
+				cap.setSoyHealthBaseLevel(1 + cap.getSoyHealthBaseLevel());
+			}
 			livingEntity.addEffect(new MobEffectInstance(TofuEffects.SOY_HEALTHY, 600 + 200 * cap.getSoyHealthLevel() + cap.getSoyHealthBaseLevel() * 40, 0));
 			livingEntity.addEffect(new MobEffectInstance(this.getEffect(), 200 * cap.getSoyHealthLevel() + cap.getSoyHealthBaseLevel() * 40, 0));
-			}
+		}
 		if (livingEntity instanceof ServerPlayer) {
 			ServerPlayer serverplayerentity = (ServerPlayer) livingEntity;
 			CriteriaTriggers.CONSUME_ITEM.trigger(serverplayerentity, stack);

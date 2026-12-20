@@ -7,6 +7,7 @@
     "tofucraft:blocktofumetal",
     "tofucraft:tofu_metal_grate",
     "tofucraft:tofu_metal_lump",
+    "tofucraft:tofu_metal_bars",
     "tofucraft:blocktofudiamond",
     "tofucraft:tofu_gem_block",
     "tofucraft:adv_tofu_gem_block",
@@ -74,6 +75,8 @@
     "tofucraft:tofunian_statue",
     "tofucraft:tofu_pot",
     "tofucraft:tf_crafting_table",
-    "tofucraft:waxed_tofu_ishi"
+    "tofucraft:waxed_tofu_ishi",
+    "tofucraft:foodplate",
+    "tofucraft:blocksproutsjar"
   ]
 }
