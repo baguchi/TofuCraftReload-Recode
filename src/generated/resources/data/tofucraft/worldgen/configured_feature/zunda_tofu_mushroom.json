@@ -8,9 +8,9 @@
           "to_place": {
             "type": "minecraft:simple_state_provider",
             "state": {
-              "Name" : "tofucraft:zundatofu_mushroom",
-              "Properties" : {
-                "stage" : "0"
+              "Name": "tofucraft:zundatofu_mushroom",
+              "Properties": {
+                "stage": "0"
               }
             }
           }

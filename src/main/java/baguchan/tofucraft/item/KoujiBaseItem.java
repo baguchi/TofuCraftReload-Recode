@@ -14,26 +14,38 @@ public class KoujiBaseItem extends Item {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
-		super.inventoryTick(p_41404_, p_41405_, p_41406_, p_41407_, p_41408_);
-		CompoundTag compoundtag = p_41404_.getOrCreateTag();
-		if (p_41406_ instanceof Player) {
-			Player player = (Player) p_41406_;
-			if (compoundtag.contains("Fermentation")) {
-				int ticks = compoundtag.getInt("Fermentation");
-				if (ticks > 2400) {
+	public void inventoryTick(ItemStack stack, Level level, Entity entity, int p_41407_, boolean p_41408_) {
+		super.inventoryTick(stack, level, entity, p_41407_, p_41408_);
+
+		long minutes = (level.getGameTime() / 1200);
+
+		CompoundTag compoundtag = stack.getOrCreateTag();
+		if (entity instanceof Player) {
+			Player player = (Player) entity;
+			if (compoundtag.contains("FermentationMinutes")) {
+				long storedMinutes = compoundtag.getLong("FermentationMinutes");
+				if (minutes >= storedMinutes + 5) {
 					ItemStack newstack = new ItemStack(TofuItems.KOUJI.get(), 1);
-					p_41404_.shrink(1);
 					player.getInventory().add(newstack);
+					stack.shrink(1);
 				}
-				updateTags(ticks + 1, compoundtag);
-			} else {
-				updateTags(0, compoundtag);
 			}
+			//Prevent immediate syncing when items are added to the inventory.
+			if (stack.getPopTime() <= 0) {
+				if (level.getGameTime() % 20 == 0 && (!compoundtag.contains("FermentationMinutes") || compoundtag.getInt("FermentationMinutes") - 1 > minutes)) {
+					compoundtag.putLong("FermentationMinutes", minutes);
+				}
+			}
+
 		}
 	}
 
-	private void updateTags(int tick, CompoundTag p_40735_) {
-		p_40735_.putInt("Fermentation", tick);
+	@Override
+	public void onCraftedBy(ItemStack stack, Level level, Player player) {
+		super.onCraftedBy(stack, level, player);
+		CompoundTag compoundtag = stack.getOrCreateTag();
+		long minutes = (level.getGameTime() / 1200);
+
+		compoundtag.putLong("FermentationMinutes", minutes);
 	}
 }

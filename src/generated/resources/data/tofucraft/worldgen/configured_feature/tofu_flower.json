@@ -8,10 +8,7 @@
           "to_place": {
             "type": "minecraft:simple_state_provider",
             "state": {
-              "Name": "tofucraft:tofu_flower",
-              "Properties": {
-                "stage": "0"
-              }
+              "Name": "tofucraft:tofu_flower"
             }
           }
         }
