@@ -427,6 +427,7 @@ public class Tofunian extends AbstractTofunian implements ReputationEventHandler
 	public void stopAnimations() {
 		eatFoodAnimationState.stop();
 		happyAnimationState.stop();
+		waveAnimationState.stop();
 	}
 
 	public void tofunianJobCheck() {
