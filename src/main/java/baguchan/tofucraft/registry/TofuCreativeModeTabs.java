@@ -227,6 +227,7 @@ public class TofuCreativeModeTabs {
 						TofuBlocks.SALTPAN,
 						TofuBlocks.SALT_FURNACE,
 						TofuBlocks.TOFU_POT,
+						TofuBlocks.SPROUTSJAR,
 						TofuBlocks.MORIJIO,
 						TofuBlocks.SALT_BLOCK,
 						TofuBlocks.SOYBEANS_SEEDS_BLOCK,
