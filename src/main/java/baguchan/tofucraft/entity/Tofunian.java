@@ -412,7 +412,7 @@ public class Tofunian extends AbstractTofunian implements ReputationEventHandler
 				case WAVE:
 					this.stopAnimations();
 
-					eatFoodAnimationState.startIfStopped(this.tickCount);
+					waveAnimationState.startIfStopped(this.tickCount);
 					break;
 				case NORMAL:
 					this.stopAnimations();
