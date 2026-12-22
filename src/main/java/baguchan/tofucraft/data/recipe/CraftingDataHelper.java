@@ -124,10 +124,6 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 		SmithingTransformRecipeBuilder.smithing(Ingredient.of(TofuItems.ZUNDA_UPGRADE_SMITHING_TEMPLATE.get()), Ingredient.of(smithItem), Ingredient.of(TofuItems.ZUNDAMA.get()), recipeCategory, result.get()).unlocks("has_item", has(TofuItems.ZUNDAMA.get())).save(consumer, TofuCraftReload.prefix(ForgeRegistries.ITEMS.getKey(result.get().asItem()).getPath() + "_smithing"));
 	}
 
-	public static void sculkSmithing(Consumer<FinishedRecipe> consumer, ItemLike smithItem, RecipeCategory recipeCategory, RegistryObject<? extends Item> result) {
-		SmithingTransformRecipeBuilder.smithing(Ingredient.of(TofuItems.TOFU_UPGRADE_SMITHING_TEMPLATE.get()), Ingredient.of(smithItem), Ingredient.of(TofuItems.SOY_SCULK_BONE.get()), recipeCategory, result.get()).unlocks("has_item", has(TofuItems.SOY_SCULK_BONE.get())).save(consumer, TofuCraftReload.prefix(ForgeRegistries.ITEMS.getKey(result.get().asItem()).getPath() + "_smithing"));
-	}
-
 	protected final void helmetItem(Consumer<FinishedRecipe> consumer, String name, Supplier<? extends ItemLike> result, Supplier<? extends ItemLike> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result.get())
 				.pattern("###")
