@@ -70,7 +70,8 @@ public class TofuCreativeModeTabs {
 						TofuItems.TOFU_SMOKE,
 						TofuItems.TOFU_GRILLED,
 						TofuItems.TOFU_FRIED,
-						TofuItems.TOFU_FRIED_POUCH
+						TofuItems.TOFU_FRIED_POUCH,
+						TofuItems.SHUDOFU
 				).map(sup -> {
 					return sup.get().getDefaultInstance();
 				}).toList());
