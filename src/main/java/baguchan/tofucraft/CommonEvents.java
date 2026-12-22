@@ -104,7 +104,7 @@ public class CommonEvents {
 	@SubscribeEvent
 	public static void onUpdate(LivingEvent.LivingTickEvent event) {
 		LivingEntity livingEntity = event.getEntity();
-		if (!livingEntity.level().isClientSide()) {
+		if (!livingEntity.level().isClientSide() && livingEntity instanceof Player) {
 			livingEntity.getCapability(TofuCraftReload.SOY_HEALTH_CAPABILITY).ifPresent(cap -> {
 				cap.tick(livingEntity);
 			});
