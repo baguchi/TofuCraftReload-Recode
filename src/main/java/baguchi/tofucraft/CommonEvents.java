@@ -3,6 +3,7 @@ package baguchi.tofucraft;
 import baguchi.tofucraft.attachment.SoyHealthAttachment;
 import baguchi.tofucraft.attachment.TofuLivingAttachment;
 import baguchi.tofucraft.entity.OageCube;
+import baguchi.tofucraft.entity.ShuDofuSpider;
 import baguchi.tofucraft.entity.ShuDofuSpiderPart;
 import baguchi.tofucraft.entity.projectile.UnstableZundamaEntity;
 import baguchi.tofucraft.item.TofuBookItem;
@@ -569,10 +570,10 @@ public class CommonEvents {
 
 	@SubscribeEvent
 	public static void onPotionEffectRemove(MobEffectEvent.Remove event) {
-		if (event.getEffect().is(TofuEffects.ZUNDAFIED)) {
+		if (event.getEffectInstance().is(TofuEffects.ZUNDAFIED)) {
 			event.getEntity().getData(TofuAttachments.TOFU_LIVING.get()).setZundafied(event.getEntity(), false);
 		}
-		if (event.getEffect().is(TofuEffects.HEART_RECOVER)) {
+		if (event.getEffectInstance().is(TofuEffects.HEART_RECOVER)) {
 			event.getEntity().getData(TofuAttachments.TOFU_LIVING.get()).setRecoverHealth(event.getEntity(), 0);
 		}
 
@@ -592,44 +593,50 @@ public class CommonEvents {
 
 	@SubscribeEvent
 	public static void onPotionEffectApplied(MobEffectEvent.Applicable event) {
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.BLINDNESS)) {
+		if (event.getEntity() instanceof ShuDofuSpider shuDofuSpider) {
+			if (event.getEffectInstance().is(MobEffects.INSTANT_DAMAGE) || event.getEffectInstance().is(TofuEffects.COUGH) || event.getEffectInstance().is(MobEffects.POISON)) {
+				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+			}
+		}
+
+		if (event.getEffectInstance().is(MobEffects.BLINDNESS)) {
 			if (EnchantmentHelper.getEnchantmentLevel(event.getEntity().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(TofuEnchantments.EFFECT_PROTECTION), event.getEntity()) > 0) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.OOZING)) {
+		if (event.getEffectInstance().is(MobEffects.OOZING)) {
 			if (EnchantmentHelper.getEnchantmentLevel(event.getEntity().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(TofuEnchantments.EFFECT_PROTECTION), event.getEntity()) > 0) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.SLOWNESS)) {
+		if (event.getEffectInstance().is(MobEffects.SLOWNESS)) {
 			if (EnchantmentHelper.getEnchantmentLevel(event.getEntity().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(TofuEnchantments.EFFECT_PROTECTION), event.getEntity()) > 0) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.INFESTED)) {
+		if (event.getEffectInstance().is(MobEffects.INFESTED)) {
 			if (EnchantmentHelper.getEnchantmentLevel(event.getEntity().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(TofuEnchantments.EFFECT_PROTECTION), event.getEntity()) > 0) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.HUNGER)) {
+		if (event.getEffectInstance().is(MobEffects.HUNGER)) {
 			if (event.getEntity().hasEffect(TofuEffects.MISO_BOOST)) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().is(MobEffects.POISON)) {
+		if (event.getEffectInstance().is(MobEffects.POISON)) {
 			if (event.getEntity().hasEffect(TofuEffects.MISO_BOOST)) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
 		}
 
-		if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().value() == MobEffects.NAUSEA.value()) {
+		if (event.getEffectInstance().is(MobEffects.NAUSEA)) {
 			if (event.getEntity().hasEffect(TofuEffects.MISO_BOOST)) {
 				event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 			}
