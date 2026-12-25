@@ -33,8 +33,8 @@ public class CoughEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean shouldApplyEffectTickThisTick(int p_295368_, int p_294232_) {
-		int i = 140 >> p_294232_;
-		return i > 0 ? p_295368_ % i == 0 : true;
+	public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
+		int i = 100 >> amplification;
+		return i > 0 ? tickCount % i == 0 : true;
 	}
 }
