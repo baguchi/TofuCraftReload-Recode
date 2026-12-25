@@ -220,7 +220,7 @@ public class TofuEntityLootTables extends EntityLootSubProvider {
 														.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
 										).add(
 												LootItem.lootTableItem(TofuItems.SHUDOFU.get())
-														.apply(SetItemCountFunction.setCount(ContextIntProviders.between(24, 32)))
+														.apply(SetItemCountFunction.setCount(ContextIntProviders.between(32, 48)))
 														.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
 										)
 
