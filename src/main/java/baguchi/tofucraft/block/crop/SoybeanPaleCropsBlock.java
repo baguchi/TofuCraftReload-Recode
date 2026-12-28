@@ -6,6 +6,7 @@ import net.minecraft.core.particles.TrailParticleOption;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.BlockGetter;
@@ -182,7 +183,7 @@ public class SoybeanPaleCropsBlock extends CropBlock {
 
 	@Override
 	protected boolean mayPlaceOn(BlockState p_52302_, BlockGetter p_52303_, BlockPos p_52304_) {
-		return p_52302_.is(Blocks.GRASS_BLOCK) || p_52302_.is(Blocks.PALE_MOSS_BLOCK);
+		return p_52302_.is(Blocks.GRASS_BLOCK) || p_52302_.is(BlockTags.DIRT) || p_52302_.is(Blocks.PALE_MOSS_BLOCK);
 	}
 
 	@Override

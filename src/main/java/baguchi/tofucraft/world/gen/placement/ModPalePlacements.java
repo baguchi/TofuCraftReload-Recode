@@ -37,7 +37,7 @@ public class ModPalePlacements {
 				InSquarePlacement.spread(),
 				PlacementUtils.HEIGHTMAP,
 				BiomeFilter.biome(),
-				CountPlacement.of(36),
+				CountPlacement.of(54),
 				OffsetPlacement.ofTriangle(7, 3),
 				BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)));
 	}
