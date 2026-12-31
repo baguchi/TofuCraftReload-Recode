@@ -56,8 +56,7 @@ public class TofuWorldMaterialRules {
 		MaterialRule surface = MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), overworldLike);
 
 
-		return MaterialRules.sequence(deepslate
-				, floor,
+		return MaterialRules.sequence(floor, deepslate,
 				overworldLike,
 				surface,
 				MaterialRules.registerAndWrap(context, TofuMaterialRules.DEFAULT_UNDER_BIOME_SURFACE, TOFU_TERRAIN));
