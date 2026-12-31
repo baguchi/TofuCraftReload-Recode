@@ -37,6 +37,8 @@ public class TofuBiomeDefaultFeatures {
 		p_194721_.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TofuWorldPlacements.ORE_SOY_FORCE);
 		p_194721_.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TofuWorldPlacements.ORE_TOFUGEM);
 		p_194721_.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TofuWorldPlacements.ORE_TOFUGEM_LARGE);
+		p_194721_.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TofuWorldPlacements.ORE_TOFU_ANNIN_QUARTZ_SMALL);
+		p_194721_.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TofuWorldPlacements.ORE_TOFU_ANNIN_QUARTZ_LARGE);
 	}
 
 	public static void addCaveSproutFeatures(BiomeGenerationSettings.Builder p_194721_) {
