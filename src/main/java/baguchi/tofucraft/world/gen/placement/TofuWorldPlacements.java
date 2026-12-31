@@ -103,7 +103,7 @@ public class TofuWorldPlacements {
 		PlacementUtils.register(context, ORE_TOFUGEM_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFUGEM_LARGE), commonOrePlacement(22, HeightRangePlacement.triangle(VerticalAnchor.absolute(-16), VerticalAnchor.absolute(60))));
 
 		PlacementUtils.register(context, ORE_TOFU_ANNIN_QUARTZ_SMALL, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFU_ANNIN_QUARTZ_SMALL), commonOrePlacement(5, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(42))));
-		PlacementUtils.register(context, ORE_TOFU_ANNIN_QUARTZ_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFU_ANNIN_QUARTZ_LARGE), commonOrePlacement(14, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-64), VerticalAnchor.absolute(16))));
+		PlacementUtils.register(context, ORE_TOFU_ANNIN_QUARTZ_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFU_ANNIN_QUARTZ_LARGE), commonOrePlacement(8, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-64), VerticalAnchor.absolute(16))));
 
 		PlacementUtils.register(
 				context,
