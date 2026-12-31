@@ -16,7 +16,7 @@
           "absolute": 60
         },
         "min_inclusive": {
-          "absolute": 0
+          "absolute": -16
         }
       }
     },

@@ -1,8 +1,10 @@
 {
   "values": [
     "tofucraft:ore_tofugem",
+    "tofucraft:ore_tofu_annin_quartz",
     "tofucraft:ore_tofu_diamond",
     "tofucraft:tofuslate_tofu_diamond_ore",
-    "tofucraft:tofuslate_soy_force_ore"
+    "tofucraft:tofuslate_soy_force_ore",
+    "tofucraft:tofuslate_tofu_annin_quartz_ore"
   ]
 }

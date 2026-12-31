@@ -369,9 +369,11 @@ public class TofuBlocks {
 	public static final DeferredBlock<Block> TOFUSLATE = register("tofuslate", Block::new, () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(2.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
 	public static final DeferredBlock<Block> TOFUSLATE_TOFU_DIAMOND_ORE = register("tofuslate_tofu_diamond_ore", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
 	public static final DeferredBlock<Block> TOFUSLATE_SOY_FORCE_ORE = register("tofuslate_soy_force_ore", (properties) -> new DropExperienceBlock(UniformInt.of(4, 6), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
+	public static final DeferredBlock<Block> TOFUSLATE_TOFU_ANNIN_QUARTZ_ORE = register("tofuslate_tofu_annin_quartz_ore", (properties) -> new DropExperienceBlock(UniformInt.of(2, 3), properties), () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.5F, 4.0F).sound(BlockSoundSets.DEEPSLATE));
 
 	public static final DeferredBlock<Block> ORE_TOFU_DIAMOND = register("ore_tofu_diamond", (properties) -> new DropExperienceBlock(UniformInt.of(3, 5), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW));
 	public static final DeferredBlock<Block> ORE_TOFUGEM = register("ore_tofugem", (properties) -> new DropExperienceBlock(UniformInt.of(2, 3), properties), () -> BlockBehaviour.Properties.of().strength(0.5F, 1.0F).sound(BlockSoundSets.SNOW));
+	public static final DeferredBlock<Block> ORE_TOFU_ANNIN_QUARTZ = register("ore_tofu_annin_quartz", (properties) -> new DropExperienceBlock(UniformInt.of(2, 3), properties), () -> BlockBehaviour.Properties.of().strength(0.6F, 1.0F).sound(BlockSoundSets.SNOW));
 
 	public static final DeferredBlock<Block> TOFU_BEDROCK = register("tofu_bedrock", Block::new, () -> BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(BlockSoundSets.STONE).isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 

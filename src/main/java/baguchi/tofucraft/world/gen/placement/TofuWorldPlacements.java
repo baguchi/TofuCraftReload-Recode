@@ -50,6 +50,10 @@ public class TofuWorldPlacements {
 	public static final ResourceKey<PlacedFeature> ORE_TOFUGEM = registerKey("ore_tofugem");
 	public static final ResourceKey<PlacedFeature> ORE_TOFUGEM_LARGE = registerKey("ore_tofugem_large");
 
+	public static final ResourceKey<PlacedFeature> ORE_TOFU_ANNIN_QUARTZ_SMALL = registerKey("ore_tofu_annin_quartz_small");
+	public static final ResourceKey<PlacedFeature> ORE_TOFU_ANNIN_QUARTZ_LARGE = registerKey("ore_tofu_annin_quartz_large");
+
+
 	public static final ResourceKey<PlacedFeature> TOFU_DELTA = registerKey("tofu_delta");
 	public static final ResourceKey<PlacedFeature> TOFU_DELTA_UNDERGROUND = registerKey("tofu_delta_underground");
 
@@ -95,8 +99,11 @@ public class TofuWorldPlacements {
 		PlacementUtils.register(context, ORE_SOY_FORCE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_SOY_FORCE), commonOrePlacement(18, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(64))));
 
 
-		PlacementUtils.register(context, ORE_TOFUGEM, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFUGEM_SMALL), commonOrePlacement(15, HeightRangePlacement.uniform(VerticalAnchor.absolute(136), VerticalAnchor.top())));
-		PlacementUtils.register(context, ORE_TOFUGEM_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFUGEM_LARGE), commonOrePlacement(22, HeightRangePlacement.triangle(VerticalAnchor.absolute(0), VerticalAnchor.absolute(60))));
+		PlacementUtils.register(context, ORE_TOFUGEM, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFUGEM_SMALL), commonOrePlacement(20, HeightRangePlacement.uniform(VerticalAnchor.absolute(136), VerticalAnchor.top())));
+		PlacementUtils.register(context, ORE_TOFUGEM_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFUGEM_LARGE), commonOrePlacement(22, HeightRangePlacement.triangle(VerticalAnchor.absolute(-16), VerticalAnchor.absolute(60))));
+
+		PlacementUtils.register(context, ORE_TOFU_ANNIN_QUARTZ_SMALL, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFU_ANNIN_QUARTZ_SMALL), commonOrePlacement(5, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(42))));
+		PlacementUtils.register(context, ORE_TOFU_ANNIN_QUARTZ_LARGE, configuredFeature.getOrThrow(TofuWorldFeatures.ORE_TOFU_ANNIN_QUARTZ_LARGE), commonOrePlacement(20, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-64), VerticalAnchor.absolute(16))));
 
 		PlacementUtils.register(
 				context,

@@ -1974,7 +1974,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 				.pattern("M M")
 				.define('M', TofuItems.TOFU_METAL.get())
 				.define('T', TofuItems.TOFU_KINU.get())
-				.define('C', Items.QUARTZ)
+				.define('C', Ingredient.of(Items.QUARTZ, TofuItems.TOFU_ANNIN_QUARTZ.get()))
 				.unlockedBy("has_item", has(TofuItems.TOFUGEM.get()))
 				.save(this.output);
 

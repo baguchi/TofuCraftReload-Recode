@@ -6,23 +6,6 @@
       "if_true": {
         "type": "minecraft:vertical_gradient",
         "false_at_and_above": {
-          "absolute": 8
-        },
-        "random_name": "minecraft:deepslate",
-        "true_at_and_below": {
-          "absolute": 0
-        }
-      },
-      "then_run": {
-        "type": "minecraft:block",
-        "result_state": "tofucraft:tofuslate"
-      }
-    },
-    {
-      "type": "minecraft:condition",
-      "if_true": {
-        "type": "minecraft:vertical_gradient",
-        "false_at_and_above": {
           "above_bottom": 5
         },
         "random_name": "minecraft:bedrock_floor",
@@ -33,6 +16,23 @@
       "then_run": {
         "type": "minecraft:block",
         "result_state": "tofucraft:tofu_bedrock"
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:vertical_gradient",
+        "false_at_and_above": {
+          "absolute": 8
+        },
+        "random_name": "minecraft:deepslate",
+        "true_at_and_below": {
+          "absolute": 0
+        }
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "tofucraft:tofuslate"
       }
     },
     {

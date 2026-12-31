@@ -223,8 +223,11 @@ public class TofuBlockModels extends TofuBlockstateModelProvider {
 		createTrivialCube(TofuBlocks.TOFUSLATE.get());
 		createTrivialCube(TofuBlocks.TOFUSLATE_TOFU_DIAMOND_ORE.get());
 		createTrivialCube(TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get());
+		createTrivialCube(TofuBlocks.TOFUSLATE_TOFU_ANNIN_QUARTZ_ORE.get());
 		createTrivialCube(TofuBlocks.ORE_TOFU_DIAMOND.get());
 		createTrivialCube(TofuBlocks.ORE_TOFUGEM.get());
+		createTrivialCube(TofuBlocks.ORE_TOFU_ANNIN_QUARTZ.get());
+
 		createTrivialCube(TofuBlocks.TOFU_BEDROCK.get());
 		this.createRotatedPillarWithHorizontalVariant(TofuBlocks.ISHI_TOFU_STEM.get(), TexturedModel.COLUMN, TexturedModel.COLUMN_HORIZONTAL);
 		this.createRotatedPillarWithHorizontalVariant(TofuBlocks.TOFU_STEM.get(), TexturedModel.COLUMN, TexturedModel.COLUMN_HORIZONTAL);

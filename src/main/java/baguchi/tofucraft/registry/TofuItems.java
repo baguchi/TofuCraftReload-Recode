@@ -457,6 +457,7 @@ public class TofuItems {
 	public static final DeferredHolder<Item, Item> TOFUGEM = ITEMS.registerItem("tofugem", Item::new);
 	public static final DeferredHolder<Item, Item> ADVANCE_TOFUGEM = ITEMS.registerItem("adv_tofugem", Item::new);
 	public static final DeferredHolder<Item, Item> TOFU_GEM_DUST = ITEMS.registerItem("tofu_gem_dust", Item::new);
+	public static final DeferredHolder<Item, Item> TOFU_ANNIN_QUARTZ = ITEMS.registerItem("tofu_annin_quartz", Item::new);
 	public static final DeferredHolder<Item, Item> TF_CAPACITOR = ITEMS.registerItem("tf_capacitor", Item::new);
 	public static final DeferredHolder<Item, Item> TF_COIL = ITEMS.registerItem("tf_coil", Item::new);
 	public static final DeferredHolder<Item, Item> TF_CIRCUIT = ITEMS.registerItem("tf_circuit", Item::new);

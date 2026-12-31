@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:block",
+  "modifier": [
+    {
+      "type": "minecraft:set_count",
+      "count": 1
+    },
+    {
+      "type": "minecraft:explosion_decay"
+    },
+    {
+      "type": "minecraft:apply_bonus",
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:ore_drops"
+    }
+  ],
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "tofucraft:tofuslate_tofu_annin_quartz_ore"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "tofucraft:tofu_annin_quartz"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "tofucraft:blocks/tofuslate_tofu_annin_quartz_ore"
+}

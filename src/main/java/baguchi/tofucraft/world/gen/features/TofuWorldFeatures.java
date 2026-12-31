@@ -43,6 +43,7 @@ public class TofuWorldFeatures {
 	public static final RuleTest TOFUSLATE_ORE_REPLACEABLES = new BlockMatchTest(TofuBlocks.TOFUSLATE.get());
 
 	public static final ImmutableList<BlockReplacement> ORE_DIAMOND_TARGET_LIST = ImmutableList.of(BlockReplacement.replace(TOFU_ORE_REPLACEABLES, TofuBlocks.ORE_TOFU_DIAMOND.get().defaultBlockState()), BlockReplacement.replace(TOFUSLATE_ORE_REPLACEABLES, TofuBlocks.TOFUSLATE_TOFU_DIAMOND_ORE.get().defaultBlockState()));
+	public static final ImmutableList<BlockReplacement> ORE_TOFU_ANNIN_QUARTZ_TARGET_LIST = ImmutableList.of(BlockReplacement.replace(TOFU_ORE_REPLACEABLES, TofuBlocks.ORE_TOFU_ANNIN_QUARTZ.get().defaultBlockState()), BlockReplacement.replace(TOFUSLATE_ORE_REPLACEABLES, TofuBlocks.TOFUSLATE_TOFU_ANNIN_QUARTZ_ORE.get().defaultBlockState()));
 	public static final ImmutableList<BlockReplacement> ORE_TOFUGEM_TARGET_LIST = ImmutableList.of(BlockReplacement.replace(TOFU_ORE_REPLACEABLES, TofuBlocks.ORE_TOFUGEM.get().defaultBlockState()));
 	public static final ImmutableList<BlockReplacement> ORE_SOY_FORCE_TARGET_LIST = ImmutableList.of(BlockReplacement.replace(TOFUSLATE_ORE_REPLACEABLES, TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get().defaultBlockState()));
 
@@ -58,6 +59,10 @@ public class TofuWorldFeatures {
 
 	public static final ResourceKey<Feature> ORE_TOFUGEM_SMALL = registerKey("ore_tofugem_small");
 	public static final ResourceKey<Feature> ORE_TOFUGEM_LARGE = registerKey("ore_tofugem_large");
+
+	public static final ResourceKey<Feature> ORE_TOFU_ANNIN_QUARTZ_SMALL = registerKey("ore_tofu_annin_quartz_small");
+	public static final ResourceKey<Feature> ORE_TOFU_ANNIN_QUARTZ_LARGE = registerKey("ore_tofu_annin_quartz_large");
+
 
 	public static final ResourceKey<Feature> TOFU_DELTA = registerKey("tofu_delta");
 
@@ -97,6 +102,10 @@ public class TofuWorldFeatures {
 
 		context.register(ORE_TOFUGEM_SMALL, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 6));
 		context.register(ORE_TOFUGEM_LARGE, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 10));
+
+		context.register(ORE_TOFU_ANNIN_QUARTZ_SMALL, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 8));
+		context.register(ORE_TOFU_ANNIN_QUARTZ_LARGE, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 16));
+
 
 		context.register(TOFU_DELTA,
 				new DeltaFeature(TofuBlocks.DOUBANJIANG.get().defaultBlockState(), TofuBlocks.MABOU_TERRAIN.get().defaultBlockState(), UniformInt.of(3, 7), UniformInt.of(0, 2))

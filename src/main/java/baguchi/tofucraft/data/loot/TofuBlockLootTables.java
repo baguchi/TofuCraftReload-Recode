@@ -316,9 +316,11 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		dropSelf(TofuBlocks.TOFU_TERRAIN_ZUNDA.get());
 		dropSelf(TofuBlocks.TOFUSLATE.get());
 		this.add(TofuBlocks.TOFUSLATE_TOFU_DIAMOND_ORE.get(), createTofuDiamondOreDrop(TofuBlocks.TOFUSLATE_TOFU_DIAMOND_ORE.get(), TofuItems.TOFU_DIAMOND_NUGGET.get()));
-		this.add(TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get(), createTofuForceOreDrop(TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get(), TofuItems.SOY_FORCE_SHARD.get()));
+		this.add(TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get(), createOneOreDrop(TofuBlocks.TOFUSLATE_SOY_FORCE_ORE.get(), TofuItems.SOY_FORCE_SHARD.get()));
+		this.add(TofuBlocks.TOFUSLATE_TOFU_ANNIN_QUARTZ_ORE.get(), createOneOreDrop(TofuBlocks.TOFUSLATE_TOFU_ANNIN_QUARTZ_ORE.get(), TofuItems.TOFU_ANNIN_QUARTZ.get()));
 		this.add(TofuBlocks.ORE_TOFU_DIAMOND.get(), createTofuDiamondOreDrop(TofuBlocks.ORE_TOFU_DIAMOND.get(), TofuItems.TOFU_DIAMOND_NUGGET.get()));
 		this.add(TofuBlocks.ORE_TOFUGEM.get(), createTofuGemOreDrop(TofuBlocks.ORE_TOFUGEM.get(), TofuItems.TOFUGEM.get()));
+		this.add(TofuBlocks.ORE_TOFU_ANNIN_QUARTZ.get(), createOneOreDrop(TofuBlocks.ORE_TOFU_ANNIN_QUARTZ.get(), TofuItems.TOFU_ANNIN_QUARTZ.get()));
 
 		dropSelf(TofuBlocks.TOFU_BEDROCK.get());
 		dropSelf(TofuBlocks.SAPLING_TOFU.get());
@@ -539,7 +541,7 @@ public class TofuBlockLootTables extends BlockLootSubProvider {
 		return applyExplosionDecay(p_124140_, createSilkTouchDispatchTable(p_124140_, LootItem.lootTableItem(p_124141_)).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE))));
 	}
 
-	protected LootTable.Builder createTofuForceOreDrop(Block p_124140_, Item p_124141_) {
+	protected LootTable.Builder createOneOreDrop(Block p_124140_, Item p_124141_) {
 		return applyExplosionDecay(p_124140_, createSilkTouchDispatchTable(p_124140_, LootItem.lootTableItem(p_124141_)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)))).apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)));
 	}
 
