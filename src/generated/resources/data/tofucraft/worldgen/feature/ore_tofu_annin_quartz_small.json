@@ -4,9 +4,16 @@
   "size": 8,
   "targets": [
     {
-      "state": "tofucraft:ore_tofugem",
+      "state": "tofucraft:ore_tofu_annin_quartz",
       "target": {
         "block": "tofucraft:tofu_terrain",
+        "predicate_type": "minecraft:block_match"
+      }
+    },
+    {
+      "state": "tofucraft:tofuslate_tofu_annin_quartz_ore",
+      "target": {
+        "block": "tofucraft:tofuslate",
         "predicate_type": "minecraft:block_match"
       }
     }

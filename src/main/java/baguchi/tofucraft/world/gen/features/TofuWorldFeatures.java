@@ -103,8 +103,8 @@ public class TofuWorldFeatures {
 		context.register(ORE_TOFUGEM_SMALL, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 6));
 		context.register(ORE_TOFUGEM_LARGE, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 10));
 
-		context.register(ORE_TOFU_ANNIN_QUARTZ_SMALL, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 8));
-		context.register(ORE_TOFU_ANNIN_QUARTZ_LARGE, new OreFeature(ORE_TOFUGEM_TARGET_LIST, 16));
+		context.register(ORE_TOFU_ANNIN_QUARTZ_SMALL, new OreFeature(ORE_TOFU_ANNIN_QUARTZ_TARGET_LIST, 8));
+		context.register(ORE_TOFU_ANNIN_QUARTZ_LARGE, new OreFeature(ORE_TOFU_ANNIN_QUARTZ_TARGET_LIST, 16));
 
 
 		context.register(TOFU_DELTA,
